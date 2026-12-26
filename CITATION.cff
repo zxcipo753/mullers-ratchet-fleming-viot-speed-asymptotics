@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results or the verification code."
+title: "Sharp speed asymptotics for Muller's ratchet in the classical Fleming–Viot diffusion"
+version: "v1.0.0"
+date-released: "2026-12-26"
+type: software
+license: MIT
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: "qianpeng@student.unimelb.edu.au"
+preferred-citation:
+  type: unpublished
+  title: "Sharp speed asymptotics for Muller's ratchet in the classical Fleming–Viot diffusion"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  version: "v1.0.0"
+  status: preprint
+keywords:
+  - Muller's ratchet
+  - Fleming–Viot diffusion
+  - metastability
+  - small-noise asymptotics
+  - Fredholm determinant
