@@ -28,6 +28,7 @@
 \pagestyle{paper}
 \newtheorem*{maintheorem}{Theorem A}
 \newtheorem*{lowtheorem}{Theorem B}
+\newtheorem*{inputtheorem}{Theorem C}
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{proposition}[lemma]{Proposition}
 \newtheorem{theorem}[lemma]{Theorem}
@@ -55,10 +56,18 @@ The action \(V_*\) is attained on a unique orbit, up to time translation,
 from the Poisson equilibrium to its one-class shift. Translation spans the
 decaying Jacobi space. A stationary crossing integral through absorption
 gives \(C_\theta\) in terms of the orbit and a reduced Fredholm determinant.
-For fixed \(\alpha>0\) and vanishing input \(b=2N\lambda_N\to0\), we obtain
-\(\gamma_N\sim\lambda_N(2n)^{1+b}e^{-2n}\).
-Thus the classical fixation estimate is asymptotically exact in this regime
-precisely when \(b\log(2n)\to0\).
+For \(a=2n\) and \(b=2N\lambda_N\), a stationary test tracking the
+mass beyond the first two classes gives
+\[
+ \gamma_N\sim\frac{\lambda_N a^{1+b}e^{-a}}{2^b\Gamma(1+b)}
+ \qquad (0<b\le(1-\epsilon)\log_2 a)
+\]
+uniformly for each fixed \(0<\epsilon<1\). For bounded input the
+relative error is \(O_B(\log(ea)/a)\) on \(0<b\le B\). At \(b=1\)
+the speed is asymptotic to \(\alpha a e^{-a}/2\). In the same bounded
+range, the stationary law of \(a\) times the fittest frequency, divided
+by the speed in selection units, converges in total variation on every
+fixed interval \(0<s<T\) to \((e^s-1)\,\dd s/s\).
 \end{abstract}
 
 \section*{The speed and the order of limits}
@@ -188,15 +197,55 @@ Put \(a=2\alpha N\) and \(b=2N\lambda_N\). If \(b\to0\), then
 In particular the ratio to the fixation estimate \(a\lambda_N/(e^a-1)\)
 tends to \(e^\ell\) if \(b\log a\to\ell\in[0,\infty]\).
 \end{lowtheorem}
-Section~\ref{sec:10} proves this independently of the fixed-load
-determinant. The correction can remain visible even when the input
-vanishes. For instance \(b=1/\log a\) multiplies the fixation estimate
-by a factor tending to \(e\). For \(\theta_N=1/(2n)\), Section~\ref{sec:10.2}
-bounds the speed up to a factor \(e+o(1)\). At \(\theta_N=\log n+O(1)\) even \(n\pi_0\) is of order one.
-The fixed-load localization margins and spectral gap have no asserted
-uniformity along either sequence. The results concern the diffusion
-above. They give neither a Poisson process limit for its clicks nor a
-speed theorem for a discrete-generation chain.
+Section~\ref{sec:10} proves Theorem~B by comparing two scalar tests.
+The correction can remain visible even when the input vanishes. For
+instance \(b=1/\log a\) multiplies the fixation estimate by a factor
+tending to \(e\). At \(b=1\), however, the two tests leave a factor
+of \(e\) between their leading terms. To determine the constant we
+follow the mass beyond the first two classes during a loss.
+
+\begin{inputtheorem}[Bounded and logarithmically growing mutation input]
+Put \(a=2\alpha N\), \(b=2N\lambda_N\), \(L=\log(ea)\) and
+\(\mathcal R=\gamma_N\Gamma(1+b)e^a/(\lambda_N a^{1+b})\).
+For each fixed \(B>0\), uniformly over \(0<b\le B\) as \(a\to\infty\),
+\begin{equation*}
+ \boxed{\displaystyle
+ \gamma_N=\frac{\lambda_N a^{1+b}e^{-a}}{2^b\Gamma(1+b)}
+          \left(1+O_B\!\left(\frac{L}{a}\right)\right).}
+ \tag{C}\label{eq:C}
+\end{equation*}
+More generally, for all sufficiently large \(a\) and \(0<b\le 2L\),
+with an absolute constant \(C\),
+\begin{equation*}
+ \left|\mathcal R-2^{-b}\right|\le C(1+b)^6 L/a .
+ \tag{\(C'\)}\label{eq:Cabs}
+\end{equation*}
+Thus the relative error \(\lvert 2^b\mathcal R-1\rvert\) is at most
+\(C2^b(1+b)^6 L/a\). For each \(0<\epsilon<1\) this gives a uniform
+relative error \(O(a^{-\epsilon}L^7)\) on
+\(0<b\le(1-\epsilon)\log_2 a\).
+\end{inputtheorem}
+
+At \(b=1\) the interval \([e^{-1},1]\) for possible limits of
+\(\mathcal R\) reduces to the single value \(1/2\). In physical units,
+\[
+ \gamma_N=\tfrac12\alpha a e^{-a}\bigl(1+O(L/a)\bigr)
+ \quad(b=1),\qquad
+ \gamma_N\sim \alpha\frac{(a/2)^m}{(m-1)!}e^{-a}
+ \quad(b=m\in\mathbb N,\ m\ge1\text{ fixed}).
+\]
+Here \(b=1\) specifies the mutation input. Jumps can still skip
+classes. The power \(a^b\) uses the actual input even when \(b\to\beta>0\).
+Replacing \(b\) by \(\beta\) for \(b=\beta+1/\log a\) would lose a factor
+tending to \(e\).
+
+Section~\ref{sec:11} proves Theorem~C independently of the fixed-load
+determinant. It also identifies the stationary density near loss after
+rescaling by the speed and explains why the equivalent fails for
+\(a=b=2N\). The fixed-load localization margins and spectral gap are
+not asserted to be uniform in \(\theta\). The results concern the
+diffusion above. They give neither a Poisson process limit for its
+clicks nor a speed theorem for a discrete-generation chain.
 
 \subsection*{Previous results and the role of the full population}
 Etheridge, Pfaffelhuber and Wakolbinger \cite[Section~5]{EPW} used the
@@ -264,6 +313,10 @@ identifies the range in which multiplying this slope by \(\lambda_N\)
 gives the full speed. A convex test on every threshold gives an upper
 bound. Applied with a different parameter to the first pair, it gives
 a lower bound because the omitted classes increase the noise variance.
+For bounded positive input, the upper bound discards the selection
+exerted by the higher classes. Section~\ref{sec:11}
+retains this term in the stationary test and shows how mutation into
+class two contributes the factor \(2^{-b}\).
 
 \subsection*{Structure of the argument}
 \head{The path to a loss}
@@ -296,7 +349,7 @@ interval. Appendix~\ref{sec:A} describes finite numerical checks.
 Section~\ref{sec:1} and Appendix~\ref{sec:B} use physical units. In
 Sections~\ref{sec:2}--\ref{sec:9} we set \(\alpha=1,\lambda=\theta\)
 and write \(t,N,V\) for selection time, \(n,V_*\), respectively.
-Section~\ref{sec:10} specifies its own scaling. In physical units the
+Sections~\ref{sec:10} and~\ref{sec:11} use selection time and \(a=2n\). In physical units the
 same symbol \(V\) denotes \(\alpha V_*\).
 
 \begingroup
@@ -2344,7 +2397,7 @@ As \(b\to0\), \(e^{a+b}/e^a\to1\) and \(\Gamma(1+b)\to1\).
 The two stationary bounds now give \eqref{eq:33}. Multiplication by
 \(\alpha\) proves Theorem~B.
 
-\head{Bounded input}
+\head{The scalar comparison at bounded input}
 The same comparison yields, uniformly for \(0<b\le B\),
 \[
  e^{-b}-o(1)\le
@@ -2371,7 +2424,10 @@ retains probability at least \(p_L/2\) of the loss, hence a positive
 lower bound under selection. But in stationarity the probability
 of any loss is at most \(\gamma\le B/a\) over this unit interval.
 Thus the case \(k>0,\ W\le L/a\) has vanishing stationary probability.
-Let \(a\to\infty\) and then \(L\to\infty\) to conclude.
+Let \(a\to\infty\) and then \(L\to\infty\) to conclude. Section~\ref{sec:11}
+computes the normalized speed inside this interval. The next
+subsection gives a separate interpretation of the fixation estimate
+and is independent of that calculation.
 
 \subsection{Absorption under a constant tilt}\label{sec:10.3}
 For comparison, a constant tilt gives a finite-time interpretation
@@ -2447,11 +2503,503 @@ averaging the lower bound and using
 in this narrower range. The stationary comparison retains the factor
 \(a^b\) even when the two time requirements on \(T\) are incompatible.
 
+\section{The exact prefactor at bounded and growing input}\label{sec:11}
+
+At an ordinary observation time the fittest class carries nearly all
+the mass when \(b\) is bounded. Yet at the opposite face the derivative
+of the scalar test \(f_a\) is of order \(e^a a^{-b}\) for fixed \(b\).
+In states weighted by this derivative, a mass of order \(1/a\) beyond
+the first two classes can change the leading constant. For example,
+at \(a=12\) the populations \((1/2,1/2,0)\) and \((1/2,1/3,1/6)\)
+have the same fittest fraction. Their scaled masses beyond the first
+pair are zero and two.
+
+We retain this scaled mass as a second variable. A transport equation
+determines its weight along a loss, subject to a terminal value
+independent of the surviving population. The estimates below control
+the resulting error under the original stationary law. Throughout the
+proof of~\eqref{eq:Cabs}, \(r=1+b\), \(L=\log(ea)\), \(0<b\le 2L\) and
+\(a\) is sufficiently large. Constants in these estimates are absolute.
+
+\subsection{Stationary accounting in a moving frame}\label{sec:11.1}
+Use selection time and write \(\gamma=\gamma_N/\alpha\) as in
+Section~\ref{sec:10}. The mutation rate is \(b/a\) and the covariance
+coefficient is \(2/a\). Write \(E\) for expectation under the stationary
+law \(\mu=\mu_N\) of \(Y_i=X_{K+i}\) from Section~\ref{sec:1}.
+In particular the mean load is integrable and \(EW\le b/a\).
+
+Let \(\mathcal J[g]\) be the expected sum of a mark \(g\) over all jumps in a
+stationary selection-time interval of length one. Here \(k\) denotes the number of classes lost in a jump, so
+\(\mathcal J[k]=\gamma\). A
+minus subscript refers to the continuous endpoint in the old coordinates and a plus
+subscript to the same population after shifting by \(k\). With \(\mathcal L\) the
+continuous generator in a fixed frame, It\^o's formula gives
+\begin{equation}
+                 E\mathcal L G=\mathcal J[G_- -G_+].
+ \label{eq:37}
+\end{equation}
+In the current frame write
+\[
+ \begin{gathered}
+ x=Y_0,\quad y=1-x,\quad z=a\sum_{i\ge2}Y_i,\quad
+ U_\ell=a\sum_i(i-\ell)_+Y_i,\\
+ U=U_1,\quad d=U_2=U-z,\quad m=\sum iY_i=y+U/a .
+ \end{gathered}
+\]
+We use \(\ell=1,2\). Here \(0\le z\le ay\), \(0\le z\le U\). Indeed \(U=a(m-y)\)
+and \(d=a(m-y)-z\). Between jumps \(y\) and \(z\) depend only on \(Y_0,Y_1\). Thus
+the mean semimartingale and these two coordinates suffice for~\eqref{eq:37},
+without a Feller generator domain assumption on the full state space.
+
+At a reset \(y_-=1\), both \(U_\ell\) decrease weakly, and \(m_-=k+m_+\) gives the
+exact identity
+\begin{equation}
+                       U_--U_+=a(k-1+y_+).
+ \label{eq:38}
+\end{equation}
+
+For the bracket rate use \([g,h]'\). Summing the original coordinates gives
+\begin{equation}
+ \begin{aligned}
+ \mathcal L y&=x(b-ay-U)/a,\\
+ \mathcal L z&=by+(y-2)z-d+(U-b)z/a,\\
+ [y,y]'&=2xy/a,\qquad [y,z]'=2xz/a,\qquad [z,z]'=2z(1-z/a),\\
+ [y,U_\ell]'&=2xU_\ell/a,\\
+ \mathcal L U_\ell&=b\sum_{i\ge\ell}Y_i
+          -a\operatorname{Cov}_Y(i,(i-\ell)_+).
+ \end{aligned}
+ \label{eq:39}
+\end{equation}
+For example the mutation inflow to \(z\) is \(bY_1=b(y-z/a)\). In the covariance
+the contribution from each pair \(i<j\) is nonnegative. Keeping
+just \(i=0, j>\ell\) proves
+\begin{equation}
+           \mathcal L U\le by-2xU,\qquad
+           \mathcal L d\le bz/a-3xd .
+ \label{eq:40}
+\end{equation}
+
+To justify~\eqref{eq:37}, note that the fixed-frame functions used below are either
+bounded smooth functions of \((y,z)\) or products of a smooth function of \(y\) and
+\(U_\ell\), for fixed parameters. Truncation on compact time intervals is justified
+by Section~\ref{sec:1} and the mean equation~\eqref{eq:B19}. The covariance in~\eqref{eq:39}
+is at most \(W\) since the positive-part function is increasing and
+\(1\)-Lipschitz. The bracket of \(U_\ell\) is at most \(2aW\), and \(xU_\ell^2\le
+a^2 xm^2\le a^2 W\). These bounds and \(Em<\infty\) give integrable continuous
+drifts and true square-integrable martingale parts even for the products. In each
+use with an unbounded factor the reset drop is nonnegative, hence integrable by the
+pathwise identity and these estimates. The minimum has finitely many jumps on
+compact intervals. No stationary second moment of \(m\) is needed.
+
+\subsection{The crossing measure of the scalar test}\label{sec:11.2}
+
+Scale the test of Section~\ref{sec:10.1} by \(a\). For \(t\ge0\) set
+\[
+ \begin{gathered}
+ H(t)=b\int_0^1 u^{b-1}e^{t(1-u)}\,du,\qquad
+ P(t)=\int_0^t H(v)\,dv,\\
+ h(y)=H(ay),\quad F(y)=P(ay)=a f_a(y),\quad A(y)=F(y)+2+b.
+ \end{gathered}
+\]
+In formulas without arguments \(h,F,A\) are evaluated at \(y\). Write \(F_*=F(1)\),
+\(h_*=h(1)\).
+
+Integration by parts gives \(tH'+(b-t)H=b\), with \(H(0)=1\). In particular
+\(F'=ah\) and
+\begin{equation}
+              \mathcal L F=x(b-Uh).
+ \label{eq:41}
+\end{equation}
+We record the scalar estimates
+\begin{equation}
+ \begin{gathered}
+ h+r\le A\le R h,\quad R=4r,\quad
+ |F-h|\le A-h\le \frac{C r^2 h}{1+ay},\\
+ F_*=h_*[1+O(r/a)]=\Gamma(1+b)e^a a^{-b}[1+O(r/a)].
+ \end{gathered}
+ \label{eq:42}
+\end{equation}
+Indeed \(0\le H'\le H\) and \(H'\ge H/2\) for \(t\ge2b\). Consequently \(P(t)\le
+(2b+2)H(t)\), by integrating first up to \(2b\) and then using \(H\le2H'\). Also
+\[
+ P(t)+2+b-H(t)=r+b\int_0^t (H(v)-1)\,dv/v.
+\]
+For \(t\le4r\) the bound by \(R H\) suffices. For \(t>4r\) the part through
+\(t/2\), including \(r\), is at most \(R e^{-t/4}H(t)\) and the rest at most
+\(4bH(t)/t\). This gives both the global estimate and the stronger endpoint
+estimate. In the integral defining \(H(a)\), substitute \(v=au\) and extend to
+infinity. The omitted fraction of the gamma integral is at most \(2^b e^{-a/2}\).
+
+The two stationary relations below distinguish displacement from the first loss.
+\begin{equation}
+              \gamma F_*\le b,\qquad
+              E[xUh]+\mathcal J[F_*-F(y_+)]= b E x.
+ \label{eq:43}
+\end{equation}
+The second relation follows from~\eqref{eq:37} and~\eqref{eq:41}. For the first,
+apply~\eqref{eq:34} to \(F=a f_a\). With \(p_j=1-y_j\) and \(R_j\) as in
+Section~\ref{sec:10.1}, the summand is
+\[
+ bY_j-b(p_j-Y_j)(h(y_j)-1)-aR_jh(y_j)\le bY_j .
+\]
+Summing over absolute thresholds counts every skipped label. We will return to the
+nonnegative deficits in this sum.
+
+We will need more than the total in~\eqref{eq:43}. For any smooth \(\psi\)
+apply~\eqref{eq:37} to a primitive with derivative \(h\psi\). The result is
+\begin{equation}
+ E[xyh\psi'(y)]
+ = E[x(Uh-b)\psi(y)] + a\mathcal J\left[\int_{y_+}^1 h(v)\psi(v)\,dv\right].
+ \label{eq:44}
+\end{equation}
+For \(\psi(y)=\int_0^y g(v)\,dv\), Fubini identifies the measure
+\(E[xyh\mathbf{1}_{\{y\in dv\}}]\) with \(q(v)\,dv\), where
+\begin{equation}
+ q(v)= E[x(Uh-b)\mathbf{1}_{\{y\ge v\}}]
+       +\mathcal J[F_*-F(\max(v,y_+))],\qquad 0\le q(v)\le b.
+ \label{eq:45}
+\end{equation}
+The density is nonnegative almost everywhere by positivity of the measure. The upper
+bound follows by dropping the negative term and using~\eqref{eq:43}. In particular
+\(E[xyh]\le b\) and \(E[xh]\le e+b\log a\) by splitting at \(y=1/a\). This argument
+requires no conditional density hypothesis.
+
+\subsection{Control near the loss face}\label{sec:11.3}
+
+Set \(S=E[yh]\), \(D_2=E[xh U^2]\), and \(\kappa=2(A-h)-b\). By~\eqref{eq:42},
+\(\kappa\ge A-h\ge r\). The product rule, including the bracket term \(2xhU\),
+gives
+\begin{equation}
+ \begin{aligned}
+ \mathcal L(AU)&\le byA-x\kappa U-xhU^2,\\
+ \mathcal L(Ad)&\le (b/a)zA-x(A+\kappa)d-xhUd.
+ \end{aligned}
+ \label{eq:46}
+\end{equation}
+The first product loses at least \(aF_*(k-1+y_+)\) at each reset by~\eqref{eq:38}
+and monotonicity. Thus
+\begin{equation}
+         D_2+aF_*\mathcal J[k-1+y_+]\le R b S.
+ \label{eq:47}
+\end{equation}
+
+Simply dividing~\eqref{eq:45} by \(x\) would give a divergent bound for \(S\). Away
+from \(x<\delta=1/a\) it gives at most \(b\log a\). For the last interval
+use~\eqref{eq:44} with
+\(\psi(y)=(\log(\delta/x))_+\), first capped at a finite height. This is legitimate
+by smooth approximation since the measure on the left has a density. Increasing the
+cap, dropping the negative term, and using
+\(\int_0^\delta\log(\delta/u)\,du=\delta\), we obtain
+\begin{equation}
+ E[yh\,\mathbf{1}_{\{x<\delta\}}]\le
+   D_2^{1/2}\big(E[xh\psi^2]\big)^{1/2}+a\gamma h_*\delta
+   \le 2\sqrt{b\delta D_2}+C b .
+ \label{eq:48}
+\end{equation}
+Indeed \(y\ge1/2\) on the support, and~\eqref{eq:45} gives
+\(E[xh\psi^2]\le2b\int_0^\delta \log^2(\delta/u)\,du=4b\delta\).
+The last term uses~\eqref{eq:42}--\eqref{eq:43}. At an ordinary time \(x>0\) almost
+surely. Monotone convergence on the left recovers the whole endpoint interval.
+
+Hence \(S\le C b L+2b\sqrt{RS/a}\). Absorbing half of \(S\) costs at most \(C b^2
+R/a\). Since \(b\le2L\), this proves
+\begin{equation}
+ S\le C bL,\qquad D_2\le C r b^2 L,\qquad
+ F_*\mathcal J[k-1+y_+]\le C r b^2 L/a.
+ \label{eq:49}
+\end{equation}
+At each fixed \(a,b\) these quantities are finite by \(xU^2\le a^2W\) and
+boundedness of \(h\).
+
+Some useful consequences are
+\begin{equation}
+ E y\le C b/a,\qquad E[xU]\le C b^2/a,\qquad
+ E\left[\frac{yh}{1+ay}\right]\le C b L/a .
+ \label{eq:50}
+\end{equation}
+In fact~\eqref{eq:37} for \(y\) gives \(E[xy]\le b/a\). On \(y\le 1/2\) use \(y\le
+2xy\). For \(y>1/2\) use \(E[y\mathbf{1}_{\{y>1/2\}}]\le S/H(a/2)\) and the
+exponential growth from \(2b\) onwards. Equation~\eqref{eq:40} and the nonnegative
+drops give \(2E[xU]\le b E y\). For the last bound split at \(1/a\) and \(1/2\).
+The first part is at most \(e E y\), the middle at most
+\(2b\int_0^{1/2}(1+av)^{-1}dv\) by~\eqref{eq:45}, and the last at most \(2S/a\).
+
+\subsection{Two estimates for the higher classes}\label{sec:11.4}
+
+The first two estimates of~\eqref{eq:50} do not control the rare states
+in~\eqref{eq:41}. We prove
+\begin{equation}
+ E[xh d]\le C r^2 b^2 L/a,\qquad
+ E\left[\frac{xhU}{1+ay}\right]\le C r^3 b^2 L/a .
+ \label{eq:51}
+\end{equation}
+
+\head{The tail beyond class two}
+Put \(\xi=x+R/a\). The function \(\xi A\) increases in \(y\) since its derivative is
+\((ax+R)h-A\ge0\). Thus \(\xi Ad\) has nonnegative reset drops. Using~\eqref{eq:46}
+and \([x,Ad]'=-2xyhd-2xAd/a\),
+\begin{equation}
+ \begin{aligned}
+ \mathcal L(\xi Ad)
+ &\le (b/a)\xi zA+x d\big\{-\xi(A+\kappa)+y(A-2h)\\
+ &\qquad\quad+(A/a-\xi h)U-(b+2)A/a\big\}\\
+ &\le (b/a)\xi zA-c x h d .
+ \end{aligned}
+ \label{eq:52}
+\end{equation}
+Indeed \(A/a-\xi h\le0\). For \(y\le1/4\), \(-xA+y(A-2h)\le-A/2\). For
+\(y\ge1/4\),~\eqref{eq:42} gives \(A\le3h/2\) for all sufficiently large \(a\) in
+our range. Then \(-xA+y(A-2h)\le-h/2\). Apply~\eqref{eq:37}, \(E[xh z]\le b\)
+from~\eqref{eq:43}, and \(z\le ay\) to get
+\[
+              E[xhd]\le C R(b/a)(b+R S).
+\]
+This is the first estimate. The small offset \(R/a\) both preserves the sign of the
+jump and absorbs the term containing \(Ud\).
+
+\head{The entrance region}
+Write \(t=ay\), \(\varepsilon=1/(2R)\), \(p=(1+\varepsilon t)^{-1}\). The multiplier
+\(pA\) is increasing since \((pA)'=ap(h-\varepsilon p A)\ge ap h/2\), where the
+derivative is in \(y\). In particular~\eqref{eq:37} applies with nonnegative drops to
+\(pAU\). The product rule gives
+\begin{equation}
+ \begin{aligned}
+ \mathcal L(pAU)\le {}&bypA-xp(h-\varepsilon p A)U^2\\
+ &+xpU\{-\kappa+\varepsilon pt(A-2h)
+                +\varepsilon p A(-b-2+2\varepsilon p t)\}.
+ \end{aligned}
+ \label{eq:53}
+\end{equation}
+Here the last two bracket contributions before collecting terms are
+\(-2x\varepsilon p^2 t h U\) and \(-2x\varepsilon p^2 A U\), from the two factors
+\(A,U\) respectively.
+
+The braces are at most \(-\varepsilon h/4\). The last term is nonpositive. For
+\(A>2h\) use \(\kappa\ge A-h\) and \(\varepsilon p t\le1\), giving at most \(-h\).
+For \(3h/2\le A\le2h\) use \(-\kappa\le-h/2\). For \(A<3h/2\) and \(t\ge1\) use
+\(\varepsilon pt\ge\varepsilon/2\), and for \(t<1\) use \(h\le e\) and
+\(\kappa\ge1\). Now~\eqref{eq:37} and~\eqref{eq:50} give
+\[
+ E[xp h U]\le 4Rb\,E[pyh]/\varepsilon
+                 \le C R b^2 L/(\varepsilon^2 a).
+\]
+Since \((1+t)^{-1}\le p\le \varepsilon^{-1}(1+t)^{-1}\), this proves the second
+part of~\eqref{eq:51}. In particular a bulk approximation \(F\sim h\) has not been
+imposed at \(ay=O(1)\).
+
+\subsection{The transport equation and the speed}\label{sec:11.5}
+
+Consider \(G=F(y)V(y,z)\). We want \(V(1,z)=1\) for every \(z\). In the product
+rule, the derivatives of \(F\) reverse the leading drift of \(y\) from \(-xy\) to
+\(xy\) and add \(2xz\) to the drift of \(z\) when \(h\) is replaced by \(F\). The
+term \(-xUh\) in~\eqref{eq:41} contributes \(-xz\) after removing the higher excess
+\(d\). The resulting terms cancel if the following equation holds.
+\begin{equation}
+         xyV_y+(by-yz)V_z+zV_{zz}-xzV=0 .
+ \label{eq:54}
+\end{equation}
+There is no solution depending on \(y\) alone with the required terminal value. At
+\(z=0\) the equation would force \(V_y=0\) throughout the interior, while at any
+\(z>0\) the remaining term would be \(-xzV\). For the two populations at the start
+of this section, \(V=1\) gives residuals zero and \(-1\) respectively. We
+use~\eqref{eq:54} only to construct the test and estimate the exact error below
+without assuming any limiting conditional law.
+
+Inserting \(V=C(y)e^{-w(y)z}\) gives
+\[
+ xy w'=y w+w^2-x,\qquad x C'/C=b w,\qquad w(1)=0,\quad C(1)=1 .
+\]
+To find \(w\), note that a regular solution at \(y=0\) needs \(w(0)^2=1\). The
+nonnegative choice starts at 1, and vanishing at the other end suggests \(w=x/(1+c
+y)\). The coefficient of \(x\) near \(y=1\) requires \(1/(1+c)=1/2\). This gives
+the test
+\begin{equation}
+ w(y)=\frac{1-y}{1+y},\qquad
+ V(y,z)=\left(\frac{1+y}{2}\right)^b
+             \exp\!\left(-\frac{1-y}{1+y}z\right).
+ \label{eq:55}
+\end{equation}
+Direct substitution verifies~\eqref{eq:54} up to both faces. In particular
+\(0<V\le1\) and \(V(0,0)=2^{-b}\). At \(b=1\) we have \(H(t)=(e^t-1)/t\) for
+\(t>0\) and \(V(1/2,z)=(3/4)e^{-z/3}\). The entrance factor \(2^{-b}\) comes from
+integrating \(C'/C=b/(1+y)\), which is the contribution of mutation from class one
+into class two.
+
+\head{Exact residual}
+ By~\eqref{eq:39},~\eqref{eq:41} and~\eqref{eq:54},
+\begin{equation}
+ \begin{aligned}
+ \mathcal L(FV)-b xV
+ ={}&x(h-F)(2yV_y+2zV_z-zV)-xh d V-F d V_z\\
+ &+\frac{F}{a}\{x(b-U)V_y+(U-b)zV_z+xyV_{yy}
+                         +2xzV_{yz}-z^2V_{zz}\}.
+ \end{aligned}
+ \label{eq:56}
+\end{equation}
+For example, the cross term with \(F\) is \(2xh(yV_y+zV_z)\). Also \(y-2+2x=-y\).
+Both signs matter in~\eqref{eq:54}.
+
+From~\eqref{eq:55},
+\[
+ \begin{gathered}
+ |V_y|\le b+2z,\quad |V_z|\le x,\quad
+ |V_{yy}|\le C(b+b^2+z+z^2),\\
+ |V_{yz}|\le2+x(b+2z),\qquad |V_{zz}|\le x^2 .
+ \end{gathered}
+\]
+Using~\eqref{eq:42} and \(z\le U\), the absolute value of~\eqref{eq:56} is bounded
+by
+\begin{equation}
+ C xh\left\{\frac{r^2(by+z)}{1+ay}+r d+
+                  \frac{r}{a}(b^2+by+z+U^2)\right\}.
+ \label{eq:57}
+\end{equation}
+Here every term retains an \(x\). This is essential close to \(y=1\). In particular
+\(bU\le (b^2+U^2)/2\) and \(z\le U\) control the mixed terms. For the first group
+use~\eqref{eq:50}--\eqref{eq:51}, for the second use~\eqref{eq:51}, and for the
+last use \(E[xh]\le e+b\log a\), \(E[xyh]\le b\), \(E[xh z]\le b\)
+and~\eqref{eq:49}. The expectations, in order, are at most
+\[
+        C r^5 b^2 L/a,\qquad C r^3 b^2 L/a,\qquad
+        C r\{b^2(1+bL)+b^2+b+r b^2 L\}/a .
+\]
+In particular their sum is \(O(b r^6 L/a)\), even for very small \(b\).
+
+\head{Ordinary-time and jump normalizations}
+The amplitude \(C(y)=((1+y)/2)^b\) satisfies \(C^\prime(y)=bC(y)/(1+y)\le b\), and
+\(1-e^{-wz}\le z\). Thus
+\begin{equation}
+ |E[xV]-2^{-b}|\le (1+b)E y+E[xU]\le C r b/a.
+ \label{eq:58}
+\end{equation}
+At a jump, \(G_-=F_*\) even if \(k>1\), and convexity gives \(0\le G_+\le y_+F_*\).
+Therefore~\eqref{eq:37} and~\eqref{eq:49} imply
+\begin{equation}
+ 0\le \gamma F_*-E\mathcal L(FV)
+     =\mathcal J[(k-1)F_*+G_+]\le C r b^2 L/a.
+ \label{eq:59}
+\end{equation}
+Combining~\eqref{eq:56}--\eqref{eq:59} proves
+\begin{equation}
+                 \gamma F_*=b\,2^{-b}+O(b r^6 L/a).
+ \label{eq:60}
+\end{equation}
+Since \(\gamma_N=\alpha\gamma\) and \(\lambda_N=\alpha b/a\), we have
+\[
+ \mathcal R=\frac{\gamma F_*}{b}\,
+       \frac{\Gamma(1+b)e^a a^{-b}}{F_*}.
+\]
+By~\eqref{eq:42} the last factor is \(1+O(r/a)\). This proves~\eqref{eq:Cabs},
+hence~\eqref{eq:C} and the stated relative bounds. In particular \(2^b\le
+a^{1-\epsilon}\) and \(r=O(L)\) on the logarithmic window. This completes the proof
+of Theorem~C. \hfill\(\square\)
+
+ For \(0<b\le B\),~\eqref{eq:49} and~\eqref{eq:60} also imply
+\(\mathcal J[k-1+y_+]/\gamma=O_B(bL/a)\). In particular the rate of jumps and the
+rate of lost classes have the same leading term.
+
+\head{The deficit in the scalar upper bound}
+In Section~\ref{sec:11.2} the deficit at threshold zero is \(E[xUh]\), since
+\(aR_0=xU\). Write \(D_{\ge1}\) for the sum of all other deficits. Subtracting the
+second identity of~\eqref{eq:43} from the all-prefix identity gives
+\[
+ 0\le D_{\ge1}= b E y-\mathcal J[(k-1)F_*+F(y_+)]
+       \le b E y\le C b^2/a .
+\]
+In particular \(F_*\mathcal J[k-1]\le C b^2/a\). For \(0<b\le B\),~\eqref{eq:51}
+and~\eqref{eq:60} now give
+\[
+ \frac{E[xh z]}b=1-2^{-b}+O_B(L/a),\qquad
+ \frac{E[xh d]+D_{\ge1}}b=O_B(bL/a).
+\]
+Thus at \(b=1\) the entire limiting deficit of \(1/2\) comes from the scaled upper
+tail at the first threshold. Replacing \(U\) there by \(aY_2\) has the same limit
+since \(0\le U-aY_2\le2d\).
+
+\subsection{The stationary layer on the loss side}\label{sec:11.6}
+
+The preceding argument also determines how much ordinary time the process spends
+with the fittest class close to extinction.
+
+\begin{proposition}[Stationary loss profile]\label{prop:layer}
+For fixed \(B,T>0\), uniformly in \(0<b\le B\) as \(a\to\infty\),
+we have on \(0<s<T\)
+\begin{equation}
+ \frac{\mu\{aY_0\in ds\}}{\gamma}
+       \ \longrightarrow\ \frac{e^s-1}{s}\,ds
+ \label{eq:61}
+\end{equation}
+in total variation, with error \(O_{B,T}(\sqrt{L/a})\). Here \(s\) denotes scaled mass. The speed in the denominator is in selection units. The limiting density
+extends to one at zero.
+\end{proposition}
+
+\begin{proof}
+Set \(v=1-s/a\). For the first term in~\eqref{eq:45},
+Cauchy--Schwarz,~\eqref{eq:45} itself and~\eqref{eq:49} give
+\[
+ \left|E[x(Uh-b)\mathbf{1}_{\{y\ge v\}}]\right|
+ \le \sqrt{D_2\,2b s/a}+b s/a
+ \le C_B b\sqrt{sL/a}+b s/a .
+\]
+Write \(\Delta_s=F_*-F(v)\). Replacing the second term of~\eqref{eq:45} by
+\(\gamma\Delta_s\) costs at most
+\[
+ \Delta_s\,\mathcal J[k-1+\mathbf{1}_{\{y_+>v\}}]
+ \le 2\Delta_s\,\mathcal J[k-1+y_+]\le C_B b^2 s L/a,
+\]
+since \(v\ge1/2\) and \(\Delta_s\le s h_*\). On this interval the scalar equation
+gives \(H'(t)/H(t)=1+O_B(1/a)\) for \(a-T\le t\le a\). Consequently
+\[
+ h(v)/h_*=e^{-s}(1+O_{B,T}(s/a)),\qquad
+ \Delta_s/h_*=(1-e^{-s})(1+O_{B,T}(s/a)).
+\]
+By~\eqref{eq:60}, \(\gamma h_*\) is bounded above and below by positive multiples
+of \(b\) depending only on \(B\). Change variables in~\eqref{eq:45}. The density on
+the left of~\eqref{eq:61} is \(q(1-s/a)/(\gamma s v h(v))\). Subtracting
+\((e^s-1)/s\) costs at most \(C_{B,T}(\sqrt{L/(as)}+L/a)\) almost everywhere. This
+is integrable through zero and proves~\eqref{eq:61}.
+\end{proof}
+The layer on its own would leave the absolute flux undetermined.
+Equations~\eqref{eq:54}--\eqref{eq:60} match it to the ordinary-time population.
+
+\subsection{A counterexample for unrestricted integer inputs}\label{sec:11.7}
+Let \(\alpha=\lambda_N=1\), so that \(a=b=2N\). If the equivalent
+in~\eqref{eq:C} held along every sequence of positive integers, then
+Stirling's formula applied to \((a/2)^a e^{-a}/\Gamma(a)\) would give
+\(-a^{-1}\log\gamma\to\log 2\). In contrast, \eqref{eq:B3}
+and~\eqref{eq:B12} at \(\theta=1\) give
+\[
+ \lim_{N\to\infty}-\frac{1}{a}\log\gamma
+   =\frac{V}{2}\le\frac{V_1}{2}=1-\log 2<\log 2 .
+\]
+This comparison uses the fixed-load logarithmic rate. The proof of~\eqref{eq:Cabs}
+uses only stationary identities and estimates at the given parameters. The largest
+growing range on which the relative
+error tends uniformly to zero remains open.
+
 \appendix
 \section{Finite approximations and diagnostic checks}\label{sec:A}
 We ran \texttt{verify.py} with Python 3.12.14, NumPy 2.5.5 and SciPy 1.18.1.
 The computations check finite identities and illustrate the translation
 mode. The proofs of the limit theorems are analytic.
+
+\head{The bounded-input test}
+Starting from the type drifts and centered covariance, the script
+checks the projected generator and product rules, including the
+residual~\eqref{eq:56}, on 960 rational population and parameter
+combinations. It uses pointwise data satisfying the scalar differential
+equation. Separate checks cover 5,016 thresholds, 400 resets and
+256 Taylor coefficients. Clearing \((1+y)^2\) in~\eqref{eq:54}
+after division by \(V\) leaves two coefficient polynomials of degree
+at most three. The script tests each at four distinct rational points.
+
+For eight inputs it integrates the equations for \(w\) and \(\log C\)
+backwards in \(\log(y/x)\) from \(32\) to \(-32\). At \(b=1\) the
+computed entrance amplitude is \(0.500000000001\). The 32 endpoint
+checks use positive series. The 120 loss-layer checks retain only the
+scalar quotient with the source term omitted. They test the change of
+variables in~\eqref{eq:61}. The stationary estimates and the total
+variation bound require the proof in Section~\ref{sec:11}.
 
 \head{Two different second variations}
 On the normalized prefix \eqref{eq:B1} we solve the finite Hamilton
@@ -3335,12 +3883,48 @@ and \(R'=R+\lambda T+2\).
 \clearpage
 \section*{Scope of the Lean 4 formalization}
 \addcontentsline{toc}{section}{Scope of the Lean 4 formalization}
-The partial formalization contains 179 named theorems and lemmas.
-The archived checker log records \(52{,}900\) declarations, including
-dependencies. The proofs for the infinite-dimensional Fleming--Viot
-diffusion, the minimizing orbit and its uniqueness in the full system,
-the logarithmic rate~\eqref{eq:B3} and the sharp speed asymptotics in
-Theorems~A and~B remain analytic.
+The original Lean archive contains 179 named
+theorems and lemmas. The extended archive retains all 19 of its
+component files and contains 237 named theorems and lemmas in total.
+Both formalizations are partial. The construction of the diffusion,
+the minimizing orbit and its uniqueness in the full system, the
+logarithmic rate~\eqref{eq:B3} and Theorem~A remain analytic.
+
+\head{Conditional speed comparison}
+In the extended archive, \texttt{theoremB\_of\_click\_laws} takes
+fixed \(\alpha>0\), real sequences \(N_i\to\infty\) and eventually
+positive \(\lambda_i\), with \(b_i=2N_i\lambda_i\to0\). It assumes
+\texttt{ClickLaw} for all sufficiently large \(i\). With
+\(a_i=2\alpha N_i\) it proves
+\[
+ \frac{v_i}{[a_i\lambda_i/(e^{a_i}-1)]a_i^{b_i}}\longrightarrow1 .
+\]
+The hypotheses include a deterministic almost sure speed \(v_i\),
+stationarity tests and integrability for unit displacements, the
+threshold identity~\eqref{eq:34} with its moment bounds, and occupation
+inequalities for stopped tests on the first class and the first pair.
+Lean identifies the speed with mean unit displacement and derives the
+comparison using explicit substitute slopes and a bound on the mean
+pair share \(Y_1/(Y_0+Y_1)\). Verifying the hypotheses for the diffusion
+remains analytic, as do the joint estimate~\eqref{eq:35} and the
+integral tests of Section~\ref{sec:10.1}.
+
+The conditional limit requires \(b_i\to0\). It does not cover
+Theorem~C, even at \(b=1\). The factor \(2^{-b}\), the uniform error
+bounds, the loss profile~\eqref{eq:61} and the counterexample in
+Section~\ref{sec:11.7} are proved analytically. Appendix~\ref{sec:A}
+describes the finite checks in \texttt{verify.py}.
+
+\head{Operator and action comparisons}
+The extension also proves simplicity for an abstract observation
+operator under duality, stability, lattice and positivity hypotheses.
+Compactness gives a gap off the fixed line and coercivity with a
+transverse phase penalty. The identification of the operators with
+the Green operators of the orbit remains analytic. The lower action
+comparison in Section~\ref{sec:10.1} assumes the logarithmic speed
+limit, and the two-sided estimate uses a two-class lift bound.
+The factorial estimate~\eqref{eq:B5} assumes strict decrease,
+near-minimizer bounds and the scalar tail inequalities.
 
 \head{Dual action and the two-class minimum}
 For \(p\) in the simplex of~\eqref{eq:B1}, put \(r=v-B^d(p)\). Lean proves that
@@ -3375,6 +3959,7 @@ rank-one updates the proof gives a single coefficient \(\delta>0\) such that
 \]
 This finite identity does not evaluate the Fredholm determinant in~\eqref{eq:A}.
 
+\newpage
 \head{Pair coordinates}
 For \(F=x_0+x_1\ne0\) the explicit quotient rows give the It\^o and
 covariance identities in the finite version of~\eqref{eq:16} and recover
@@ -3386,9 +3971,7 @@ strictly positive, \(x_k>0\) for all \(k\).
 For \(a=2\alpha N\ge2\), Lean verifies the scalar Poisson equation in
 Section~\ref{sec:10.3} on \((0,1)\), both zero boundary values and
 nonnegativity of the test function. Its application to the stopped
-diffusion remains analytic. The convex tests \(f_c\), the two
-stationary bounds and their limiting consequences in
-Sections~\ref{sec:10.1}--\ref{sec:10.2} are also analytic. For an auxiliary reflecting birth--death
+diffusion remains analytic. For an auxiliary reflecting birth--death
 chain with upward rate \(\theta>0\) and downward rate \(i\) at class
 \(i\), Lean proves detailed balance for \(\pi^d\) and solves the
 centered Poisson equation.
