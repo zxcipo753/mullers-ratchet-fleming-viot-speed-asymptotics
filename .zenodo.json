@@ -1,0 +1,28 @@
+{
+  "title": "Sharp speed asymptotics for Muller's ratchet in the classical Fleming–Viot diffusion",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "v1.1.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "<p>We determine the long-time speed of the minimum occupied class in the infinite Fleming–Viot diffusion with proportional selection and irreversible mutation. Each jump contributes the number of classes lost. At every fixed positive ratio \\(\\theta=\\lambda/\\alpha\\), as \\(n=\\alpha N\\to\\infty\\), the physical speed is asymptotic to \\(\\alpha\\sqrt{n}\\,C_\\theta e^{-nV_*}\\).</p><p>The minimum action \\(V_*\\) connects the Poisson equilibrium to its one-class shift. The minimizing trajectory is unique up to translation, and translation spans its decaying Jacobi space. A stationary crossing integral through absorption gives the absolute prefactor in terms of the trajectory, the Itô correction and a reduced Fredholm determinant.</p><p>In a separate low-input limit, for fixed \\(\\alpha>0\\) and \\(N\\lambda_N\\log^2(2\\alpha N)\\to0\\), the speed is asymptotic to \\(2\\alpha N\\lambda_N/(e^{2\\alpha N}-1)\\).</p>",
+  "keywords": [
+    "Muller's ratchet",
+    "Fleming–Viot diffusion",
+    "metastability",
+    "small-noise asymptotics",
+    "Fredholm determinant"
+  ],
+  "language": "eng",
+  "license": "MIT",
+  "access_right": "open"
+}

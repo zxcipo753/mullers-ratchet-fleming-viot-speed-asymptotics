@@ -1,0 +1,3355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=28mm,headheight=15pt,headsep=13pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,67,94}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Sharp speed asymptotics for Muller's ratchet in the classical Fleming--Viot diffusion},
+  pdfauthor={Peiwei Wu and Qian Peng},bookmarksnumbered=true}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1pt plus .3pt}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\frenchspacing
+\allowdisplaybreaks[1]
+\makeatletter
+\def\ps@paper{%
+  \def\@oddhead{\small\itshape Peiwei Wu and Qian Peng\hfil
+      Sharp speed asymptotics for Muller's ratchet}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem*{maintheorem}{Theorem A}
+\newtheorem*{lowtheorem}{Theorem B}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{theorem}[lemma]{Theorem}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Xeta}{\mathcal X_\eta}
+\newcommand{\Ceta}{C_\eta}
+\title{\vspace{-1.1cm}\bfseries\LARGE Sharp speed asymptotics for Muller's ratchet\\[3pt]
+in the classical Fleming--Viot diffusion}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the long-time speed of the least-loaded class in the
+infinite Fleming--Viot diffusion with proportional selection and irreversible
+mutation. At every fixed positive mutation-to-selection ratio, the speed in
+selection time is asymptotic to \(C_\theta\sqrt n\,e^{-nV_*}\), where
+\(n=\alpha N\). We characterize the action \(V_*\) by a trajectory from
+the Poisson equilibrium to its one-class shift. We prove that the minimizing
+trajectory is unique up to translation and that translation is its only
+decaying Jacobi field. An ordinary Fredholm determinant with this direction
+removed gives the absolute constant. We evaluate a stationary crossing
+integral through absorption, counting all classes lost. A separate argument
+gives the speed when the mutation input tends to zero sufficiently fast.
+\end{abstract}
+
+\section*{The speed and the order of limits}
+\pdfbookmark[1]{The speed and the order of limits}{intro}
+Write \(X_i(t)\) for the frequency of individuals with \(i\) mutations.
+Mutation only increases the index. Once the least-loaded class is lost,
+its index can never be occupied again. The question is how fast this
+lower edge advances over many losses. Even when a typical path spends
+most of its time near mutation--selection balance, its long-time speed
+depends on the entire path by which it leaves that balance.
+
+Let \(x=(x_i)_{i\ge0}\) be a probability vector, \(x_{-1}=0\), and
+\(m(x)=\sum_{i\ge0}i x_i\). For \(\alpha,\lambda,N>0\), the drift and
+quadratic covariation in physical time are
+\begin{equation*}
+\begin{aligned}
+ b_i(x)&=\alpha(m(x)-i)x_i+\lambda(x_{i-1}-x_i),\\
+ \dd[X_i,X_j]_t&=N^{-1} A_{ij}(X(t))\,\dd t,
+ & A(x)&=\operatorname{diag}x-xx^* .
+\end{aligned}
+\end{equation*}
+We assume \(\sum_i e^{b i}X_i(0)<\infty\) for every \(b>0\). Define
+\[
+ K(t)=\min\{i:X_i(t)>0\},\qquad
+ \gamma_N=\lim_{t\to\infty}\frac{K(t)}{t},\qquad
+ \theta=\frac{\lambda}{\alpha},\qquad n=\alpha N .
+\]
+A jump from \(k\) to \(k+j\) contributes \(j\) to the displacement. We
+take the time limit at each fixed triple of parameters. By
+Heinzel's theorem \cite[Theorem~1.1]{H}, the limit exists almost surely,
+is deterministic and belongs to \((0,\lambda]\). Section~\ref{sec:1}
+gives an independent proof that also constructs the stationary law seen
+from the minimum at ordinary observation times.
+
+In selection time \(s=\alpha t\), the rates are \(1,\theta\) and the
+covariance per unit time is \(A/n\). The deterministic equilibrium with
+minimum zero is \(\pi_i=e^{-\theta}\theta^i/i!\). Denote its shift by
+\(k\) places, with zeros inserted on the left, by \(\pi^{[k]}\).
+Use the drift \(b_\theta\) with rates \(1,\theta\) in the variational
+problem
+\begin{equation*}
+ V_*=\inf_{x(-\infty)=\pi,\; x(+\infty)=\pi^{[1]}}
+ \frac12\int_{\mathbb R}\sum_{i\ge0}
+       \frac{(\dot x_i-b_{\theta,i}(x))^2}{x_i}\,\dd s .
+\end{equation*}
+Both limits are in \(\ell^1\). Paths in the simplex are locally absolutely
+continuous in that norm, with locally bounded mean and locally integrable
+second moment. We set \(0/0=0\) and charge infinite cost for a nonzero
+residual at zero mass. The dot in this problem denotes a selection-time
+derivative.
+
+\begin{maintheorem}[Fixed positive load]
+For every fixed \(0<\theta<\infty\), the action \(V_*\) is finite and
+strictly positive. The infimum is attained by just one orbit modulo
+time translation. Its decaying Jacobi fields are exactly the multiples of
+its time derivative. As \(n=\alpha N\to\infty\) at this fixed ratio, the
+physical speed satisfies
+\begin{equation*}
+ \boxed{\displaystyle
+ \gamma_N\sim \alpha\sqrt n\,
+ \frac{\exp\!\left(\int_{\mathbb R}P(t)C_0(R(t))\,\dd t\right)
+              \|B^*\dot P\|_2}
+ {\sqrt{2\pi\,\det{}'\mathcal D}}\,
+ e^{-nV_*}.} \tag{A}\label{eq:A}
+\end{equation*}
+The quotient \(C_\theta\) is finite, positive and determined by the orbit
+and its linearized evolution.
+\end{maintheorem}
+
+\head{How to read the constant}
+The orbit is written in coordinates \(R=(y,r)\) with
+\(F=x_0+x_1,\ y=x_0/F,\ r_i=x_i/F\) for \(i\ge2\).
+The pair has positive mass at both endpoints, even as \(x_0\) vanishes.
+Equation~\eqref{eq:16} specifies the chart drift \(b^c+C_0/n\) and
+covariance \(BB^*/n\). The momentum \(P\) is the covector conjugate to
+\(R\). With this covector held fixed, the linear response \(\mathcal T\)
+sends a noise input to the population perturbation arriving from the
+infinite past. Write \(K_c\) for the state Hessian of the chart
+Hamiltonian. Then \(\mathcal D=I-\mathcal T^*K_c\mathcal T\), and the
+prime means the ordinary Fredholm determinant on
+\((B^*\dot P)^\perp\). Section~\ref{sec:7} gives the operators explicitly.
+The time integral and the \(L^2\) norm in \eqref{eq:A} are in selection
+units. For fixed physical rates the barrier is \(\alpha V_*\), and
+the coefficient of \(\sqrt N\) is \(\alpha^{3/2}\) times the quotient.
+
+\head{Spaces and boundary conditions}
+Let \(\ell^1_\rho\) have norm \(\|z\|_{\ell^1_\rho}=\sum_i \rho^i|z_i|\), \(\rho\ge1\). We use the
+ordinary sum norm \(\|\cdot\|_1\) for endpoint limits and random paths.
+For linearization on the simplex fix any \(\rho>1\) and use
+\[
+ E=\{z\in\ell^1_\rho:\textstyle\sum_i z_i=0\},\qquad
+ E^*=\{p:\sup_i\rho^{-i}|p_i|<\infty\}/\{\text{constants}\}.
+\]
+The pairing is \(\langle p,z\rangle=\sum_i p_i z_i\). We fix the
+representative \(p_0=0\) in the dual or, equivalently, use the centered
+score \(u=p-\langle x,p\rangle\mathbf{1}\) along the orbit.
+The score endpoints in supremum norm are \(0\) and \(-2\ind_{\{0\}}\).
+The state converges in every fixed exponential weight. These stronger
+properties follow from optimality in Sections~\ref{sec:2}--\ref{sec:3}.
+
+A \emph{decaying Jacobi field} is a mild solution \((z,v)\) of the
+linearized Hamilton equations \eqref{eq:12} in \(E\times E^*\), with
+\(\|z(t)\|_{\ell^1_\rho}+\|[v(t)]\|_{E^*}\to0\) at both ends. We use the quotient
+norm, or the equivalent weighted supremum norm in the fixed gauge.
+Section~\ref{sec:5} proves exponential decay and identifies these fields
+with the noise kernel. For the pair chart, the state and dual norms are
+the sum and supremum norms on \(\mathbb R\oplus\ell^1(\{2,3,\ldots\})\)
+and its dual. Section~\ref{sec:7} proves the equivalence of the two
+decay conditions under the cotangent map. The real noise spaces are
+\(L^2(\mathbb R;\ell^2)\) on the simplex and
+\(L^2(\mathbb R;\mathbb R\oplus\ell^2(\{2,3,\ldots\})\oplus\mathbb R)\)
+in the chart. The last factor supplies the common noise of the high
+coordinates.
+
+We use \emph{stable} for the critical connections specified in
+Section~\ref{sec:6}, with the above ends, the score signs of
+Section~\ref{sec:3} and nonnegative second variation in the sense of
+Section~\ref{sec:5}. Uniqueness holds in that class. The argument leaves
+open the existence of other, unstable critical points.
+
+\begin{lowtheorem}[Vanishing mutation input]
+Fix \(\alpha>0\) and let \(N\to\infty\), with \(\lambda_N>0\).
+If \(N\lambda_N\log^2(2\alpha N)\to0\), then
+\[
+             \gamma_N\sim\frac{2\alpha N\lambda_N}{e^{2\alpha N}-1}.
+\]
+\end{lowtheorem}
+Section~\ref{sec:10} proves this independently of the fixed-load
+determinant. For example, \(\theta_N=1/(2n)\) lies between the two
+regimes. At \(\theta_N=\log n+O(1)\) even \(n\pi_0\) is of order one.
+The fixed-load localization margins and spectral gap have no asserted
+uniformity along either sequence. The results concern the diffusion
+above. They give neither a Poisson process limit for its clicks nor a
+speed theorem for a discrete-generation chain.
+
+\subsection*{Previous results and the role of the full population}
+Etheridge, Pfaffelhuber and Wakolbinger \cite[Section~5]{EPW} used the
+deterministic evolution to relate the size of the best class to the
+mean load through relaxed Poisson profiles. The need for a profile is
+already visible in the first drift, \(b_{\theta,0}=(m-\theta)x_0\).
+Two states with the same \(x_0\) can have different tendencies to recover.
+Neher and Shraiman \cite[eqs.~(28)--(33)]{NS} incorporated delayed
+feedback in a reduced path integral. They minimized the action
+numerically and approximated the fluctuation factor, including a fitted
+multiplier \(2.5\). Their prediction already has the square-root and
+exponential dependence in \eqref{eq:A}. Here the action uses the full
+covariance, and we derive the absolute multiplier with relative error
+\(o(1)\).
+
+Metzger and Eule \cite{ME} used a two-type Moran approximation and a
+WKB calculation for rare loss. There is a concrete obstruction to
+retaining only finitely many classes in our diffusion. Normalize the
+first \(d+1\) frequencies by their sum. Their drift closes, but the
+covariance still depends on the retained mass, as in \eqref{eq:B6}.
+Even the deterministic actions of the normalized models satisfy
+\(V_{d+1}<V_d\) for every finite \(d\), by \eqref{eq:B15}. At
+\(\alpha=\theta=1\), for instance, \(V_1=2(1-\log 2)\) while
+\(V_*\le (2/e)V_1\) by \eqref{eq:B4}. Thus even an exact
+two-class calculation would miss an exponential factor in the speed.
+
+For the diffusion, Audiffren and Pardoux \cite{AP} proved finite first
+loss with an exponential moment. Mariani, Pardoux and Velleret \cite{MPV}
+obtained quasi-stationary convergence for the process killed at a click,
+including the infinite system. Uniformity in the type cutoff in their
+convergence estimates addresses a different limit from \(n\to\infty\).
+For the same displacement and initial conditions used here, Heinzel
+\cite[Theorem~1.1 and Proposition~2.7]{H} proves the fixed-population
+law by studying the chain at clicks and the lengths and displacements of
+its cycles. We use a coupling in physical time to integrate over
+stationary observation windows. The proof of \eqref{eq:A} requires
+control of exceptional windows on a scale smaller than the speed itself.
+
+Heinzel, Pfaffelhuber and Wakolbinger \cite[Remark~1.1]{HPW} derived
+the stochastic equation for \(Q=X_0/X_1\). Our scalar coordinate is
+\(Q/(1+Q)\) where \(X_1>0\). We retain the other coordinates to keep
+the exact noise and the It\^o correction. Their Theorem~1.2 and
+Corollary~1.3 expand products of generating functions and derived
+observables from the Poisson start at fixed times. Remarks~1.4 and~2.2
+explain the selection-time scaling and the restriction on time
+horizons. A remainder of order \(n^{-2}\) on bounded time intervals
+cannot distinguish a stationary rate of order \(\sqrt n\,e^{-nV_*}\)
+from zero.
+
+In the tournament model, selection depends on the sign of the load
+difference. The size of the best class then evolves as a birth--death
+chain. This is the setting of the click limits of Gonz\'alez Casanova,
+Smadi and Wakolbinger \cite[Theorem~2.2]{GSW} and Igelbrink, Smadi and
+Wakolbinger \cite[Theorem~2.3]{ISW}, the extinction-time estimates of
+Igelbrink et al.\ \cite[Theorem~3.4]{IGSW}, and the analysis of the
+second class at extinction by He \cite{He}. In the present model the
+magnitude of each load difference enters the selection term.
+
+At very low input the classical fixation calculation gives a useful
+comparison \cite{GLB,SB}. With \(a=2\alpha N\), the two-type fixation
+probability of a disadvantaged type solves \(f''=a f'\) with
+\(f(0)=0,\ f(1)=1\). Consequently \(f'(0)=a/(e^a-1)\). Theorem~B
+justifies multiplication of this slope by \(\lambda_N\) in the full
+stationary system, including the contribution of possible skipped classes.
+
+\subsection*{Structure of the argument}
+\head{The path to a loss}
+Section~\ref{sec:1} constructs the stationary process. Appendix~\ref{sec:B}
+proves the projection estimates, the logarithmic rate and the moment
+bounds used in the main argument. Section~\ref{sec:2} shows that an
+optimal path ends at the first shift. A path losing two classes would
+have to suppress the inflow into class one as well. This costs a strictly
+positive fraction of the remaining action. Section~\ref{sec:3} derives
+the equations and endpoint estimates.
+
+\head{Uniqueness of the orbit}
+The state Hessian gives a product of two observations of the population
+variation. The product need not have a sign. Sections~\ref{sec:4}--\ref{sec:5}
+show that all four covariance kernels of these observations are
+strictly positive. This makes the translation mode simple. Two isolated
+minima could still exchange optimality. Section~\ref{sec:6} continues
+the full stable class and counts its elements at small load.
+
+\head{The source of the prefactor}
+Section~\ref{sec:7} constructs the determinant. Section~\ref{sec:8}
+assigns to each typical loss a single crossing of a smoothed observation.
+In Section~\ref{sec:9} the derivative at that crossing cancels the
+normalization of the translation mode. The terminal momentum is nonzero,
+so actual absorption matters even after a change of measure. We bound
+exponential moments separately near absorption and on a fixed central
+interval. Appendix~\ref{sec:A} describes finite numerical checks.
+
+\head{Units used below}
+Section~\ref{sec:1} and Appendix~\ref{sec:B} use physical units. In
+Sections~\ref{sec:2}--\ref{sec:9} we set \(\alpha=1,\lambda=\theta\)
+and write \(t,N,V\) for selection time, \(n,V_*\), respectively.
+Section~\ref{sec:10} specifies its own scaling. In physical units the
+same symbol \(V\) denotes \(\alpha V_*\).
+
+\begingroup
+\renewcommand{\contentsname}{Contents}
+\small
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{A stationary law in physical time}\label{sec:1}
+
+The fixed-population speed law is due to Heinzel~\cite{H}. We give a
+direct construction in continuous time. It yields a recentered invariant
+law \(\mu_N\) with integrable mean and the identity
+\(\gamma_N=\lambda-\alpha\mu_N W\), where \(W\) is the load variance.
+The stationary observation windows in Sections~\ref{sec:8} and~\ref{sec:9}
+will be sampled from this law.
+
+\head{Construction}
+First set selection to zero. Cap mutation at \(d\) and project the initial law
+by sending labels to \(i\wedge d\). Finite systems can be obtained by the frequency
+chains on a mesh \(1/L\) with rate \(L^2 x_i x_j/(2N)\) for each ordered replacement
+\(j\to i\) and rate \(L\lambda x_i\) for mutation at \(i<d\). The jumps vanish,
+the drifts and brackets converge uniformly, and the bounded drift and bracket
+give tightness by the stopping-time increment criterion. Taylor expansion gives
+the cylinder martingale problem.
+
+Uniqueness follows by applying the generator to sampling monomials. Each unordered
+pair of sample lines merges at rate \(1/N\) with its two tests multiplied, and
+each line has the mutation semigroup (Poisson increments capped at the top).
+This follows from the product rule, with the negative product term giving the
+holding rate. Conditioning on the first merger, or solving the bounded degree
+moment equations, gives all moments and then all finite-dimensional laws. Capping
+again is consistent, since block covariance sums to the covariance of block masses.
+
+In the consistent family, the exponential moment of order \(b>0\), multiplied
+by \(e^{-\lambda(e^b-1)t}\), is a nonnegative supermartingale. The maximal inequality
+and passage up the caps bound every such moment uniformly on compact times almost
+surely. A stronger weight makes the tails uniformly small in a weaker one. This
+constructs a continuous process in every exponential weight and proves neutral
+uniqueness by capping.
+
+Write \(M=m(X),\ W=\sum (i-M)^2 X_i\). Under neutrality the density through time \(t\)
+\[
+ Z_t=\exp\{N\alpha(M_0+\lambda t-M_t)
+                  -N\alpha^2\textstyle\int_0^t W_s\,ds/2\}
+\]
+is the stochastic exponential for the score \(-\alpha i\). It is bounded above
+on each fixed interval for each start. Girsanov gives the required selection.
+Removing selection up to bounds on the moments proves uniqueness by localization.
+More explicitly, the stopped neutral law is unique by appending a neutral continuation,
+and the reverse density is stopped with bounded bracket. The exit probabilities
+vanish by the constructed law, or by the same exponential-moment supermartingales
+since selection contributes a nonpositive covariance for increasing tests.
+
+The construction is measurable in the start (finite moments and limits, then
+the density). Conditioning the stopped cylinder martingales at a stopping time
+and using uniqueness gives the strong Markov property. Zero prefixes stay zero
+by the nonnegative stopped integrating-factor inequality. The minimum has finitely
+many jumps on compact intervals since it is nondecreasing and bounded by \(M\).
+
+The mean martingale gives~\eqref{eq:B19}--\eqref{eq:B20}. In particular from
+any restart with origin the minimum, the increase in \(m(Y)\), where \(Y_i=X_{K+i}\),
+over at most \(h\) is bounded by a nonnegative random variable with tail above
+\(\lambda h+z\) at most \(e^{-2N\alpha z}\). The relative process is Markov by
+translation invariance. The space of relative states with all exponential moments
+and \(Y_0>0\) is standard Borel.
+
+\head{A common part of transition laws}
+At a fixed \(h>0\) the neutral endpoint law after recentering dominates \(p_h\nu_h\)
+independently of the start, for some \(p_h>0\). Here are details avoiding any
+assumption of an infinite genealogy. For a sample of size \(l\) the time to one
+ancestor is a sum of independent exponentials of rates \(\binom j2/N,\ 2\le j\le l\).
+Even the infinite sum is below \(h/2\) with positive probability, by a small
+expected tail and finitely many independent positive probabilities. On this event
+all sampled labels differ from their common ancestral label by increments independent
+of the starting law. The recentered empirical measure therefore has a common
+sublaw of mass at least \(p_h\).
+
+These sublaws are tight since the full empirical laws from a point mass converge
+weakly in the ordinary simplex in \(\ell^1\). Indeed conditional i.i.d.\ sampling
+converges there, and eventually sees the actual minimum. A subsequential limit
+of the common sublaws is dominated by every recentered endpoint law by testing
+against bounded nonnegative continuous functions. It is supported on the stated
+state space. This proves the claim.
+
+The same finite-sample argument gives positive probability of a loss under neutrality,
+since a mutation on the remaining common trunk has probability at least \(1-e^{-\lambda h/2}\).
+Pass to the limit in the probability that no sample has the starting minimum.
+The density is strictly positive so the selected probability is positive too.
+
+For two starts with \(W\le R\), under neutrality \(\mathbb E W_s\le R+\lambda s\)
+by the square-moment equation, and \(M_h-M_0-\lambda h\) has variance at most
+\((Rh+\lambda h^2/2)/N\). Restrict each neutral law to \(\int_0^h W_s ds\le D\)
+and \(M_h-M_0-\lambda h\le D\), losing less than \(p_h/4\) for \(D\) fixed large.
+On this restriction \(Z_h\) has a common strictly positive lower bound. Removing
+the lost masses from the common part shows that the two selected transition laws
+overlap by at least \(\epsilon(R,h,N)>0\). Also, uniformly from such starts,
+\(m(Y_h)\le C(R,h,N)\) with probability at least some \(p>0\), by taking a bounded-mean
+subset of the original common part of mass greater than \(p_h/2\).
+
+\head{Recurrence and coupling}
+Couple two copies independently until \(W^1+W^2\le R\), where \(R>2\lambda/\alpha\).
+The expected wait is at most \((m_1+m_2)/(\alpha R-2\lambda)\) by stopping the
+two absolute means with new origins. At that time couple the relative endpoints
+one unit later by the overlap just proved, then fill the blocks by conditional
+path laws. Such kernels are measurable by disintegration (the common density
+is the smaller of the two densities relative to their sum). On success use identical
+relative futures, including the same subsequent loss increments. On failure repeat.
+
+The success time is a.s.\ finite and its tail tends to zero uniformly for initial
+laws of bounded expected sum of means. Indeed the probability of \(l\) failures
+is at most \((1-\epsilon)^l\). For any fixed \(l\) the expected time spent up
+to those trials or success is bounded uniformly, since the expected sum of means
+on paths still active increases by at most \(2\lambda\) per trial by stopping
+and nonnegativity. Thus the transition laws converge to one another in total
+variation with this uniformity.
+
+For existence consider the two-unit skeleton. Write \(m=m(Y(0)),\ m'=m(Y(2))\),
+and let \(Z\) bound the positive increment as above. Choose \(D_1>\sup\mathbb E Z+1\).
+If the chance of hitting \(W\le R\) by time one is below \(1/2\),~\eqref{eq:B19}
+gives \(\mathbb E(m'-m)\le2\lambda-\alpha R/2<-D_1\) for sufficiently large fixed
+\(R\). Otherwise, one unit after such a hit the bounded-mean event above has
+probability at least \(p\) conditionally. For the remaining time at most one
+use the mean overshoot bound. Consequently \(m'\le C'\) with probability at least
+\(p/4\), which also gives \(\mathbb E(m'-m)<-D_1\) for \(m\) large enough. Since
+\[
+ (m')^2-m^2\le m(m'-m)+mZ+Z^2,
+\]
+the expected square drift is bounded by \(C''-m\). The Ces\`aro laws of this
+skeleton from a point mass have bounded first moment. To see the Cauchy property
+in total variation, shift two such averages by the same large fixed number of
+steps. Apply the uniform coupling to the shifted averages and bound the shift
+errors by twice the shift divided by each sample length. Their limit \(\mu_N\)
+is invariant, with finite first moment. Coupling gives uniqueness even for arbitrary
+starting laws by truncation, hence invariance under all times by commutation.
+
+In stationarity the unit path blocks including their loss counts are mixing by
+the same coupling (first for finite block events by conditioning, then by approximation).~\eqref{eq:B19}
+and integrability show \(\mu_N W\le\lambda/\alpha\) and
+\[
+ \mathbb E_{\mu_N}K(t)=t(\lambda-\alpha\mu_N W)=t\gamma_N
+\]
+with initial minimum zero. The rate is positive by the one-block loss probability.
+The ergodic theorem and monotonicity give the a.s.\ limit, and coupling transfers
+it to every start. This argument needs neither uniform click times nor a stationary
+law sampled at clicks. Appendix~\ref{sec:B} proves the additional bounds used
+below, in particular subexponential moments of every fixed order as \(N\to\infty\).
+
+\head{Why a stationary count is useful}
+A start close to the loss face may experience a click before
+relaxation with probability close to one. For example, set
+\(x_0=N^{-2},\ x_1=1-x_0\). Equation~\eqref{eq:B25} on the two-class
+projection gives loss by time \(1/\alpha\) with probability tending
+to one. Any argument that restarts at such a state must count a
+possible loss during relaxation. Stationary integration keeps that
+contribution.
+
+\section{Whole-line minimizers and near exits}\label{sec:2}
+
+Use \((Hf)_i=-i f_i+\theta f_{i+1}\), \(c=m-\theta\), \(\pi_i=e^{-\theta}\theta^i/i!\).
+Write \(\pi^{[k]}\) for the shift by \(k\). On a compact interval the action
+is
+\begin{equation}
+ I=\int e\,dt,\qquad
+ \dot x=H^*x+cx+xu,\quad xu=(x_i u_i)_i,\quad
+ \langle x,u\rangle=0,\qquad e=\tfrac12\sum x_i u_i^2.
+ \label{eq:1}
+\end{equation}
+We require an absolutely continuous simplex path with bounded mean and integrable
+second moment on compact intervals. The zero-coordinate convention is that of~\eqref{eq:B2}.
+Use the integral on the entire line for whole-line paths. The infimum from \(\pi\)
+to \(x_0=0\) in finite free time is \(V=\inf_d V_d>0\) of~\eqref{eq:B2}--\eqref{eq:B4}.
+
+Projection gives the lower bound by~\eqref{eq:B7} since the minimum prefix mass
+tends to one on each compact path. The reverse follows from the infinite lift~\eqref{eq:B8},
+convergent by the bounded common diagonal and the triangular exponential on finite
+intervals. More generally a prescribed projected control can be lifted from any
+starting vector with positive prefix mass, taking zero scores above the prefix.
+In~\eqref{eq:B8} initialize the omitted entries by dividing them by the initial
+prefix mass. The cost is at most the projected cost. The birth semigroup preserves
+bounded first moment and has integrable second moment over finite time from finite
+first moment by its diagonal damping.
+
+In particular the whole-line variational assertion to prove is
+\[
+ V=\min\left\{I_{\mathbb R}(x)\ \middle|\quad
+     x(-\infty)=\pi,\quad x(+\infty)=\pi^{[1]}\right\},
+\]
+with limits in sum norm. For example, a trajectory with \(x_0\) tiny could in
+principle approach a face missing two or more classes. We need to rule out those
+faces before treating the first pair as coordinates.
+
+\begin{proposition}[Compactness near the exit cost]\label{prop:compact}
+Consider finite paths with initial vectors tending to \(\pi\) in \(\ell^1\),
+initial means bounded by a fixed \(M_0\), terminal zeroth mass tending to zero
+and \(I\le V+o(1)\). Stop each path when \(x_0\) first hits its terminal level. The following
+assertions hold on subsequences.
+
+\begin{itemize}
+\item Center at the first \(x_0=\pi_0/2\). Both time lengths from there to the
+ends diverge. In the uniform \(\ell^1\) metric the centered paths approach restrictions
+of a whole-line minimizer from \(\pi\) to \(\pi^{[1]}\).
+\item This remains true through the first hit without requiring any upper bound
+on duration. In particular a bounded time from the centering level to a vanishing
+level, or a terminal vector a fixed distance from \(\pi^{[1]}\), entails a strict
+excess over \(V\) when the endpoint tolerances are sufficiently small.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+For a path that ends at zero we can truncate at a positive level.
+We first extract a path which may a priori end at any shifted well.
+A comparison of the remaining action will force the shift to be one.
+
+The interval estimate preceding~\eqref{eq:B17}, on a path-specific large projection
+of mass at least \(1/2\), gives a common mean bound \(C\) independent of duration,
+by subdivision into intervals of small cost and then passage up the cutoffs.
+On each bounded interval the drift has bounded sum norm and the control increment
+is at most \(\sqrt{2I\,\Delta t}\) in sum norm. This gives local compactness.
+
+For lower semicontinuity we use the following projection argument. On paths with
+a common mean bound \(R\), take the lower bound \((1-R/(d+1)) I_d\) on large
+normalized projections. For the converse, bounded projected actions imply locally
+bounded integrated second moments by~\eqref{eq:B16} and Fatou. The projected
+means converge pointwise and in local \(L^2\). Testing the residual on any fixed
+finite coordinates and completing squares gives the limiting action at most the
+liminf as \(d\to\infty\), including on faces by the regularized tests of~\eqref{eq:B23}.
+The residual has integrable sum norm by Cauchy--Schwarz. This gives absolute
+continuity by summing the equations.
+
+These arguments also show that a finite or infinite path from the left limit
+\(\pi\) to a vanishing zeroth mass costs at least \(V\) if the mean is uniformly
+bounded. Indeed on a fixed large projection join its initial point near \(\pi^d\)
+by a unit linear interpolation of vanishing cost and finish by~\eqref{eq:B10},
+then increase \(d\).
+
+Whole-line paths of finite action from \(\pi\) with the stated \(\ell^1\) limit
+also have uniformly bounded means. For this, start the interval argument on each
+fixed large projection sufficiently far left near \(\pi^d\), where its mean is
+bounded independently of \(d\), taking the projection sufficiently large for
+mass \(1/2\) on the rest up to the time in question. The left tail has this mass
+already by the limit.
+
+From any intermediate state with \(x_0=y\) small we can finish at cost at most
+\(C_1 y\) by fixing \(d>2C+1\) and lifting~\eqref{eq:B10}. Consequently the remaining
+cost in our sequence is at most
+\begin{equation}
+                        C_1 y+o(1) .
+ \label{eq:2}
+\end{equation}
+Uniformity follows by contradiction at offending times. After appending the finish,
+the projected lower bounds just proved apply to the whole concatenation, whose
+mean is uniformly bounded by the same interval argument. For the limiting minimizer
+the error in~\eqref{eq:2} is zero. Before hitting zero,
+\[
+ \sqrt{x_0(t+h)}\ge e^{-\theta h/2}\sqrt{x_0(t)}
+                            -\sqrt{h I_{[t,t+h]}/2}.
+\]
+This follows by the scalar integrating factor, using \(c\ge-\theta\). With \(h\)
+small,~\eqref{eq:2} leaves a fixed fraction of the square root at each of finitely
+many steps from a small fixed level (apply after the last such level if necessary).
+Hence the right length diverges and no finite-time zero occurs in the centered
+limit.
+
+The left length diverges as well. Otherwise the initial limit segment from \(\pi\)
+could be extended by the constant well to the left. The endpoint argument below
+still applies to that extension and gives a whole-line minimum, which Section~\ref{sec:3}
+shows cannot agree with the well on a left half-line.
+
+On either tail of the local limit, segments of fixed length have vanishing cost.
+Every limit of such segments is deterministic by projection. From any start with
+its lowest mass at least \(a>0\) the deterministic flow tends uniformly to the
+corresponding shifted Poisson law by~\eqref{eq:B9}, and retains lowest mass at
+least \(ae^{-\theta}\). On the left this gives the limit \(\pi\) by looking back
+a fixed long time. On the right take the least \(k\) with positive limsup of
+\(x_k\), which exists by the mean bound. Lower coordinates vanish in the limit.
+Starting sufficiently late with \(x_k\ge a\) for \(a\) below both that limsup
+and \(\pi_0/4\), a fixed long block ends with \(x_k>2a\) and keeps \(x_k\ge ae^{-\theta}/2\),
+by compactness and the deterministic formula. Iteration and a look back give
+the limit \(\pi^{[k]}\).
+
+The possibility \(k=0\) would require a further cost at least \(V\) on the original
+sequence after times tending to this returned well, by the projected bound. The
+segment reaching the centering level has strictly positive cost in the limit,
+since the only deterministic solution with the incoming limit is the well. This
+excludes \(k=0\). Thus the limit costs \(V\), exhausting all the available action.
+
+\head{Excluding the loss of a second class}
+At late time \(t\) the remaining optimal cost satisfies
+\begin{equation}
+                  I_{[t,\infty)}\le(2k+o(1))x_0(t).
+ \label{eq:3}
+\end{equation}
+Indeed, on a fixed prefix \(d>k\) the limiting normalized shift is a fixed point
+of~\eqref{eq:B1}, with zeroth per-capita drift \(k\) there. Over a fixed horizon
+\(L\), use projected score \(-g\) at zero only, with \(s=k+\eta,\ a=1-\eta\)
+and
+\(g=2s/[a(1-e^{-s(L-v)})]\) at elapsed time \(v<L\). While close to the fixed
+point the per-capita drift is at most \(s\) and \(1-p_0\ge a\). Then \(g'=ag^2/2-sg\)
+gives \((gp_0)'\le-g^2p_0(1-p_0)/2\). The added drift is bounded by \(2g(0)p_0(0)\)
+in sum norm, so Gronwall ensures closeness for all \(L\) when starting late.
+Lift and compare, giving the bound \(g(0)x_0(t)/r_d(t)\). Send \(t\), then \(d,L\)
+to infinity and \(\eta\) to zero.
+
+For \(k\ge2\), on the same late tail \(c\ge k-\eta\) by lower semicontinuity
+of the mean. In the action dual inequality with constant scores \((-2s_0,-2s_1,0,\ldots)\),
+\(s_j=k-j-\eta\), dropping the positive squared mean gives
+\[
+ I_{[t,\infty)}\ge 2s_0 x_0(t)+2s_1 x_1(t)
+                       +2s_1\theta\int_t^\infty x_0(v)\,dv .
+\]
+The square-root estimate and~\eqref{eq:3} keep \(x_0\ge x_0(t)/4\) for a common
+short positive length. With \(h>0\) denoting that length, division by \(x_0(t)\)
+gives a lower
+bound \(2(k-\eta)+(k-1-\eta)\theta h/2\). For \(k\ge2\) this contradicts
+\eqref{eq:3} as \(\eta\downarrow0\). The positive mutation inflow gives precisely
+the strict inequality needed here.
+
+\head{Uniformity on the whole interval}
+Exhaustion now gives uniform convergence on the full varying intervals. On the
+left use the stable ratio equation~\eqref{eq:B13} with \(j=0\) and the \(\ell^2\)-in-time
+convolution bound up to the first centering level. On the right no fixed small
+zeroth mass can recur sufficiently late, since losing it again costs a fixed
+positive amount.
+
+The following argument works independently of the other coordinates. From \(x_0\ge a\),
+the deterministic trajectory has \(x_0\ge ae^{-\theta}\) and returns to \(x_0>2a\)
+in a uniform block for \(a<\pi_0/4\). The same is true with half the lower bound
+for sufficiently small cost on a block by compactness. Iteration, including a
+final partial block, precludes loss. With \(x_0\) uniformly small the analogous
+block argument from positive \(x_1\) gives convergence to the shift, using continuous
+dependence on the fixed block and its final partial block. This proves the compactness
+assertion, including the stated strict gaps by contradiction. A minimizing sequence
+exists by lifting finite competitors and stopping at vanishing levels. Conversely
+any minimizer with the indicated ends obeys the same conclusions.
+\end{proof}
+
+\head{Fixed-window probability bound}
+For any fixed duration, with absolute mean stopped at \(R\), the closed-set upper
+estimate at speed \(N\) holds in uniform \(\ell^1\) with the action~\eqref{eq:1}
+up to the stop, uniformly over starting states in the closed constraints. Indeed~\eqref{eq:B23}
+applies on every large projection with \(r_*=1-R/(d+1)\). One may use finitely
+many different tests and cutoffs on a compact set by a union bound. The recovery
+of the full action just proved makes this sufficient. Exponential tightness follows
+from the mass tail \(R/(d+1)\) and the dyadic test of~\eqref{eq:B23} for the
+individual coordinates with drift bounded at each fixed index, increasing the
+dyadic threshold by \(1+i\) to sum the exceptions. Include the stopping time
+as a coordinate. The same argument works up to a variable first hit by retaining
+just the closed endpoint and the preceding constraints.
+
+\section{Equations and shape of an extremal}\label{sec:3}
+
+Every minimizing path is interior at finite times. Section~\ref{sec:2} established
+positivity of \(x_0\). On an interval with a positive predecessor, \(\dot x_i\ge\theta x_{i-1}-(i+\theta)x_i-\sqrt{2e x_i}\),
+so near a prospective zero \((\log x_i)'\ge -C(1+e)\) by absorbing the square
+root in the inflow. Induct from the incoming end. For later summations note that
+the proof of~\eqref{eq:B18} applies on the whole line, giving \(E_l\le VS_l\)
+by projection and the endpoint lower bound. Its dissipative estimate gives factorial
+tails, uniformly in time.
+
+\head{Variation before normalization}
+Holding the common scalar \(c(t)\) fixed, write the unnormalized residual of
+\(z\) as \(w=\dot z-H^*z-cz\), with mass \(Z=\sum z_i\). Normalization gives
+cost density
+\[
+                  \frac1{2Z}\sum w_i^2/z_i-\frac{(\sum w_i)^2}{2Z^2}.
+\]
+Compactly supported one-coordinate variations at \(z=x\) thus give
+\begin{equation}
+ -\dot u_i=(c-i)u_i+\theta u_{i+1}+u_i^2/2+e .
+ \label{eq:4}
+\end{equation}
+The term \(e\) comes from normalization. Initially this is distributional and gives local absolute continuity.
+
+For \(i\ge1\), add a nonnegative compact forcing in coordinate \(i\), propagated
+forward by \(H^*+c\) in the unnormalized equation. All denominators increase.
+Past the forcing the original numerators are unchanged. This is admissible since
+the added component after forcing has leading label \(i\), grows at most subexponentially
+for \(i=1\) and decays for \(i>1\) (factorial tails give \(c\to1\)). Its own
+normalized limit for \(i=1\) is the required shift. The first-order upper bound
+for the increase is the integral of \(u_i\) against the forcing, by dropping
+the favorable denominator changes. Hence \(u_i\ge0\), and \(q=-u_0\ge0\).
+
+On the whole line \(u_i\le 2(i+\sup |c|+1)\) for \(i\ge1\) by backward Riccati
+blowup, and \(q\) is bounded by forward blowup since
+\[
+ q'=-cq+q^2/2+\theta u_1+e .
+\]
+Consequently \(e\) is bounded and continuous. Every fixed high score tends to
+zero at both ends by square integrability there and bounded derivative. The same
+holds for \(u_0\) at the left. At all sufficiently large \(i\) a fixed large
+positive level has strictly positive forward derivative by~\eqref{eq:4} and the
+linear bound on \(u_{i+1}\). The terminal limit therefore bounds all high scores
+by that level. Integrating backwards gives \(O(1/i)\) uniformly.
+
+At the right, centering gives \(u_1/q\le x_0/x_1\), \(e/q=O(x_0)\) by boundedness.
+A zero of \(q\) forces all scores to vanish there and \(|q'|\le C q\) locally,
+hence they vanish everywhere, which is impossible. In particular a constant left
+half-line is impossible, completing the length argument in Section~\ref{sec:2}.
+The scalar equation now gives \(q\to2\). Indeed a sufficiently late value above
+\(2+\eta\) would force growth and one below \(2-\eta\) would force decay to zero,
+inconsistent with \(x_0'=(c-q)x_0\) and \(x_0\to0\).
+
+\head{Order and convexity of the positive-index scores}
+The following conclusions hold for \emph{any} such critical connection with the
+same ends and bounded scores tending uniformly to their limits, with the stated
+signs. Set \(D=H+\operatorname{diag}(c+u)\). Differences \(\delta_i=u_i-u_{i+1}\),
+\(i\ge1\), obey
+\[
+ -\dot\delta_i=(c-i+(u_i+u_{i+1})/2)\delta_i
+                         +\theta\delta_{i+1}+u_{i+1}.
+\]
+Backward integration proves \(\delta_i\ge0\). For \(i\ge2\) the backward propagator
+on the tail contracts exponentially near \(+\infty\) by the triangular bound~\eqref{eq:B9}
+transposed. For \(i=1\) the scalar exponent from \(t\) to \(s>t\) is
+\(\log(x_1(s)/x_1(t))+\int_t^s[(u_2-u_1)/2-\theta x_0/x_1]\),
+bounded above since \(x_0\) decays exponentially and \(x_2u_2\le x_0q\). For
+the second differences subtract successive equations. The same diagonal and shift
+occur with source \((2+(u_i-u_{i+2})/2)\delta_{i+1}\ge0\). Thus \(\delta_i\)
+decreases with \(i\). All high scores are strictly positive by~\eqref{eq:4} and
+\(e>0\).
+
+\head{Endpoint decay and energy conservation}
+The convergence at both ends is exponential. On the right \(u_1\le qx_0/x_1\)
+controls all higher scores. Solve the equation for \(q-2\) backwards using \(c-1\)
+as forcing, after first bounding \(c-1\) exponentially by the stable ratios \(x_i/x_1,\ i\ge2\),
+forced by \(O(x_0+u_1)\). On the left \(q\le C\sup_{i\ge1}u_i\), so the high
+equation is a small bounded perturbation of the backward stable triangular evolution
+on positive indices, with the \(e\) term quadratic. Variation of constants gives
+exponential decay, then the ratios to \(x_0\) give the same for the population.
+
+In these arguments one can use any fixed exponential \(\ell^1\) weight for the
+population since~\eqref{eq:B9} only replaces \(e^\theta\) by \(e^{\rho\theta}\)
+in weight \(\rho^i\). The equations and the large-index integration also give
+exponential decay of score derivatives in supremum norm (use \(i u_i\) bounded
+by the corresponding backward convolution). In particular the autonomous Hamiltonian
+\(\langle x,Hu\rangle+e\) is zero. Differentiating the full Hamiltonian \(p b(x)+p A(x)p/2\)
+with \(p=u\) verifies conservation by~\eqref{eq:1},\eqref{eq:4} modulo constants.
+All sums converge by the tail bounds. Conversely the first variation and all
+identities are unchanged by adding a common scalar to the covector.
+
+\section{Positivity of the observation kernels}\label{sec:4}
+
+Section~\ref{sec:5} will express the indefinite part of the second
+variation as the product of two observations. To compare their signs at
+different times we pull the tests back to a common earlier time.
+The problem is the edge from class zero to class one, since the score
+changes sign there.
+
+\head{A bound on the first contrast}
+Distinguish the contrast \(a=q+u_1\) from the matrix \(A\). Put \(\xi_i=\theta x_{i-1}/x_i\)
+for \(i\ge1\). Direct differentiation yields
+\[
+ \xi_1'=\xi_1(1-\xi_1-a),\qquad
+ \xi_i'=\xi_i(1+\xi_{i-1}-\xi_i+u_{i-1}-u_i)\quad(i\ge2).
+\]
+The incoming limits are \(i\). Thus \(\xi_1\le1\) (or solve the linear equation
+for \(1/\xi_1\) from the past), and successively \(\xi_i\ge i-1\). In particular
+\begin{equation}
+ x_{i+1}\le \theta x_i/i\quad(i\ge1),\qquad
+              1-c\ge(1+\theta)x_0 .
+ \label{eq:5}
+\end{equation}
+Write \(h_i=u_i/u_1\) on positive indices and \(T=x_0+\sum_{i\ge1}x_i h_i\).
+Then \(u_1=a x_0/T\). Convexity of the high scores gives
+\(T\ge1-(1-h_2)\sum_{i\ge1}(i-1)x_i\ge1-\theta(1-h_2)\). Therefore
+\begin{equation}
+ \frac{a'}a=\frac a2-c-(a-1-\theta(1-h_2))\,x_0/T
+      \ \ge\ (a-2)(1/2-x_0/T)+\theta x_0.
+ \label{eq:6}
+\end{equation}
+At \(a=2\) the derivative is strictly positive. Near the right end \(x_0/T\to0\)
+since \(T\ge x_1\). A value at least two would have to stay above two and eventually
+increase, contradicting the limit. Thus
+\begin{equation}
+                      a<2,\qquad u_1\le 2/(1+\theta),
+ \label{eq:7}
+\end{equation}
+the second inequality using \(x_1\ge\theta x_0\).
+
+For a tangent population \(z\) of mass zero define
+\[
+ d_1(z)=\langle u,z\rangle,\quad d_2(z)=\langle g,z\rangle,
+ \qquad g_i=i-m-u_i/2 .
+\]
+Both tests are centered under \(x\). With the deterministic score held fixed the linearized drift is
+\[
+                Lz=D^*z+x\big(\langle i,z\rangle-d_1(z)\big).
+\]
+Its propagator is denoted \(U(t,s)\). The pullback of a centered test at \(t\)
+is exactly the solution \(\phi\) of
+\(-\partial_s\phi=D(s)\phi\). Indeed \(\partial_s x=D^*x\), so the test remains
+centered, and the extra rank-one term in \(L\) disappears in pairing.
+
+\begin{lemma}[Single crossing]\label{lem:cross}
+At every finite earlier time \(s\le t\), each test pulled back from \(u(t)\)
+or \(g(t)\) is negative at zero, has just one change from negative to positive
+(allowing a zero), and is nondecreasing on its negative portion.
+\end{lemma}
+\begin{proof}
+For \(u\), all positive-index entries remain strictly positive, and centering
+suffices. For \(g\), at the terminal time the test is strictly increasing by~\eqref{eq:7}.
+Use backward elapsed time \(\tau=t-s\), and on indices \(i\ge1\) let \(F\) solve
+the same equation with terminal values one. Write \(z_i=\phi_i/F_i\), \(R_i=F_{i+1}/F_i\),
+\(v=e^{-\tau}\). We will use
+\begin{equation}
+ v^3\le R_i\le v,\quad R_{i+1}\ge R_i,\qquad
+ \partial_\tau z_i=\theta R_i(z_{i+1}-z_i).
+ \label{eq:8}
+\end{equation}
+To check the bounds, expand by the times of successive upward jumps. Apart from
+\(\exp(\int_s^t c)\,v^i\), the sum defining \(F_i\) is an integral with common
+positive weights of \(\exp(\int_s^t u_{i+j(w)}(w)\,dw)\) where \(j\) counts jumps.
+The weights include the ordered powers of \(\theta\) and the diagonal factors
+for \(j\), independent of \(i\). Each term decreases and is log convex in \(i\)
+by Section~\ref{sec:3}, and the sum is log convex by Cauchy--Schwarz. Ratios
+of individual factors are at least \(e^{-2\tau}\). This proves~\eqref{eq:8},
+the equation following by differentiation.
+
+Set \(w_i=z_{i+1}-z_i\). Initially \(w_i=1+\delta_i(t)/2\). Since
+\(\partial_\tau w_i=\theta(R_{i+1}w_{i+1}-R_i w_i)\), comparison gives \(w_i\ge1\), and
+\begin{equation}
+ w_1\ge1+\tfrac12\delta_1(t)e^{-k},\qquad
+ \sup_i w_i\le (1+\tfrac12\delta_1(t))\exp(k b),
+ \quad b=1-v,\quad k=\theta b.
+ \label{eq:9}
+\end{equation}
+For the upper bound integrate \(\theta(v-v^3)\le2\theta v(1-v)\). For the first
+lower bound apply the equation to \(w-1\).
+
+Comparison is valid for the bounded difference solution by the positive bounded
+shift evolution. Equivalently construct this solution first, integrate the equation
+for \(z_1\) and telescope. The result of at most linear growth is unique by the
+jump expansion. Thus on the positive indices \(\phi\) has the required single
+crossing and increases wherever negative, because \(F_i\) decreases. It remains
+to exclude a reversal at the first edge.
+
+\head{Contact at the first edge}
+As long as \(\phi_0\le\phi_1\) whenever \(\phi_1<0\), centering gives \(\phi_0<0\).
+At a first contact \(\phi_0=\phi_1<0\),
+\[
+ \partial_\tau(\phi_1-\phi_0)=(a-1)\phi_1+\theta(\phi_2-\phi_1).
+\]
+We show \(\phi_1+\theta(\phi_2-\phi_1)\ge0\), making this derivative strictly
+positive by~\eqref{eq:7}. Put \(b_0=\theta R_1,\ H_0=\theta v,\ l=1-\theta+b_0\),
+and \(Z=-z_1>0\). We need \(b_0 w_1\ge l Z\). This is immediate for \(l\le0\).
+Otherwise \(k<1,\ 0<l\le1-k\). By~\eqref{eq:7},\eqref{eq:9},
+\[
+ \sup_i w_i\le(1+B_0) w_1,\qquad
+ B_0=(1+b)e^{kb}-1\le \frac{2b}{1-k}.
+\]
+Indeed the ratio of the initial upper factor to the lower factor in~\eqref{eq:9}
+is at most \(1+k/(1+\theta)\le1+b\), and \(e^{kb}\le1/(1-kb)\).
+
+We use the following elementary comparison twice. If \(t_j\) changes
+sign once from negative to positive, \(a_j,b_j>0\) and \(a_j/b_j\)
+is nonincreasing, then \(\sum a_jt_j>0\) implies \(\sum b_jt_j>0\).
+Indeed, fixing the ratio at the crossing as \(c_*>0\), each term
+satisfies \(a_jt_j\le c_*b_jt_j\). The high-index sum \(\sum_{i\ge1}x_i\phi_i\)
+is strictly positive at contact. By~\eqref{eq:5} and the single crossing the
+sum with weights \(\theta^{i-1}/(i-1)!\) is positive too.
+
+If \(Z>b_0 w_1/l\), use \(F_{1+j}/F_1\le R_1 v^{j-1}\) for \(j\ge1\). In bounding
+the sum from above one must also handle \emph{negative} terms. The ratio \(F_{1+j}/(F_1 R_1 v^{j-1})\)
+is nonincreasing in \(j\ge1\) and equals one at \(j=1\). Replacing it by one
+preserves positivity of the sum by the same crossing argument, leaving the zeroth
+term unchanged. Hence, with \(C_H=(e^{H_0}-1)/H_0\),
+\begin{equation}
+ 0< -Z(1+b_0 C_H)
+       + b_0 w_1\,[e^{H_0}+B_0(e^{H_0}-C_H)] .
+ \label{eq:10}
+\end{equation}
+Here \(z_{1+j}\le -Z+w_1[j+B_0(j-1)]\). But
+\[
+ 1+b_0 C_H-l e^{H_0}
+   = k e^{H_0}+(H_0-b_0)(e^{H_0}-C_H)
+   \ \ge\ l B_0(e^{H_0}-C_H),
+\]
+since \(1-C_H e^{-H_0}=\int_0^1(1-e^{-sH_0})ds\le H_0/2\) and \(l B_0 H_0/2\le bH_0\le k\).
+This contradicts~\eqref{eq:10}. The first-edge comparison and the lemma follow.
+\end{proof}
+
+\head{Strict positivity of the covariance}
+Two tests in the lemma at the same earlier time have \emph{strictly positive}
+\(x\)-inner product. Take the one crossing earlier and subtract from the other
+a constant between its values on the two sides of the earlier crossing, at most
+zero. Products are nonnegative, and strictly positive sufficiently far out. Centering
+removes the constant. This argument allows the positive parts to decrease arbitrarily.
+
+\section{The Jacobi space}\label{sec:5}
+
+Use the tangent space \(E\) defined after Theorem~A. On the incoming end \(L\)
+tends to the stable deterministic linearization, as seen in the ratios to class
+zero. At the other end the zeroth row is \(-z_0\), and on \(z_0=0\) the ratios
+to class one give the stable shifted system.~\eqref{eq:B9} thus gives exponential
+stability at both limits. The remaining changes in the diagonal-plus-bounded
+generator converge in bounded operator norm. Duhamel and subdivision at a fixed
+central interval give
+\begin{equation}
+                 \|U(t,s)\|_{E\to E}\le C e^{-\kappa(t-s)}.
+ \label{eq:11}
+\end{equation}
+The same bound holds for \(\rho=1\) in ratio coordinates, where the first moment does
+not enter the drift. For the evolution and its transpose write
+\[
+ (Gf)(t)=\int_{-\infty}^t U(t,s)f(s)\,ds,\qquad
+ (G^*v)(s)=\int_s^\infty U(t,s)^*v(t)\,dt .
+\]
+
+Let \(B_x f=\sqrt{x}\, f-x\sum_i\sqrt{x_i}f_i\), so \(B_x B_x^*=A\), and on the
+real Hilbert space \(L^2(\mathbb R;\ell^2)\) form
+\[
+ T f=(d_1(G B_x f),d_2(G B_x f)),\quad
+ J(a,b)=(b,a),\quad \mathcal K=T^*JT.
+\]
+The pointwise observation vectors as functions of past noise are in \(L^2\) uniformly
+by~\eqref{eq:11} and the factorial tails. \(T\) is bounded by convolution. Its
+first row is Hilbert--Schmidt. It decays on the left with \(u\), and on the right
+\(u=-2\ind_{0}+O(e^{-\eta t})\), the input zeroth row is \(O(\sqrt{x_0})\), and
+the coupling into that row of \(L\) is \(O(x_0)\). The scalar variation-of-constants
+estimate with~\eqref{eq:11} gives exponential decay of the row norm there too.
+
+Thus \(\mathcal K\) is compact self-adjoint. The estimates are locally uniform
+for families with common exponential bounds. In particular \(\mathcal K\) varies
+continuously in operator norm along convergent such families, by Duhamel and
+dominated convergence, using any slightly stronger population weight to control
+square roots.
+
+\head{Second variation on the simplex}
+Call a critical orbit stable if \(I-\mathcal K\ge0\). Every minimizer is stable.
+For compactly time-supported bounded finite-coordinate noise \(f\), take \(z=G B_x f\)
+and \(v_i=f_i/\sqrt{x_i}-\sum\sqrt{x_j}f_j\). The relative perturbation \(z_i/x_i\)
+satisfies the equation with damping \(\xi_i(z_{i-1}/x_{i-1}-z_i/x_i)\) (absent
+at zero) and common forcing \(\langle i,z\rangle-d_1(z)\) plus \(v_i\). Its supremum
+is bounded by the time integral of the supremum of those forcings, by scalar
+comparison.
+
+Hence \(x+\epsilon z\) is admissible for both signs. Completing the square at
+the fixed score \(u\) and integrating the linear term by~\eqref{eq:4} gives the
+exact difference
+\[
+ I(x+\epsilon z)-I(x)=
+ \frac12\int\sum_i
+ \frac{[\epsilon x_i v_i-\epsilon^2 z_i(\langle i,z\rangle-d_1(z))]^2}
+      {x_i+\epsilon z_i}\,dt
+             -\epsilon^2\int d_1(z)d_2(z)\,dt .
+\]
+The end terms vanish. Division by \(\epsilon^2/2\) and density prove the assertion
+since \(\sum x_i v_i^2\le\|f\|^2\) pointwise.
+
+\head{The linearized Hamilton equations}
+The Jacobi equation, in population and covector variables, is
+\begin{equation}
+ \dot z=L z+A v,\qquad
+ -\dot v=L^*v+\mathcal M z,\qquad
+ \mathcal M z=d_1(z)g+d_2(z)u .
+ \label{eq:12}
+\end{equation}
+Covectors are modulo constants. Indeed a centered representative \(v\) of the
+varying covector gives \(\delta u=v-d_1(z)\), and differentiation of~\eqref{eq:4}
+gives~\eqref{eq:12}. Alternatively \(\mathcal M\) is the Hessian in \(x\) of
+the Hamiltonian at fixed covector. The system is invariant under smooth state
+coordinates with their cotangent transformation. Section~\ref{sec:7} spells out
+the correspondence for the pair chart, including the decay class.
+
+The correspondence between decaying fields and
+\(\ker(I-\mathcal K)\) is
+\[
+ f=B_x^*v,\qquad z=GB_x f,\qquad v=G^*\mathcal M z,\qquad f=\mathcal K f .
+\]
+The homogeneous solutions in the convolution formulas vanish by~\eqref{eq:11}.
+To justify square integrability in both directions we check the tails.
+
+For bounded decaying fields exponential decay can also be seen directly. In the
+equation \(z=G A G^*\mathcal M z\), the zeroth output row decays on the right
+for bounded \(z\) by the preceding row bound. Applying the equation again, the
+only unsuppressed right input of \(\mathcal M\) is a multiple of the zeroth test.
+Its backward evolution has exponentially small high part at that end since the
+\(L\) coupling into zero decays. Multiplication by \(A\) suppresses the remaining
+zeroth part. The entire left input decays with \(u\). This proves exponential
+decay, then the backward formula gives it for \(v\). For an \(L^2\) eigenvector
+the first convolution gives bounded \(z\) by~\eqref{eq:11}, so the same proof
+applies. Translation is a nonzero Jacobi field with
+\[
+ d_1(\dot x)=\langle u,\dot x\rangle=e>0
+\]
+by zero Hamiltonian. Write \(\mathcal C=TT^*\). To see that all four kernels
+are strictly positive, observe that at times \(t,t'\) their integrands over \(s<\min(t,t')\)
+are the \(x(s)\)-inner products of the two pulled-back centered tests in Section~\ref{sec:4}.
+Hence \(\mathcal C J\) and its adjoint send every nonzero nonnegative function
+to a strictly positive pair almost everywhere. This argument on compactly supported
+inputs extends by monotone approximation and boundedness.
+
+\begin{proposition}[Simplicity and monotonicity]\label{prop:simple}
+On a stable orbit the eigenspace of \(\mathcal C J\) at eigenvalue one
+is one-dimensional. Translation spans the decaying Jacobi space, and
+\(m'(t)\ge e(t)/2>0\).
+\end{proposition}
+\begin{proof}
+For \(0\le s<1\), stability gives invertibility of \(I-s\mathcal K\)
+regardless of its negative spectrum. Use
+\[
+ (I-s\mathcal C J)^{-1}
+ = I+sT(I-s\mathcal K)^{-1}T^*J .
+\]
+These inverses preserve positivity, initially by a Neumann series and then by
+continuation (at a positive inverse expand to the right in the positive operator
+\((I-s\mathcal C J)^{-1}\mathcal C J\), using norm closedness at a limit).
+
+Multiplication by \(1-s\) and passage to one gives a positive nonzero projection
+onto the eigenspace, since \(\mathcal K\) is compact self-adjoint and translation
+supplies an eigenvector. Its adjoint supplies a nonzero positive left eigenvector,
+strictly positive by the kernel property.
+
+For every real eigenfunction \(w\) at one, \(|w|\le\mathcal C J|w|\). Pairing with this
+left eigenvector forces equality. Strict positivity of the kernels forbids both
+signs on sets of positive measure. Two independent eigenvectors would have a
+nonzero linear combination annihilated by the positive left eigenvector, impossible.
+The correspondence via \(T\) is injective on the one-eigenspace of \(\mathcal K\).
+This proves simplicity. On the translation field the first observation
+is \(d_1(\dot x)=e>0\), so the second one, \(d_2(\dot x)=m'-e/2\),
+has the same sign almost everywhere. Hence
+\begin{equation}
+                         m'\ge e/2>0 .
+ \label{eq:13}
+\end{equation}
+Continuity upgrades the weak inequality from almost everywhere. In particular
+no exceptional higher-order local phase can occur at a minimum.
+\end{proof}
+
+\section{Global uniqueness}\label{sec:6}
+
+We give details since local simplicity at every minimum alone would allow two
+different minima to exchange optimality. Consider the set of \emph{stable} connections
+solving~\eqref{eq:1},\eqref{eq:4} with the ends just proved, bounded scores,
+the signs in Section~\ref{sec:3} and exponential tails as there. Center them
+at \(c=1/2\) by~\eqref{eq:13}. This set contains all centered minimizers.
+
+\subsection{Compactness over compact load intervals}\label{sec:6.1}
+
+On \(0<\theta_-\le\theta\le\theta_+<\infty\),~\eqref{eq:5} bounds the state tails
+by a common factorial majorant. By~\eqref{eq:7} and monotone high scores, all
+scores are bounded by two and the backward scalar equations give \(u_i\le C/i\)
+for large \(i\). Also \(0\le c\le1\), \(\int e\le2\) by~\eqref{eq:13}. Local
+compactness in every exponential population weight and in uniform score norm
+follows from the equations on finitely many coordinates. The limits satisfy the
+same equations and inequalities.
+
+In a limit, \(c\) is nondecreasing. On each end, translation to times going to
+that end and local extraction give zero-cost deterministic whole-line solutions
+of constant mean. Such a solution must equal a shifted well. For example if \(k\)
+is its least occupied label at some time then it is also the least on the entire
+line by the triangular equations. Its mass is a bounded multiple of \(e^{(c-k)t}\),
+forcing \(c=k\), and all higher coordinates follow by boundedness from the past.
+Thus centering forces the incoming and outgoing states to be the prescribed wells.
+For all finite times the population is interior by the triangular equations.
+A limit with \(q=0\) somewhere would be deterministic throughout as in Section~\ref{sec:3}
+and cannot connect the ends. The score limits and exponential convergence now
+follow as before.
+
+The tails are uniform along any such convergent subsequence. If a state stayed
+away from its corresponding well at times tending to an end, recenter there.
+Monotonicity and the known limits of the local limit force constant \(c\) on
+that new limit, and~\eqref{eq:13} forces zero cost, a contradiction.
+
+At the left, \(\int e\) on the distant tail is uniformly small by~\eqref{eq:13},
+so the bounded derivatives of fixed scores and positive limiting masses give
+uniform smallness there. At the right \(u_i\le u_1\le qx_0/x_1\), and in the
+scalar equation \(q'/q=-c+q/2+O(x_0)\). A value \(q\le2-\eta\) far enough right
+would force decay permanently, contradicting the right limit. Thus the tail estimates
+by variation of constants in Section~\ref{sec:3} start at common times and give
+common positive exponential rates. Stability passes to the limit by~\eqref{eq:11}
+and norm continuity. This proves compactness including convergence with a smaller
+exponential time weight.
+
+\subsection{Local continuation of a stable connection}\label{sec:6.2}
+
+The endpoint linearizations in \eqref{eq:11} are stable in the forward
+population direction. The adjoint must therefore be solved from the
+future. Two features of the resulting boundary problem need care.
+A dual bound in \(E^*\) by itself permits entries growing like \(\rho^i\),
+which would make the nonlinear score equation problematic. Also, one
+term of the state Hessian survives at the outgoing end. We first choose
+spaces that control the scores and then show why two successive
+applications of the reduced operator remove the persistent term.
+
+\head{The graph spaces}
+For a Banach space \(D_0\) let
+\[
+ \Ceta(D_0)=\{f:t\mapsto e^{\eta|t|}f(t)\in C_0(\mathbb R;D_0)\},
+ \qquad
+ \|f\|_{\eta,D_0}=\sup_t e^{\eta|t|}\|f(t)\|_{D_0},
+\]
+where \(C_0\) denotes continuous functions vanishing at both ends.
+Choose \(\eta>0\) below the rates of endpoint convergence and below
+\(\kappa\) in \eqref{eq:11}. In the gauge \(p_0=0\) put
+\[
+ \begin{aligned}
+ \mathsf P&=\{p:p_0=0,\ (p_i)_{i\ge1}\text{ converges}\},
+ &\|p\|_{\mathsf P}&=\sup_i|p_i|,\\
+ \mathsf F&=\{f:f_0=0,\ (f_i/(1+i))_{i\ge1}\text{ converges}\},
+ &\|f\|_{\mathsf F}&=\sup_i |f_i|/(1+i).
+ \end{aligned}
+\]
+The population space is \(\Xeta=\Ceta(E)\). The first graph domain
+consists of \(z\in\Xeta\) with
+\(((\partial_t+i)z_i)_{i\ge1}\) in \(\Xeta\), filling coordinate zero
+by the mass-zero constraint. The second consists of \(v\in\Ceta(\mathsf P)\)
+with \(((-\partial_t+i)v_i)_{i\ge1}\) in \(\Ceta(\mathsf F)\), filling
+coordinate zero by zero. We require the equations coordinatewise and
+use the sum of the value and output norms. The scalar integral equations
+show that both domains are complete.
+
+The Hamiltonian is \(p b_\theta(x)+pA(x)p^*/2\). The nonlinear score
+is \(u=p-\langle x,p\rangle\mathbf{1}\), and \(\dot p\) is the representative
+of \(-Hu-cu-u^2/2\) in the fixed gauge. After extraction of the
+diagonal part these equations give smooth maps into the two forcing
+spaces. In particular the forcing \(i\langle x,p\rangle\) is allowed
+in \(\mathsf F\), and squaring is bounded on bounded sets of \(\mathsf P\).
+For nearby loads use a reference obtained by adding the two population
+endpoint differences to the current orbit with smooth left and right
+cutoffs equal to one at their respective ends. The momentum endpoints
+are load independent. The cutoff residual is smooth in the load in the
+forcing spaces by the exponential estimates and the large-index limit
+proved next.
+
+\begin{lemma}[Backward equation in the weighted graph domain]\label{lem:domain}
+For \(f\in\Ceta(\mathsf F)\), the backward convolution \(v=G^* f\)
+is the unique solution of \(-\dot v-L^*v=f\) in the second graph domain,
+and its graph norm is at most \(C\|f\|_{\eta,\mathsf F}\). The forward
+solution \(Gf_1\), \(f_1\in\Xeta\), obeys the corresponding bound in the
+first domain.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:11} first in the dual of \(E\), pairing the evolution
+against the forcing. Linear growth in the index is allowed in that
+dual. The integral converges there with the stated time weight.
+In the representative \(v_0=0\), the right hand side of
+\(-\dot v_i+i v_i\) consists of \(f_i\), an upward shift, bounded
+multipliers of \(v_i\), and scalar pairings with coefficients growing
+at most linearly in \(i\). Indeed transposition of the rank-one term of
+\(L\) gives \((i-u_i)\langle x,v\rangle\) before subtracting the zeroth
+coordinate. The preliminary dual bound and the factorial tails control
+all scalar pairings, including the gauge correction.
+
+Hold these scalar terms fixed. The diagonal inverse in coordinate
+\(i\ge1\) is
+\[
+                   g\longmapsto\int_0^\infty e^{-i s}g(t+s)\,\dd s ,
+\]
+where \(i\) denotes the positive class index. On \(i\ge l>\eta\) the
+shift and bounded multipliers followed by this inverse have norm at most
+\(C(1+\rho)/(l-\eta)\), both with and without division of the coordinate
+norm by \(\rho^i\). This follows by integrating \(e^{-(i-\eta)s}\) and
+using \(\rho^{i+1}/\rho^i=\rho\). Take \(l\) large enough for a contraction.
+The terms of linear growth give bounded entries after convolution.
+The bounded solution belongs to the larger weighted sequence space, so
+uniqueness there identifies it with the original dual solution. Finitely
+many lower coordinates are controlled by the dual bound.
+
+For convergence of the entries, the weighted range of
+\((f_i/(1+i))_i\) is relatively compact in the space of convergent
+sequences. The limits in \(i\) are therefore uniform in weighted time
+norm. For any \(g\in\Ceta(\mathbb R)\),
+\[
+  \left\|\int_0^\infty i e^{-is}g(\,\cdot+s)\,\dd s-g\right\|_{\eta,\mathbb R}
+                 \longrightarrow 0 \qquad (i\to\infty).
+\]
+This follows from continuity of translations in the weighted norm on
+short intervals and the exponential bound at longer lags. The same
+argument applies to the linear scalar terms. All bounded terms contribute
+\(O(1/i)\). Thus \(v\in\Ceta(\mathsf P)\), and the equation gives the
+graph bound. Applied to \eqref{eq:4} at high indices this calculation gives
+\(i u_i\to e\) and \(\dot u_i\to0\), since \(u_i=O(1/i)\) there, with
+the temporal decay of Section~\ref{sec:3}. The equations also place the
+translation derivative in the graph domains.
+
+For the population equation, \eqref{eq:11} bounds \(Gf_1\) in
+\(\Xeta\). The difference between \(L\) and the diagonal population
+generator is bounded, giving the graph bound directly. The homogeneous
+terms vanish at the respective infinite endpoints by \eqref{eq:11}.
+Truncation in the index justifies the mild pairings above.
+\end{proof}
+
+\begin{lemma}[Compactness after two applications]\label{lem:square}
+On \(\Xeta\) the operator \(\mathcal R=G A G^*\mathcal M\) is bounded
+and \(\mathcal R^2\) is compact.
+\end{lemma}
+\begin{proof}
+Boundedness follows from Lemma~\ref{lem:domain}, the factorial tails
+in \(A\), and the expression for \(\mathcal M\) in \eqref{eq:12}.
+On a bounded time interval the outer \(G\) sends bounded sets to
+equicontinuous sets with relatively compact values. Indeed the part of
+the integral with lag at most \(\epsilon\) has norm \(O(\epsilon)\).
+At positive lag the diagonal evolution is compact and norm continuous
+by finite-coordinate truncation, properties preserved by the bounded
+Duhamel perturbation. Remote lags contribute uniformly little by
+\eqref{eq:11} with \(\eta<\kappa\).
+
+It remains to control the two infinite ends uniformly on the unit ball.
+At the left, \(\mathcal M\) tends to zero in operator norm, so bounded
+lags give a vanishing weighted tail. At the right, write
+\(\widetilde z=\mathcal R z\). The zeroth row of \(A\) and the coupling into
+the scalar equation vanish there. The stable scalar evolution consequently
+gives
+\[
+  \lim_{t\to\infty}\ \sup_{\|z\|_{\eta,E}\le1}
+            e^{\eta t}|\widetilde z_0(t)|=0 .
+\]
+Since \(u\to-2\ind_{\{0\}}\), the observation \(d_1(\widetilde z)\) also
+vanishes in this weighted sense. In \(\mathcal M \widetilde z\) only a
+multiple of the zeroth test can remain of order one after weighting.
+For bounded backward lags the limiting adjoint takes this test to a
+multiple of itself, as the limiting zeroth row of \(L\) is \(-z_0\).
+Duhamel comparison gives the same assertion up to uniformly vanishing
+error along the orbit. The limiting \(A\) annihilates that test. Thus
+\(A G^*\mathcal M \widetilde z\) has a uniformly vanishing weighted right
+tail, using the remote-lag bound once more. Forward convolution preserves
+this property. Compactness on bounded intervals and these two tail
+bounds prove the assertion by truncation in time.
+\end{proof}
+
+\head{Removing the range obstruction}
+Write the forced linearization as
+\[
+ f_1=\dot z-Lz-Av,\qquad f_2=-\dot v-L^*v-\mathcal M z .
+\]
+Elimination gives
+\[
+ (I-\mathcal R)z=Gf_1+GA G^*f_2,\qquad
+ v=G^*(\mathcal M z+f_2).
+\]
+The commuting factors \(I\pm s\mathcal R\) have product
+\(I-s^2\mathcal R^2\). By Lemma~\ref{lem:square} they are inverses
+modulo compact operators, hence Fredholm with index zero by continuation
+from \(s=0\). Lemma~\ref{lem:domain} recovers both graph domains from
+the reduced equation. The reduced range has finite codimension, and
+\(Gf_1\) is dense in \(\Xeta\) by smooth compactly supported
+finite-coordinate approximation. The map to the finite-dimensional
+quotient is therefore onto. It follows that the graph operator has the
+same index as \(I-\mathcal R\).
+
+Section~\ref{sec:5} identifies the kernel as translation. Integration
+by parts in \eqref{eq:12} gives the sole compatibility condition
+\[
+   \int_{\mathbb R}
+       \big(\langle\dot p,f_1\rangle+\langle f_2,\dot x\rangle\big)\,\dd t=0 .
+\]
+Choose a smooth compactly supported finite-coordinate second forcing
+\(\chi\) with \(\int\langle\chi,\dot x\rangle\ne0\). Adding an unknown
+scalar times \(\chi\) to the second equation removes this obstruction.
+Impose the phase \(c(0)=1/2\). Its derivative on translation is
+\(m'(0)>0\) by \eqref{eq:13}. The bordered derivative is an isomorphism,
+so the implicit function theorem gives a unique nearby family. Along
+each such solution integrate the derivative of the autonomous Hamiltonian.
+Both endpoint values are zero. The only term left is, up to sign, the
+added scalar times \(\int\langle\chi,\dot x_{\rm new}\rangle\).
+The integral stays nonzero, forcing the scalar to vanish. The population
+weight and the divided forcing norm ensure absolute summability of the
+products in these integrations.
+
+\head{Preservation of the stable class}
+The continued solutions have \(x_0>0\) by its multiplicative equation, \(x_1>0\)
+by the uniform margin on the original orbit, and all higher entries positive
+by the triangular equation from the incoming end. Recenter the covector to get~\eqref{eq:4},
+with \(e\ge0\). On \(i\ge1\) solve it backwards with source \(u_i^2/2+e\) and
+linear diagonal \(c-i\), upward shift \(\theta\). The terminal propagation is
+bounded for each fixed starting time by~\eqref{eq:B9} since \(c-1\) is integrable
+at the right. This gives \(u_i\ge0\), then all the previous shape estimates.
+
+Stability persists by norm continuity, the isolated simple eigenvalue at one
+and the exact translation eigenvector. Finally convergence in Section~\ref{sec:6.1}
+implies graph convergence after endpoint subtraction by the equations. Local
+continuation therefore parametrizes the whole nearby stable set.
+
+\subsection{A small-load comparison independent of minimality}\label{sec:6.3}
+
+We need uniqueness among the stable connections reaching small load. We use a
+different phase, \(\xi=\xi_1\) with \(\xi(0)=1/2\). Set \(n_1=h_1=1\), \(n_i=x_i/(\theta^{i-1}x_1)\)
+for \(i\ge2\), and continue to use \(h_i=u_i/u_1\). Write
+\[
+ S=\sum_{i\ge1}\theta^{i-1}n_i,\quad
+ Q=\sum_{i\ge1}\theta^{i-1}n_i h_i,\quad
+ Q_2=\sum_{i\ge1}\theta^{i-1}n_i h_i^2 .
+\]
+All lie in \([1,e^\theta]\) since \(0\le n_i\le1/(i-1)!\) and \(0\le h_i\le1\).
+In the Hamiltonian, centering gives \(2e=\sum_{i\ge1}x_i u_i(q+u_i)\). Separating
+the entire class-one term in the zero Hamiltonian and dividing by \(x_1u_1\)
+gives
+\begin{equation}
+ 1-a/2=\xi+F,\quad
+ F=\theta\sum_{i\ge1}\theta^{i-1}n_i h_{i+1}
+   -\sum_{i\ge2}\theta^{i-1} n_i h_i
+                    [i-(q+u_i)/2].
+ \label{eq:14}
+\end{equation}
+Also
+\[
+ x_1=\frac{\theta}{\xi+\theta S},\quad
+ u_1=\frac{a\xi}{\xi+\theta Q},\quad q=a-u_1,\quad
+ E_0=e/u_1=\tfrac12 x_1(qQ+u_1 Q_2).
+\]
+For \(i\ge2\) direct differentiation gives
+\begin{equation}
+ \begin{split}
+ (\log \xi)'&=\xi-1+2F,\\
+ n_i'&=n_{i-1}-(i-1+\xi+u_1(1-h_i))n_i,\\
+ h_i'&=(i-1)h_i+\tfrac12 u_1 h_i(1-h_i)
+          +\theta(h_i h_2-h_{i+1})-E_0(1-h_i).
+ \end{split}
+ \label{eq:15}
+\end{equation}
+In particular \(F=O(\theta)\), \(E_0\le e^\theta\). For small load the crossing
+of \(1/2\) is unique, \(\xi\ge1/2\) on the left, \(\xi\le e^{-t/3}/2\) on the
+right. Also \(h_i\le 2/3\) for \(i\ge2\). Above that level the last derivative
+is bounded below by \(2/3-\theta-e^\theta/3>0\), incompatible with the bound
+one for all future time.
+
+For two such orbits take differences, denoted by \(\Delta\), and use the supremum
+with weight \(e^{-\epsilon |t|}\) for a fixed \(0<\epsilon<1/10\), taking the
+supremum in \(i\ge2\) as well. Denote the norms of the differences of \(\log \xi,n,h,F\)
+by \(L_0,N_0,H_1,F_0\). They are finite by~\eqref{eq:15}. Each difference of
+\(S,Q,Q_2\) is bounded in this norm by \(C\theta(N_0+H_1)\). The fractions above
+have bounded derivatives in \(\log \xi\), the sums and \(a\) on their specified
+domains, uniformly as \(\theta\downarrow0\). For example,
+\[
+ \frac{\partial}{\partial\log \xi}\frac{\xi}{\xi+\theta Q}
+        =\frac{\xi\theta Q}{(\xi+\theta Q)^2}\le\frac14 .
+\]
+This bound remains uniform when \(\xi\) is as small as \(\theta\).
+Thus
+\[
+ \|\Delta u_1\|+\|\Delta E_0\|\le
+ C[L_0+F_0+\theta(N_0+H_1)],\qquad
+ F_0\le C\theta(N_0+H_1+L_0+F_0).
+\]
+The divided difference of \(\xi\) in \(\log \xi\) lies between the two values
+of \(\xi\). Integrate the first equation from the common phase, backwards with
+coefficient at least \(1/2\) on the left and forwards with integrable coefficient
+on the right. This gives \(L_0\le C_\epsilon F_0\).
+
+In the \(h\)-difference the diagonal from the first two terms is at least \(i-1-1/3\),
+and the \(E_0\) diagonal is favorable. Backward integration gives
+\(H_1\le C(L_0+F_0+\theta(N_0+H_1))\).
+Forward integration of the \(n\)-difference gives \(N_0\le C(L_0+H_1+F_0+\theta N_0)\).
+Indeed the predecessor difference is zero at \(i=2\), and for \(i\ge3\) its convolution
+factor is at most \(1/(2-\epsilon)<1\). All constants are independent of small
+\(\theta\). Combining and absorbing proves equality of the two orbits. Using
+the logarithmic variable is important because \(\xi\) passes through the much
+smaller scale \(\theta\) long after the chosen phase.
+
+\head{Counting all stable connections}
+The centered stable set projects locally bijectively onto the load interval and
+properly over compact subintervals. Its fibers are compact discrete sets, hence
+finite. Local continuation at each point of a fiber and compactness excluding
+additional points make the cardinality locally constant. There is at least one
+minimizer at each load and the small-load comparison gives cardinality one there.
+Connectedness proves uniqueness at every load. Together with Section~\ref{sec:5}
+this settles the two deterministic assertions.
+
+\section{Pair coordinates and determinant}\label{sec:7}
+
+Dividing by \(x_0\) would produce a singular chart at the arrival
+point. The first two classes together retain positive mass along the orbit. Set
+\[
+ F=x_0+x_1,\quad y=x_0/F,\quad r_i=x_i/F\ (i\ge2),\quad
+ S=1+\sum_{i\ge2}r_i=1/F,\quad r_1=1-y .
+\]
+Here \(r=(r_i)_{i\ge2}\) uses the same denominator for every index,
+whereas the earlier \(\xi_i\) use adjacent classes. Write \(R=(y,r)\) on the
+orbit, and \(Z=(Z_y,(Z_i)_{i\ge2})\) for the observed population in the chart
+with a \emph{fixed} origin. The recentered population \(Y_i=X_{K+i}\) changes
+origin at each loss. The fixed chart retains the lost coordinate at zero. The chart
+and inverse have bounded derivatives on small sum-norm tubes since \(\inf F>0\).
+The deterministic derivative of \(\log F\) is \(c-1+(1+\theta)y\).
+Subtracting it in the quotient equations removes the mean.
+It\^o's formula gives drift \(b^c+C_0/N\) and covariance \(a/N\), where
+\begin{equation}
+ \begin{split}
+ b^c_y&=y[1-(1+\theta)y],\qquad
+ b^c_i=\theta r_{i-1}-(i-1+(1+\theta)y)r_i,\quad i\ge2,\\
+ C_0&=(0,Sr),\qquad
+ a=S\begin{pmatrix} y(1-y)&0\\0&\operatorname{diag}r+rr^*\end{pmatrix}.
+ \end{split}
+ \label{eq:16}
+\end{equation}
+For the scalar the two quotient corrections cancel. For a high coordinate the
+covariance with \(F\) is \(-x_iF/N\), giving the positive correction. Take
+\(Bf=\sqrt S(\sqrt{y(1-y)}f_y,(\sqrt{r_i}f_i+r_i f_c)_{i\ge2})\)
+with one independent common input \(f_c\). Then \(BB^*=a\). The transformed momentum is
+\[
+ P_y=F(u_0-u_1),\qquad P_i=F u_i .
+\]
+These follow by differentiating the inverse chart against the centered covector. Define
+\[
+ \mathscr H(Z,P)=P b^c(Z)+P a(Z)P^*/2,\quad
+ L_c=\partial_Z(b^c+aP^*)|_R,\quad K_c=\mathscr H_{ZZ}(R,P).
+\]
+Rows and columns in pairings are identified by duality. Hamilton's equations
+hold in these coordinates by the chain rule in the action. \(P_y\to-2/S_+\) on
+the right, \(S_+=1/\pi_0\). The scalar diagonal of \(L_c\) tends to \(-1\) at
+both ends. The coupling from high to scalar is \(O(y)\) on the right. The high
+diagonal and shift at the ends are stable, by~\eqref{eq:B9}. Thus its forward
+evolution \(U_c\) has~\eqref{eq:11} in ordinary sum norm and in every fixed exponential
+weight. Use \(G_c\) for the forward convolution. On the chart noise space
+put
+\begin{equation}
+                 \mathcal T=G_c B,\qquad
+                 \mathcal D=I-\mathcal T^* K_c\mathcal T .
+ \label{eq:17}
+\end{equation}
+
+\head{The trace class estimate}
+For bounded time-dependent tests
+\(f(t)\), evaluation of \(f\mathcal T\) is represented by
+\(\ind_{\{s<t\}} B(s)^* U_c(t,s)^* f(t)\), of bounded Hilbert norm. For the scalar
+component the norm decays exponentially on the right by the scalar equation and
+the \(O(y)\) coupling. The Hessian uses only the four observations
+\begin{equation}
+            z_y,\quad \sum z_i,\quad \sum P_i z_i,\quad
+                          \sum P_i^2 z_i\qquad(i\ge2).
+ \label{eq:18}
+\end{equation}
+Indeed, at fixed \(P\) the nonlinear part of \(\mathscr H\), up to
+affine terms, is
+\[
+ -(1+\theta)y(P_y y+P_r r)
+ +\frac S2\left(P_y^2y(1-y)+\sum_{i\ge2}P_i^2 r_i+(P_r r)^2\right).
+\]
+The resulting Hessian coefficients decay on the left after normalizing the last
+two tests by a small exponential envelope for the high momentum, and on the right
+except for terms containing the scalar. This follows by expanding~\eqref{eq:16},
+where all high momentum entries decay at both ends. Thus~\eqref{eq:17} is identity
+minus a trace class operator by integration of rank-one operators with integrable
+products of norms.
+
+\head{Nonnegativity and the null direction}
+The compact-input variation argument of Section~\ref{sec:5} also gives \(\mathcal D\ge0\).
+In detail for \(z=\mathcal T f\) with compact bounded finite inputs (including
+\(f_c\)), the scalar relative variation \(z_y/y\) is bounded by integrating its
+equation, since the scalar drift is multiplicative and \(z\) is integrable. Also
+\(1-y\) is bounded away from zero. Each high relative variation has predecessor
+damping \(\theta r_{i-1}/r_i\), with predecessor variation \(-z_y/(1-y)\) at
+\(i=2\), and remaining forcing bounded by \(C\|z\|_1\) plus uniformly bounded
+compact-time functions. Thus the relative variations are uniformly bounded.
+
+On \(R+\epsilon z\), the residual after using score \(P\) equals \(\epsilon B f\)
+plus \(\epsilon^2\) times entries bounded by \(C(y,r_i)\|z\|_1\) componentwise
+by~\eqref{eq:16}. The inverse covariance norm of the leading residual tends in
+integrated square to at most \(\|f\|_2^2\). Indeed the covariance quadratic forms
+on the perturbed and unperturbed paths differ by a relative \(O(\epsilon)\),
+using Cauchy--Schwarz on the rank-one term and the relative bounds. The remainder
+has norm \(O(\epsilon^2)\) in this integrated metric by the diagonal part. Completing
+squares and integrating \(P\dot z\) gives the negative term \(-\int K_c[z,z]\)
+in the second derivative, as claimed.
+
+The nullspace corresponds to \(\dot z=L_c z+a v,\ -\dot v=L_c^*v+K_c z\) by forward
+and backward convolution exactly as for~\eqref{eq:12}. These are the homogeneous
+Jacobi equations in pair coordinates. Bounded decaying fields in ordinary sum
+and dual norm give fields in every fixed population weight because the forward
+forcing \(a v\) has factorial tails, the weighted convolution solves the same
+equation and uniqueness holds in ordinary sum norm. For \(L^2\) noise the same
+claim follows from the weighted bound for \(B\).
+
+The backward convolution gives a bounded covector. Its high part decays on the
+right since the high forcing contains a decaying factor or \(z_y\), and the transposed
+coupling from the scalar vanishes. The forward equation then gives decay of the
+whole state there, hence of the scalar covector. On the left \(K_c\) decays.
+These estimates give exponential decay for the eigenfields.
+
+Differentiating the invertible cotangent change \(p=(D_x R)^*P\) modulo constants
+now transports them to~\eqref{eq:12} and back (with the derivative of \(D_x R\)
+included). Thus
+\begin{equation}
+                 \ker\mathcal D=\mathbb R f_0,\qquad
+ f_0=B^*\dot P,\qquad \mathcal T f_0=\dot R,\qquad f_0\ne0 .
+ \label{eq:19}
+\end{equation}
+Thus the restriction to \(f_0^\perp\) is positive and bounded below.
+We define \(\det{}'\mathcal D=\det(\mathcal D|_{f_0^\perp})\). Only
+the kernel correspondence is used in passing between the charts.
+
+\section{Stationary localization at relative precision}\label{sec:8}
+
+We prove the counting estimate needed for the sharp law. Denote stationarity
+in relative coordinates by \(\mathbb P_\mu\). In any finite observation window
+the absolute process can be started far enough in the past with minimum zero
+and relative law \(\mu_N\). Expectations of translation-invariant window functionals
+do not depend on the chosen past. Let \(T=\lceil N\rceil^2\). In what follows
+a negligible probability means at most \(e^{-(V+\zeta)N}\) for some fixed \(\zeta>0\)
+and all large \(N\). Reducing \(\zeta\) absorbs polynomial factors.
+
+\begin{proposition}[Localization of stationary losses]\label{prop:loc}
+For any sufficiently small fixed tolerance \(\delta>0\), except for a negligible
+expected number of lost classes in \([0,1]\), every loss there is single and
+there is a center \(s\) within \(T/4\) of the loss with the following properties.
+In the origin of the lost class, there is no other loss in \([s-2T,s+2T]\), the
+initial minimum there is that class, and on this interval the population is uniformly
+within \(\delta\) in sum norm of \(x(\cdot-s)\). Equivalently we can prescribe
+any sufficiently small chart tolerance on this interval.
+\end{proposition}
+\begin{proof}
+We first establish comparisons for fixed neighborhoods and only then
+choose the small mass threshold and the radius of the initial well.
+The four steps separate estimates conditional on a descent from
+estimates of the probability of the descent itself.
+
+\head{Step 1. Uniform bounded-time comparisons}
+On fixed times and from any \(x_0\ge a>0\), the probability of dropping below
+some fixed \(a'>0\) is exponentially small, and the probability of ending outside
+a prescribed neighborhood of \(\pi\) is exponentially small if the fixed time
+is sufficiently large. This is uniform even over unbounded starting means. For
+the lower bound on class zero, first use \(r=\sum_{i\le d}X_i\ge a e^{-\theta t}/2\)
+outside an exponential error by~\eqref{eq:B6} and a stopped martingale, and compare
+the normalized prefix by~\eqref{eq:B9} and Gronwall.
+
+For a complementary estimate, bound the high mass \(Z_l=\sum_{i\ge l}X_i\) on
+the stopped interval \(X_0\ge a'\) by its drift \(\le\theta-a'l Z_l\) and scalar
+noise of bracket rate at most \(1/N\). The supremum of its convolution error
+is at most twice the supremum of that martingale by integration by parts. Thus
+after a unit time the tail can be made arbitrarily small by a large fixed \(l\).
+
+For a noncircular choice of a long time, first pick that time using uniform deterministic
+projected convergence~\eqref{eq:B9}, then take the small \(a'\) from the first
+comparison through that time, then enlarge \(l\). If the starting state is near
+\(\pi\), its initial tail is already small, and the same argument gives closeness
+on the whole fixed interval.
+
+Iterating fixed blocks that end inside a smaller ball gives the following two
+uniform consequences over any horizon \(e^{\xi N}\) with \(\xi>0\) sufficiently
+small. From a sufficiently small well ball, leaving a prescribed larger well
+ball has probability at most \(e^{-c_1 N}\). From \(x_0\ge b>0\), hitting a sufficiently
+small fixed \(h\) has probability at most \(e^{-c_2 N}\). Here \(c_1,c_2>0\)
+can be chosen before further shrinking the starting ball or \(h\).
+
+The analogous statement near the shift is needed through the stop \(X_0=b\) from
+below. If \(b\) is small and the start sufficiently near the shift, the distance
+to the shift stays below any prescribed small tolerance until that stop, except
+with probability \(e^{-c_3N}\) on the same horizon. To see this, while \(X_1\)
+is bounded below use the ratios to class one. For \(i\ge2\) their drift is
+   \[
+       \theta R_{i-1}- (i-1)R_i-\theta (X_0/X_1)R_i
+                                   +R_i/(NX_1),\qquad R_1=1.
+   \]
+On a fixed block the last two terms cost \(O(b+1/N)\) in sum norm before the
+stop. Use finitely many equations with martingale brackets \(O(1/N)\), and for
+the tail use the preceding estimate with \(X_1(l-1)\) in place of \(X_0 l\).
+Equivalently sum the ratio equations above a large fixed cutoff, bounding the
+input by a constant and the damping from below by the cutoff minus two.
+
+Thus on a sufficiently long fixed block the high ratios stay within a constant
+times the initial error plus arbitrarily small error of the shifted equilibrium
+ratios, and at the end the initial error is contracted by a factor below \(1/4\)
+by~\eqref{eq:B9}. Choose the tail and noise tolerances, and \(b\), after fixing
+the block and a small invariant radius. The normalization and \(X_0\le b\) keep
+\(X_1\) strictly above the stopping bound, say \(\pi_0/2\). This proves the claimed
+iteration.
+
+\head{Step 2. Reaching a low level from the well}
+Fix the large well and shift tolerances in step 1 much smaller than \(\delta\),
+with initial origin unshifted. Choose the recovery level \(b\) and the starting
+shift tolerance as there. For arbitrarily small \(\eta>0\), take a sufficiently
+small \(h<b\) and a sufficiently small starting well ball \(U\). A first hit
+of \(h\) within a horizon \(D_N=e^{\xi N}\) from \(U\) with initially bounded
+mean costs at least \(V-\eta-O(\xi)\) in the exponent. Moreover the segment from
+the last grid visit to \(U\) to this hit has the shape in Section~\ref{sec:2}
+within any prescribed fixed tolerance, including ending inside the starting shift
+tolerance, except with negligible probability. Use an enlarged interval by constant
+factors in the horizon whenever needed.
+
+Here are details ensuring uniformity in the grid argument. Before hitting \(h\),
+the mean may be stopped at a large fixed \(R=R(h)\) with negligible error by~\eqref{eq:B31},
+using \(W\ge h M^2\) and choosing \(R\) also above twice the fixed initial bound.
+A visit to \(U\) need not have small mean. The deterministic compactness in Section~\ref{sec:2}
+remains valid for arbitrary finite initial means when the starts tend in sum
+norm to \(\pi\). Indeed up to the first centering level, for \(l\) large the
+mass tail satisfies
+   \[
+    \dot Z_l\le\theta-(\pi_0/2)l Z_l+\sqrt{2e}.
+   \]
+Its supremum is bounded by the initial tail plus \(O(1/l+1/\sqrt l)\). Normalized
+projections then give compactness from time zero, since each fixed large prefix
+has mass bounded below and has equicontinuous normalized path.
+
+For any fixed positive elapsed time before centering the mean is bounded independently
+of the initial value by \(m'\le\theta+e-(\pi_0/4)m^2\). For example subtract
+the accumulated nonnegative input and use the reciprocal inequality while the
+difference is positive. The centering time is bounded away from zero by the square-root
+estimate with the total cost. Hence the rest of the path has a common mean bound.
+The projected lower bounds use only uniform mass tails and the initial projected
+convergence. On a limiting initial segment the finite initial mean and~\eqref{eq:B16}
+on its projections restore the full action as in Section~\ref{sec:2}. This proves
+the required extension, including~\eqref{eq:2} after centering.
+
+The strict deterministic gaps thus permit \(h,U\) to be chosen independently
+of \(R(h)\). More explicitly, with arbitrarily small start and endpoint tolerances,
+paths costing at most \(V+o(1)\) must spend diverging times on each side of their
+center, approach the unique translated orbit uniformly, and end near the shift.
+Failure of any one of these fixed requirements costs at least \(V+\kappa_0\) for some \(\kappa_0>0\).
+One can specify a common finite lower bound on both lengths large enough that
+the two deterministic tails outside the segment meet the desired tolerances.
+
+Use closed bad tests, for instance failure of the existence of a center leaving
+strictly more than those lengths and giving strict tube and endpoint bounds.
+In passing to the closure of a first-hit event we keep \(x_0\ge h\)
+before the terminal time. An earlier touch followed by a macroscopic
+return and another descent is excluded at near-minimal cost by
+\eqref{eq:2} and the block estimate in Proposition~\ref{prop:compact}.
+
+At a grid start in \(\overline U\), apply the stopped upper bound of Section~\ref{sec:2}
+with this fixed \(R\). A full grid block of sufficiently long fixed length \(H\)
+before the hit ends outside \(U\) with probability at most \(e^{-cN}\) by step
+1. Choose a fixed \(j\) with \(jc>V+2\). The last grid start in \(U\) is followed
+either by a hit within \(jH\) or by \(j\) failed blocks. We take a union bound
+over deterministic grid indices. In particular,
+the last qualifying visit need not be a stopping time.
+
+A prior departure from the larger well ball before that grid start costs \(c_1\)
+\emph{in addition} to the subsequent hit bound, by conditioning at the grid start
+and summing over it. Choose \(\eta\) well below \(c_1,c_2,c_3\) and shrink \(\xi\)
+after all fixed gaps are known.
+
+\head{Step 3. From the hit to loss}
+On the good segment's endpoint, step 1 controls the shift until recovery or the
+end of the horizon. A recovery to \(b\) followed by any loss requires another
+hit of \(h\), costing \(c_2\) conditionally. After a loss on the good shift segment
+the new minimum has mass at least \(\pi_0/2\), so a subsequent loss is also exponentially
+unlikely conditionally on the first hit. The same estimate excludes a departure
+from a prescribed larger shift neighborhood after that loss by the shifted well
+comparison (use a sufficiently small intermediate tolerance). These conditional
+errors and the shift failure are multiplied by the cost of reaching \(h\).
+
+The time from \(h\) until loss or recovery, stopped also at shift failure, exceeds
+\(T/8\) with superexponentially small probability. In~\eqref{eq:16} put \(z=N Z_y\).
+Before these stops take \(b\) so small that the generator on \(z\) is \(z(\beta\partial_z+\sigma\partial_{zz})\),
+with \(\beta,\sigma\) between fixed strictly positive constants. A primitive
+with derivative \(\log(a/z)\) below \(a\), \(-(z-a)/a\) on \([a,L]\), and \(-(L-a)L/(az)\)
+above \(L\), has generator at most a negative constant for sufficiently small
+\(a\) then large \(L\). Indeed \(z\log(a/z)\le a/e\) on the first interval, and
+the positive curvature contribution on the last is at most a constant times \(1/L\)
+relative to the negative drift.
+
+The primitive has oscillation \(O(1+\log N)\) on the range. Stop away from zero
+and pass to the limit (the first derivative is continuous at the joins). Expected
+stopped duration is \(O(1+\log N)\), uniformly. Iteration of Markov's inequality
+over intervals of twice that
+mean bound gives probability at most \(\exp[-cN^2/\log N]\) at \(T/8\).
+
+\head{Step 4. Stationary start}
+Begin at time \(-D_N\) in stationarity. With negligible error there is a visit
+by \(-D_N/2\) to \(U\) with mean bounded by a fixed constant. To prove it, choose
+\(R_0>8\theta+1\), wait for \(W\le R_0\), then run the return experiment~\eqref{eq:B26}
+and repeat. A full sum-norm ball is obtained by choosing \(d\) large after its
+mean bound \(M_0\) and using the tail bound \(M_0/(d+1)\). Take the return exponent
+below \(\xi/4\). Then \(\lfloor e^{\xi N/2}\rfloor\) failures cost superexponentially.
+
+If fewer trials fit, the waits occupy at least \(D_N/3\) and the integrated variance
+is at least \(R_0D_N/3\) over this half horizon. On \(M(0)\le D_N/10\) in elapsed-time
+notation,~\eqref{eq:B19} forces the martingale to exceed a fixed positive fraction
+of the integrated variance (increase \(R_0\) if needed). The exponential martingale
+for that inequality gives \(e^{-\Omega(ND_N)}\). The initial exception is negligible
+by~\eqref{eq:B34} with fixed sufficiently large moment order. The bound on the
+mean at the successful visit affects only \(R\) in step 2, whose choice does
+not affect the gaps or block lengths.
+
+Apply the preceding steps from the first success. A loss in \([0,1]\) outside
+the exceptions is the first since that success, occurs within \(T/8+jH<T/4\)
+of the center, and has the required neighborhoods for \(2T\) on either side,
+allowing an observation end at \(3T+2\). The uniform approximation on the middle
+segment and the common tail bounds glue by the chosen length margins.
+
+On the exceptional event use H\"older with a sufficiently large \emph{fixed}
+power. The loss count over a unit interval has subexponential moments by~\eqref{eq:B20},~\eqref{eq:B34}
+and stationarity. Choose the power \(p\) so that
+\((1-1/p)(V+\zeta)>V\). This preserves the strict exponential
+margin for the expected count.
+\end{proof}
+
+\subsection{Boundary layer in the stationary flux}\label{sec:8.1}
+
+Localization also determines the stationary flux at masses of order
+\(1/N\). The calculation below is independent of the evaluation of the
+prefactor in Section~\ref{sec:9}. Put \(F_j=\sum_{i\le j}Y_i\) in relative population
+coordinates here, \(b_j=\sum_{i\le j<k}(k-i)Y_iY_k-\theta Y_j\), and \(\nu=\mathbb E_\mu\sum_j\delta_{F_j},\ \beta=\mathbb E_\mu\sum_j b_j\delta_{F_j}\)
+on \((0,1)\). Write \(D=s(1-s)\nu/(2N)\). For a smooth \(f\) vanishing near one,
+sum It\^o's formula on absolute prefixes. At the final time empty prefixes contribute
+\(K(t)f(0)\). The bound \(\#\{j:F_j\le c\}\le m/(1-c)\) and \(\sum|b_j|\le W+\theta\)
+justify expectations and truncation (each pair occurs \(k-i\) times). Thus \(D'=\beta+\gamma_N ds\)
+in distributions, by testing \(f(s)=-\int_s^1 h(v)dv\).
+
+Its density \(d_N\) is locally absolutely continuous since first \(D\) has a
+BV density and then \(\beta\ll\nu\ll ds\). The trace at zero is zero by local
+finiteness of \(\nu\) there. With \(G_N=2(d\beta/d\nu)/[s(1-s)]\),
+\begin{equation}
+ d_N'=NG_N d_N+\gamma_N,\qquad
+ d_N(s)\ge\gamma_N s e^{-2N\theta s/(1-s)}.
+ \label{eq:20}
+\end{equation}
+The lower bound follows from the nonnegative selection drift. It makes \(G_N\)
+integrable up to each \(c<1\) by the count bound,~\eqref{eq:B34}, and the conditional
+mean gap bound \(m/(1-c)\).
+
+To use a small mass threshold we still need to control the mean. Fix an accuracy
+\(\epsilon>0\). During a stay near the shift with \(X_1\ge\pi_0/2\), the following
+estimates apply conditionally from its first point. They stop upon failure of
+the anchor condition. All exponential rates in these estimates are independent
+of the initial mean.
+
+\head{First unit of time}
+Apply the test \(e^{Nt^2 M}\) for \(0<t\le1\). Its drift divided by \(N\) times itself is at most
+\[
+ 2t M+\theta t^2-t^2(\pi_0/4)(M-1)^2 .
+\]
+This is nonpositive above \(tM=C\) for a fixed large \(C\), and bounded above
+by a constant below, where the exponential is at most \(e^{NC}\). Nonnegativity
+at the stop bounds the probability of \(M(1)>R_*\) without failure by \((1+C'Ne^{NC})e^{-NR_*}\).
+Choose \(R_*>C+1\).
+\head{From time one}
+On \(M\ge R'/2\) we have \(W\ge(\pi_0/2)(M-1)^2\). The exponential test~\eqref{eq:B31}
+with \(R'>2R_*+4\) sufficiently large bounds an exit at \(R'\) by an exponential
+error over a horizon \(2D_N\) for small \(\xi\). Work up to that additional stop.
+\head{Second unit and later times}
+For \(D_l=\sum(i-l)_+X_i\), the drift is \(\theta\sum_{i\ge l}X_i-\operatorname{Cov}(i,(i-l)_+)\)
+and the bracket rate is \(\operatorname{Var}((i-l)_+)/N\). The covariance dominates
+both this variance and \((l-R')D_l\). For \(l>2R'\) the drift of \(D_l\) is at
+most \(\theta R'/l-lD_l/2\).
+
+On one time unit~\eqref{eq:B19} and its exponential martingale bound the probability
+of \(\int W\) above a sufficiently large constant by \(e^{-cN}\), since the initial
+mean is at most \(R'\). The bracket is bounded by that integral divided by \(N\).
+Hence the martingale oscillation exceeds a prescribed small tolerance with exponentially
+small probability. Scalar convolution from time one gives \(D_l(2)\le\epsilon/8\)
+outside such an error, on choosing \(l\) sufficiently large. Subsequently the
+drift of \(e^{N D_l}\) is at most
+\(N e^{ND_l}(\theta R'/l-l D_l/4)\).
+For large \(l\) it is negative above \(\epsilon/8\). The same test as~\eqref{eq:B31}
+excludes a rise to \(\epsilon/4\) on the remaining horizon, with exponential
+error for small \(\xi\).
+
+Choose this \(l\) also large enough that the shifted well has excess above \(l\)
+below \(\epsilon/4\). Choose the mass tolerance small enough to keep the truncated
+mean within \(\epsilon/2\). This ordering fixes the tolerance and all the preceding
+conditional exponents before choosing the intermediate small threshold \(h_1\).
+
+Use steps 1--4 with this shift tolerance and intermediate level \(h_1\) so small
+that the hit exponent absorbs all the fixed conditional errors. A further level
+\(h\ll h_1\) cannot be reached in the next two units at cost \(V+o(1)\) for fixed
+\(h_1\), by the square-root bound and~\eqref{eq:2} from the last grid visit.
+Apply the fixed-window upper bound with two extra units, using the earlier mean
+bound until \(h_1\) and~\eqref{eq:B20} afterwards. This gives a strict gap upon
+shrinking \(h,U\) and then the horizon exponent. Prior to \(h_1\) no prefix is
+below \(h\). After recovery or loss the preceding protection bounds apply.
+
+Consequently at a stationary instant, except with negligible probability, every
+\(F_j\le h\) has \(j=0\) and \(|m-1-\theta|\) within the chosen accuracy. This
+conclusion uses the same successful restart, now looking at an instant instead
+of a loss. The bad contribution in \(\nu\)-integrated absolute drift ratio and
+count is negligible by the polynomial mean bound and H\"older.
+
+On the good part the ratio is \(2(m-\theta)/(1-s)\). By~\eqref{eq:20}, \(\nu\)
+has density at least \(2N\gamma_N e^{-2N\theta h/(1-h)}\) there. Shrink the final
+observation threshold again, preserving the fixed exception gap.~\eqref{eq:B3}
+then gives
+\[
+ N\int_0^h (|G_N-2|-\epsilon)_+\,ds=o(1)
+\]
+for each \(\epsilon>0\) with suitably small fixed \(h\). Integrating~\eqref{eq:20}
+gives locally uniformly for \(z\ge0\)
+\[
+                 N d_N(z/N)/\gamma_N\longrightarrow (e^{2z}-1)/2 .
+\]
+In physical time the corresponding right side is \((e^{2\alpha z}-1)/(2\alpha)\).
+This separate flux calculation is not used to approximate the drift through the
+entire rare tail.
+
+\subsection{Counting once per trajectory}\label{sec:8.2}
+
+A diffusion may visit a level many times during the same descent.
+A smooth time average gives a differentiable function of the center and
+hence a change of variable that counts the descent once.
+Fix a smooth real compactly supported \(\varphi\) with \(\int\varphi\dot y\ne0\),
+possible by the different endpoint values. Let \(\Phi z=\int\varphi(t) z_y(t)\,dt\)
+on chart increments. For a candidate center \(s\) take the origin at the minimum
+at \(s-T\), use that fixed origin, and put
+\[
+ w(s)=\int\varphi(t)(Z_y(s+t)-y(t))\,dt,\quad
+ w'(s)=-\int\varphi'(t)Z_y(s+t)\,dt .
+\]
+Here \(Z_y\) is the scalar in~\eqref{eq:16}. The derivative acts on the translated
+test function while the origin stays fixed. Admit the center if the chart trajectory
+on \([-T,T]\) stays in a small fixed open tube of radius \(\delta\) about \(R\),
+and the zeroth class is lost in \((s-T/2,s+T/2)\). Assign it density
+\begin{equation}
+            \sqrt{N/(2\pi)}\,|w'(s)| e^{-Nw(s)^2/2}.
+ \label{eq:21}
+\end{equation}
+Each admitted center corresponds to a single loss because class one stays positive.
+Two centers for the same loss differ by at most \(T\), with the same origin.
+Monotonicity of the minimum fixes this origin for every intermediate center as
+well. In fact they differ by less than any preassigned small \(\ell>0\) if \(\delta\)
+is small. For shifts bounded above and bounded away from zero, compactness and
+nonperiodicity give a uniform separation on a sufficiently long fixed central
+interval in the overlap. For large shifts compare at the earlier center with
+the incoming well. The earlier center belongs to the overlap, and the orbit at
+that time differs from the well.
+
+On the whole short interval spanned by admitted centers the derivative has constant
+nonzero sign by the choice of \(\varphi\) and closeness on its support at one
+center. The assigned integral is at most one by substitution. For each good loss
+of Proposition~\ref{prop:loc} with a sufficiently finer tolerance, all centers in
+a fixed small interval around its center are admitted and the values of \(w\)
+cover a fixed neighborhood of zero. Its integral is at least \(1-O(e^{-cN})\).
+
+By stationarity the expected density at center zero equals the expected assigned
+integral per unit time of losses. For example integrate over a long interval
+and sandwich by counting losses on the interval enlarged and shortened by \(T\),
+then send its length to infinity at fixed \(N\). The exceptional expected count in Proposition~\ref{prop:loc} is \(o(\gamma_N)\) by~\eqref{eq:B3}. With \(\mathcal A\) the admission
+event at zero this proves
+\begin{equation}
+       \gamma_N\sim \sqrt{N/(2\pi)}
+          \ \mathbb E_\mu[\ind_{\mathcal A}|w'(0)|e^{-Nw(0)^2/2}].
+ \label{eq:22}
+\end{equation}
+
+\section{Change of measure through absorption}\label{sec:9}
+
+Under a tilt along the minimizing orbit, the loss becomes typical.
+The remaining issue is convergence of an exponential expectation.
+The scalar momentum has a nonzero terminal limit, so confinement to
+a fixed tube alone cannot control the boundary term.
+Let \(Z(-T)\) have the stationary start in the chart with current minimum as
+origin. Until exit from the tube in~\eqref{eq:22}, tilt by the deterministic
+chart covector \(P(t)\), adding \(a(Z)P^*\) to the drift of~\eqref{eq:16}. Turn
+off the tilt at the stop, including immediately for an initial point outside
+the tube. The bracket of the log-density martingale is bounded by \(CN T\) for
+each \(N\), so this is a probability \(Q\) with unchanged initial law. Write
+\[
+ \Delta=Z-R,\qquad h=\sqrt N\Delta,\qquad
+ D_t(\Delta)=\mathscr H(R+\Delta,P)-\mathscr H(R,P)
+                              -\mathscr H_Z(R,P)\Delta .
+\]
+On admission, integration by parts in the inverse likelihood gives
+\begin{equation}
+ \log(d\mathbb P/dQ)=-NV+N\int_{-T}^T D_t(\Delta)\,dt
+                   +\int_{-T}^T P C_0(Z)\,dt+o(1).
+ \label{eq:23}
+\end{equation}
+Indeed the terms before expansion are \(-N[PZ]+N\int(\dot P Z+\mathscr H(Z,P))+\int P C_0\).
+The constant term is the negative action by Hamilton's equations, and the linear
+integral cancels. The incoming momentum and outgoing high momentum decay exponentially.
+At the outgoing boundary \emph{the observed scalar is zero} by admission, so
+\(N P_y(T)\Delta_y(T)=o(1)\) too. The cost tails are exponentially small in \(T\).
+All these errors are uniform on admission. Pairings with the diagonal can first
+be truncated, using compact-time moments and the bounded chart denominator. In
+particular no density of the surviving high coordinates at extinction occurs.
+
+\subsection{The tilted law and its local limit}\label{sec:9.1}
+
+We give estimates for this law to justify convergence of expectations. All constants
+below can be chosen on a fixed preliminary small tube, except where the tube
+radius is explicitly decreased. The event of no stop has \(Q\)-probability tending
+to one, and
+\begin{equation}
+                 \sup_{[-T,T]}\|\Delta\|_1=o_Q(1).
+ \label{eq:24}
+\end{equation}
+The initial assertion at \(-T\) follows from~\eqref{eq:B38}, since the limiting
+probabilities sum to one. To prove propagation, work up to the stop on blocks
+of a fixed length \(L\) with \(\|U_c(t+L,t)\|<1/4\). The martingale convolved
+with the diagonal is small in sum norm uniformly on the blocks with probability
+tending to one. For finitely many coordinates this follows from bracket bounds
+\(C/N\) and integration by parts.
+
+For the tail above \(l\), its nonnegative sum has drift at most \(C-(l-C)\sum_{i>l}Z_i\),
+and martingale bracket rate at most \(C/N\). The scalar inequality bounds the
+sum by its initial damped value plus \(C/(l-C)\) and twice the martingale supremum.
+Iterate over blocks, starting with small tail by the initial convergence.
+
+For the \emph{absolute sum} of the tail diagonal martingale convolution, subtract
+from the vector its initial diagonal response and the convolution of its bounded
+residual drift. Their tail norms are bounded by the initial tail and \(C/(l-C)\).
+These estimates for any fixed tolerance fail with probability \(o(1)\) over \(O(T)\)
+blocks by exponential martingale bounds. Duhamel with the bounded part of \(L_c\)
+carries the estimate to its convolution.
+
+The drift beyond \(L_c\Delta\) is bounded by \(C\|\Delta\|_1^2+C/N\). On each
+block variation of constants bounds the supremum by a fixed multiple of the initial
+error plus the noise tolerance and \(C/N\), by absorbing \(C_L\delta\) times
+that supremum. At endpoints the coefficient of the initial error is below \(1/2\)
+after shrinking \(\delta\). Induction proves~\eqref{eq:24}.
+
+On the right after a fixed \(J_0\), before exit, the observed scalar has drift
+at most \(-c_0Z_y\) and bracket rate between \(c_*Z_y/N\) and \(C_*Z_y/N\) for
+positive constants. Killing at exit gives expected surviving mass at most \(C e^{-c_0(t-J_0)}\).
+On a final unit interval the chance of positive mass and no exit at its end is
+at most \(CN\) times the entering mass. For example use the submartingale \(\exp(-N g(v)Z_y)\)
+with \(g(v)=2/[c_*(1-v)]\), stopping it at exit with value one. This proves loss
+before \(T/2\) with probability tending to one. Uniform closeness precludes loss
+before \(-T/2\). Thus \(Q(\mathcal A)\to1\).
+
+\head{The four fluctuation observations}
+For the fluctuations use a stopped extension. Up to the tube exit the mild equation for \(h\) is
+\begin{equation}
+ h(t)=U_c(t,-T)h(-T)+\mathcal L_N(t)+
+       \int_{-T}^t U_c(t,s)\,E_N(s)\,ds,\qquad
+ \mathcal L_N(t)=\int_{-T}^t U_c(t,s)\,dM_N(s).
+ \label{eq:25}
+\end{equation}
+Here \(M_N\) is the scaled martingale with covariance rate \(a(Z)\) before exit.
+Continue with zero noise and zero \(E_N\) after exit. Take zero initial increment
+for starts outside. Let \(P_i=\omega(t)\widehat P_i\) for \(i\ge2\), with \(\omega=e^{-\eta |t|}\)
+for small \(\eta>0\) and bounded \(\widehat P\) norm-continuous in time, by Section~\ref{sec:3}.
+Write \(F_h\) for the sum of absolute values of~\eqref{eq:18} with \(\widehat P\)
+in place of \(P\). From~\eqref{eq:16}
+\begin{equation}
+            \|E_N\|_1\le C/\sqrt N+C\|\Delta\|_1 F_h .
+ \label{eq:26}
+\end{equation}
+For instance the product of a high vector difference and a mass difference is
+bounded after scaling by \(\|\Delta\|_1|\sum h_i|\). Every quadratic or higher
+product has such a scalar factor. The inequality is for pre-stop inputs and extends
+with \(C\delta F_h\) thereafter.
+
+Here are precise consequences used below. For any deterministic observation of
+norm at most one of \(\mathcal L_N(t)\) the exponential martingale inequality
+gives a uniform sub-Gaussian bound, since \(\int_{-T}^t C e^{-2\kappa(t-s)}ds\)
+bounds its bracket. Use the norm \(\|X\|_{\psi}=\inf\{a>0:\mathbb E e^{|X|^2/a^2}\le2\}\),
+which satisfies the triangle inequality by convexity.
+
+Applying~\eqref{eq:25}--\eqref{eq:26} to the four observations and absorbing
+the small convolution by iteration gives
+\begin{equation}
+ \|F_h(t)\|_\psi\le C(1+\sqrt N e^{-\kappa'(t+T)}),
+ \quad
+ \|f(h(t)-\mathcal L_N(t))\|_\psi
+ \le C\|f\|_\infty(\delta+N^{-1/2}+\sqrt N e^{-\kappa'(t+T)}).
+ \label{eq:27}
+\end{equation}
+Here \(0<\kappa'<\kappa\) and the convolution norm times \(C\delta\) with this
+smaller exponential weight is below \(1/2\). No bound on the scaled random sum
+norm is used. On fixed compact time intervals the last difference tends to zero
+in probability for fixed tests by~\eqref{eq:24},\eqref{eq:26}, truncating the
+distant past using~\eqref{eq:27}. The same holds in integrated mean square there
+by the fourth moment bound.
+
+The local limit in these observations is the centered Gaussian convolution \(\mathcal T\,d\mathcal W\),
+denoted by \(H_G\), with \(\mathcal W\) isonormal time noise. For any finite
+linear combination of test evaluations of \(\mathcal L_N\), the terminal bracket
+converges in probability to the deterministic Gaussian variance by~\eqref{eq:24},
+continuity of \(a\) as a bilinear form on bounded tests and~\eqref{eq:11}. The
+continuous martingale central limit follows also by time-changing to Brownian
+motion.
+
+Integrated linear and quadratic tests on compact intervals converge by finite
+step approximation because the deterministic kernels \(\ind_{\{s<t\}} f(t)U_c(t,s)\)
+vary continuously in \(L^2(ds;\ell^\infty)\) for the four tests on compact time
+intervals. Cut off short lags with squared error \(O(\text{lag})\), cut off the
+remote past by~\eqref{eq:11}, and use norm continuity of the diagonal evolution
+and bounded Duhamel perturbation on remaining lags. Thus martingale increments
+of those observations have \(\psi\)-norm uniformly tending to zero with the time
+mesh. Equation~\eqref{eq:27} and the vanishing nonlinear difference suffice for
+the compact-interval quadratic convergence.
+
+\subsection{Tail control for the exponential}\label{sec:9.2}
+
+The local Gaussian limit leaves the unbounded likelihood in~\eqref{eq:23}
+to be controlled. The principal difficulty on the outgoing end is a
+mixed product of the scalar fluctuation with a fluctuation of total
+high mass. Its coefficient need not decay. Expansion of~\eqref{eq:16} gives on the tube
+\begin{equation}
+ |N D_t(\Delta)|\le C\{\omega F_h^2+\ind_{t\ge0}|h_y|F_h\},\qquad
+ |N D_t(\Delta)-K_c[h,h]/2|\le C\delta F_h^2.
+ \label{eq:28}
+\end{equation}
+Indeed the scalar terms of the Hamiltonian are
+\(P_y y[1-(1+\theta)y]+P_y^2 S y(1-y)/2\), and the remaining nonlinear terms
+are \(-(1+\theta)y P_r r\) and \(S[\sum P_i^2 r_i+(P_r r)^2]/2\). Pure scalar
+and mixed scalar terms are the only possible nondecaying ones on the right.
+
+\begin{lemma}[Exponential moments on the two tails]\label{lem:tails}
+Let \(\mathcal E_\delta\) be the event that the chart path starts in the tube
+and stays there through \(T\). Put
+\[
+ L_{N,J}=\int_{J<|t|\le T}|N D_t(\Delta)|\,dt .
+\]
+For each fixed \(m_0>0\) we may choose \(J\) sufficiently large and
+then \(\delta\) sufficiently small that
+\(\sup_{N\ {\rm large}}\mathbb E_Q[\ind_{\mathcal E_\delta}e^{m_0 L_{N,J}}]<\infty\).
+For such a fixed tube, for each \(\epsilon>0\),
+\[
+ \lim_{J\to\infty}\limsup_{N\to\infty}
+          Q(\mathcal E_\delta\cap\{L_{N,J}>\epsilon\})=0 .
+\]
+\end{lemma}
+\begin{proof}
+For \(|t|>J\) the weighted \(F_h^2\) term follows from~\eqref{eq:27}. In general
+\(\|(\int a(t)X_t^2dt)^{1/2}\|_\psi^2\le\int a(t)\|X_t\|_\psi^2dt\)
+for deterministic \(a\ge0\) by Jensen. The initial term \(N\int e^{-\eta|t|}e^{-2\kappa'(t+T)}dt\)
+tends to zero. The persistent right term requires a separate absorption estimate.
+
+\head{Before a hit of a decreasing boundary}
+Choose \(J_0\) as in Section~\ref{sec:9.1} and \(A_0(t)=e^{-bt}\) with \(0<b<c_0\)
+below the decay rate of \(y\), increasing \(J_0\) so \(y\le A_0/4\)
+and then decreasing the tube so \(Z_y(J_0)\le A_0(J_0)/2\) on no earlier stop.
+Stop also at the first upward hit \(\sigma\) of \(A_0\) after \(J_0\). Before
+this extra stop, for some \(b'>0\),
+\begin{equation}
+ \|\ind_{\text{still observed at }t}h_y(t)\|_\psi
+                         \le C e^{-b'(t-J_0)}.
+ \label{eq:29}
+\end{equation}
+Indeed the deterministic scalar linearization has propagator bounded by \(e^{-c_0(t-s)}\)
+on this end, decreasing \(c_0\) if needed. The stopped scalar convolution has
+bracket bounded by \(C\int_{J_0}^t e^{-2c_0(t-s)}A_0(s)\,ds\le C'e^{-bt}\). The
+remaining drift in the scalar difference is bounded after scaling by \(C\delta |h_y|+C y F_h\),
+since the scalar coefficient is multiplicative. Use the scalar integrating factor
+and stop the inputs, bounding the observed output by the absolute values of these
+extended terms. Equation~\eqref{eq:27} and absorption in weight \(e^{b'(t-J_0)}\),
+\(0<b'<b/2\), prove~\eqref{eq:29}. For \(0<d<2b'\) split the mixed integral up
+to the additional
+stop by Cauchy--Schwarz, with squared factors
+\[
+ \int_J^T e^{d(t-J_0)}\ind_{\{\text{still observed at }t\}} |h_y|^2\,dt,
+ \qquad
+ \int_J^T e^{-d(t-J_0)} F_h^2\,dt .
+\]
+By~\eqref{eq:27},~\eqref{eq:29} and Jensen's inequality, the square roots have
+arbitrarily small \(\psi\)-norm for sufficiently large \(J\).
+Young's inequality gives the asserted exponential bound before a hit.
+
+\head{After the additional stop}
+For a hit through \(T\) before tube exit put \(U_0=NA_0(\sigma)\), otherwise
+put \(U_0=0\). For fixed \(t\ge J_0\),
+\(\exp(q_* N e^{-b(t-s)}Z_y(s))\) is a supermartingale up to the stops for \(J_0\le s\le t\),
+for small \(q_*>0\) with \(b-c_0+q_* C_*/2<0\). At a hit its exponent is \(q_* N A_0(t)\),
+at entry at most half as large. Vary \(t\) with clipping to the observation endpoints.
+This yields
+\begin{equation}
+                       Q(U_0\ge u)\le e^{-q_* u/2}\quad(u>0).
+ \label{eq:30}
+\end{equation}
+On a hit, \(N\int_\sigma^T y\le C U_0\). Up to the original exit \(\zeta\) (capped
+at \(T\)), \(|h_y| F_h\le C N\delta(Z_y+y)\). Conditional on the hit,
+\[
+ \mathbb E_Q\!\left[\exp\!\left(m_0 C\delta N
+                  \int_\sigma^\zeta Z_y\,dt\right)\middle|\mathcal F_\sigma\right]
+                 \le e^{q' U_0}
+\]
+by applying the supermartingale test with exponent \(q' N Z_y\) plus the accumulated
+integral. Choose \(q'>0\) small and then \(\delta\) so \(m_0 C\delta<c_0q'/2\),
+\(C_*q'/2<c_0/2\), and \(q'+m_0 C'\delta<q_*/2\). Equation~\eqref{eq:30} proves
+the required bound including the period after absorption.
+
+For convergence in probability, a hit by any fixed \(L\) has probability tending
+to zero by~\eqref{eq:24}. A later first hit has probability at most \(Ce^{-(c_0-b)(L-J_0)}\)
+by the killed expected mass through \(L\) and the nonnegative supermartingale
+\(Z_y/A_0\) thereafter. This proves both tail assertions. They remain valid after
+any fixed finite H\"older splitting by choosing the preassigned multiplier accordingly.
+\end{proof}
+
+\subsection{The central quadratic integral}\label{sec:9.3}
+
+\begin{lemma}[Exponential integrability after fixing the phase]\label{lem:central}
+For every sufficiently small fixed tube, there exists \(p>1\) such that
+\begin{equation}
+ \sup_{N\ {\rm large}}
+ \mathbb E_Q\,\ind_{\mathcal A}
+ \exp\!\left(p\left[N\int D_t(\Delta)dt-(\Phi h)^2/2\right]\right)<\infty .
+ \label{eq:31}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The essential separation is spectral. By~\eqref{eq:19} and \(\Phi \dot R\ne0\),
+\(\mathcal D+(\Phi\mathcal T)^* \Phi\mathcal T\ge c I\) for some \(0<c<1\). Indeed
+\(\mathcal D\) is bounded below on the orthogonal complement of \(f_0\). Consequently
+the largest Rayleigh quotient of
+\(\mathcal T^*(K_c-\Phi^*\Phi)\mathcal T\) is at most \(1-c\).
+
+We make the choices in the indicated order, all independently of \(N\).
+\[
+ \underbrace{c}_{\text{spectral gap}}
+ \ \longrightarrow\
+ \underbrace{p,p_1,m_0}_{\text{moment orders}}
+ \ \longrightarrow\
+ \underbrace{J}_{\text{window}}
+ \ \longrightarrow\
+ \underbrace{\text{mesh on }[-J,J]}_{\text{finite dimension}}
+ \ \longrightarrow\
+ \underbrace{\delta}_{\text{tube radius}} .
+\]
+Fix \(p>1\) and a H\"older exponent \(p_1>1\) sufficiently close to one that
+\(p p_1 (1-c/2)<1\). Allocate the conjugate exponent, split a fixed finite number
+of times, to the error terms below and take \(m_0\) in Lemma~\ref{lem:tails}
+large enough for the resulting tail exponent. First choose \(J\) large containing
+the support of \(\varphi\), then a fine fixed step approximation on \([-J,J]\)
+for the quadratic form
+\(\int K_c[h,h]-(\Phi h)^2\) applied to \(\mathcal L_N\). Use observations~\eqref{eq:18}
+normalized as in~\eqref{eq:26}. Denote the resulting symmetric matrix by \(D_m\)
+acting on the finite vector \(X\) of martingale evaluations. Write \(E_m\) for
+the deterministic map from Gaussian noise to these evaluations. Then
+\begin{equation}
+                   E_m^*D_m E_m\le(1-c/2)I .
+ \label{eq:32}
+\end{equation}
+Indeed the discarded infinite Gaussian tails have arbitrarily small trace norm
+by Section~\ref{sec:7}. The remaining integral of rank-one products converges
+in trace norm by the Hilbert continuity of the representing rows proved in Section~\ref{sec:9.1}.
+Use the same approximation of \(\Phi\) throughout.
+
+The absolute error in replacing \(2N\int_{-J}^J D_t-(\Phi h)^2\) by \(X^*D_m X\)
+has an exponential moment at the allocated order, on admission. For~\eqref{eq:28}
+this follows by applying Jensen to \(C\delta\int_{-J}^J F_h^2\). For replacing
+the four fluctuations by the linear ones use~\eqref{eq:27}, then the uniform
+small \(\psi\)-norm of the step error from Section~\ref{sec:9.1}.
+
+Explicitly for a product difference bound its integral by the product of the
+\(L^2\) norm of an error and the \(L^2\) norm of an observation, summing the
+finitely many terms. The first has arbitrarily small \(\psi\)-norm, the second
+a fixed bound depending on \(J\). Young's inequality with an adjustable coefficient
+proves the exponential assertion. Deterministic coefficient errors tend uniformly
+to zero. The same argument applies to the square of the averaged observation.
+The mesh is fixed before the final decrease of \(\delta\). There is no demand
+for exponential control of the full fluctuation norm.
+
+\head{A signed quadratic form}
+The covariance may be singular and \(D_m\) may have either sign.
+We retain the full signed form until after the covariance comparison. For every
+deterministic vector \(v\) the stopped stochastic integral defining \(v^*X\)
+has bracket at most \(v^*(E_m E_m^*+C_m\delta I)v\), since \(a(Z)\) is Lipschitz
+in sum norm on the tube, stopping deletes a nonnegative variance, and the missing
+past is nonnegative. Thus \(X\) is sub-Gaussian in every direction with this
+common proxy \(\Sigma\).
+
+Shrink \(\delta\) so the largest eigenvalue of \(\Sigma^{1/2}D_m\Sigma^{1/2}\)
+times \(p p_1\) is strictly below one by~\eqref{eq:32}, finite-dimensional continuity
+and the equality of the nonzero spectra at \(\delta=0\). Enlarge \(C_m\) to make
+\(\Sigma\) invertible. Drop only the negative part of this \emph{whitened} matrix.
+More explicitly let \(H_+\) be the positive part of
+\(\Sigma^{1/2}D_m\Sigma^{1/2}\), let \(\widetilde X=\Sigma^{-1/2}X\),
+and let \(g\) be an independent standard normal vector. With \(b=pp_1\),
+\[
+ \begin{aligned}
+ \mathbb E_Q e^{b X^*D_mX/2}
+ &\le \mathbb E_{Q,g}
+    \exp\{\sqrt b\,\langle H_+^{1/2}g,\widetilde X\rangle\}\\
+ &\le \mathbb E_g e^{b\langle g,H_+g\rangle/2}
+    =\det(I-bH_+)^{-1/2}<\infty .
+ \end{aligned}
+\]
+Here the second inequality uses the directional exponential bound
+conditionally on \(g\). H\"older now proves~\eqref{eq:31}.
+\end{proof}
+
+\subsection{Evaluation}\label{sec:9.4}
+
+The It\^o term in~\eqref{eq:23} converges on no stop to \(\int P C_0(R)\) by~\eqref{eq:24}
+and the integrable high momentum. It is uniformly bounded there. The derivative
+in~\eqref{eq:21} converges to \(\Phi \dot R\). Compact-interval convergence,~\eqref{eq:28}
+with the actual small error~\eqref{eq:24}, and the two tail estimates give convergence
+in law of the remaining exponent to
+\[
+ \tfrac12\int K_c[H_G,H_G]\,dt-\tfrac12(\Phi H_G)^2.
+\]
+Equation~\eqref{eq:31} permits passage to expectations. The Gaussian expectation equals
+\(\det(\mathcal D+(\Phi\mathcal T)^* \Phi\mathcal T)^{-1/2}\) by the trace class
+product, or by diagonalizing and integrating the independent normal squares.
+The strictly positive lower bound just used controls the positive exponential,
+and the eigenvalue deviations are absolutely summable. Splitting off the unit
+vector \(f_0/\|f_0\|\) in the rank-one update gives exactly
+\[
+       \det(\mathcal D+(\Phi\mathcal T)^* \Phi\mathcal T)
+         =\det{}'\mathcal D\ \frac{|\Phi \dot R|^2}{\|B^*\dot P\|_2^2}.
+\]
+For example use the determinant lemma first with a positive diagonal entry on
+the null line and then let that entry decrease to zero. In~\eqref{eq:22} the
+absolute crossing derivative cancels this factor. The surviving factor is
+\(\|B^*\dot P\|_2/\sqrt{\det{}'\mathcal D}\). Restoring the physical
+time scale multiplies the speed by \(\alpha\) and restores \(n=\alpha N\)
+in the exponent and the crossing density. This proves~\eqref{eq:A}. All constants
+are strictly positive and finite.
+
+\section{The low-input limit}\label{sec:10}
+
+To prove Theorem~B we bound the total displacement from above and the probability
+of a single loss over a suitable interval from below. Let \(\alpha>0\) be fixed,
+\(a=2\alpha N\to\infty\), \(\theta=\lambda_N/\alpha>0\). Then
+\begin{equation}
+ \boxed{\quad a\theta\log^2 a\ \longrightarrow 0
+ \quad\Longrightarrow\quad
+ \gamma_N\sim \frac{a\lambda_N}{e^a-1} .\quad}
+ \label{eq:33}
+\end{equation}
+No uniformity in the determinant calculation is used here. We work in selection
+time, with second-order generator coefficient \(1/a\). Write \(\gamma\) for the
+speed in these units. All stationarity identities in this section hold separately
+at each finite pair of parameters.
+
+\subsection{Upper bound by summing over thresholds}\label{sec:10.1}
+
+Put \(y_j=1-F_j\) in the stationary relative population. In the corresponding absolute frame its drift is
+\[
+ \theta Y_j-y_j(1-y_j)-R_j,\qquad
+ R_j=\sum_{i\le j<k}(k-i-1)Y_iY_k\ge0 .
+\]
+For any smooth \(f\) on \([0,1]\) with \(f(0)=0\), summing the generator over absolute thresholds gives
+\begin{equation}
+ \gamma f(1)=\mathbb E_\mu\sum_j
+    \{f'(y_j)(\theta Y_j-y_j(1-y_j)-R_j)
+                    +a^{-1} y_j(1-y_j) f''(y_j)\}.
+ \label{eq:34}
+\end{equation}
+This follows by the calculation of Section~\ref{sec:8.1}, allowing a test that
+vanishes at the fully occupied prefix without having to vanish on a neighborhood.
+Bounded derivatives for the given \(a\), \(\sum y_j=m\) and \(\sum_j (R_j+y_j(1-y_j))=W\)
+justify it using only Section~\ref{sec:1}. Take \(f=e^{ay}-1\) and set \(Z=\mathbb E_\mu\sum_jY_j e^{a y_j}\).
+Then
+\(\gamma(e^a-1)\le a\theta Z\).
+For a second test use
+\[
+ f'(y)=e^{ay}\int_y^1 (1-e^{-as})\,ds/s .
+\]
+The derivative is nonnegative, and the scalar selection and diffusion terms together equal
+\(-a^{-1}(1-y)(e^{ay}-1)\). Since \(Y_j\le1-y_j\),~\eqref{eq:34} yields
+\[
+ Z-1\le a\theta Z\int_0^1(1-e^{-as})\,ds/s
+                  \le a\theta(1+\log a)Z .
+\]
+Thus \(Z=1+o(1)\). This bound respects skipped classes.
+
+\subsection{Typical starting states}\label{sec:10.2}
+
+Choose a time \(T\) with \(T/\log a\to\infty\) and \(a\theta T^2\to0\), for instance
+\(T=\sqrt{\log a}\,(a\theta)^{-1/4}\). With \(y=1-X_0,\ D=\sum_{i\ge2}(i-1)X_i\)
+at a relative start, we claim
+\begin{equation}
+       \mu_N\{y\le\theta\sqrt T,\ D\le\theta^{3/2}\}=1-o(1).
+ \label{eq:35}
+\end{equation}
+First \(\mu_N W\le\theta\). Except with probability \(o(1)\) we have \(W\le\epsilon=\sqrt{\theta/a}=o(1/a)\).
+Then some label \(k\) carries mass at least \(1-2\epsilon\) since \(1-\sum x_i^2\le2W\).
+Compare evolution over one time unit with neutrality from this start. Under neutrality
+\(\mathbb E\int W\le\epsilon+\theta\) and the mean martingale has variance at
+most \(2(\epsilon+\theta)/a\). Hence the log-density of Section~\ref{sec:1} tends
+to zero in neutral probability uniformly over these starts. Total variation tends
+to zero since the density has mean one and its deficit below one is bounded by
+one.
+
+In a neutral sample of any size the expected number of ancestors one unit back
+is at most \(1+a\), by the rate \(2/a\) per pair and the inequality \(n'\le-n(n-1)/a\)
+for its expected count. The chance of any initial label other than \(k\) is at
+most \(2(1+a)\epsilon=o(1)\).
+
+On the event of only label \(k\), mutations down each line have Poisson mean
+\(\theta\), independently of that event for each given tree. Thus the conditional
+expected empirical fraction above \(k\) is at most \(\theta\) and the expected
+empirical mean of \((i-k-1)_+\) is at most \(\theta^2/2\) by the second factorial
+moment. Markov's inequality gives the required two bounds with probability \(1-o(1)\),
+with no mass below \(k\) and positive mass at \(k\). Pass up sample sizes by
+conditional i.i.d.\ convergence, or by closedness of these constraints including
+the lower semicontinuous moment upper bound. Selection changes the probability
+by \(o(1)\). Recenter and use stationarity to obtain~\eqref{eq:35}.
+
+\subsection{Tilting only the mass above the minimum}\label{sec:10.3}
+
+Fix a start in~\eqref{eq:35} and keep its origin. Tilt through \(T\) by score
+two on all positive indices. Write \(Q\) for this law and \(\tau=\inf\{y=1\}\).
+The drift of \(y\) under \(Q\) is
+\[
+       (1-y)(y+\theta-D)
+\]
+and the bracket rate is \(2y(1-y)/a\). The drift of \(D\) is
+\begin{equation}
+ \theta y+(D-y)D-\sum_{i\ge2}(i-1)(i-2)X_i\ \le\ \theta y .
+ \label{eq:36}
+\end{equation}
+For \(D>y\) the last sum is at least \(D^2/y-D\ge(D-y)D\), and for \(D\le y\)
+its sign suffices. Localization and nonnegativity give the expectation inequality.
+The tilt is bounded in variance and all finite-time changes of measure are legitimate.
+
+Set \(g(y)=1-e^{-ay}\). Its drift is precisely \(a e^{-ay}(1-y)(\theta-D)\). Since \(g(y)\ge (1-e^{-a})y\),
+\[
+ \sup_{t\le T}\mathbb E_Q y(t)\le C a\theta T,\qquad
+ \sup_{t\le T}\mathbb E_Q D(t)
+       \le \theta^{3/2}+C a\theta^2 T^2=o(\theta).
+\]
+Here first use \(g(y(0))\le a\theta\sqrt T\), then~\eqref{eq:36}. Also \(\mathbb E_Q[(1-y)e^{-ay}]\ge1-\mathbb E_Q y-\mathbb E_Q g=1-o(1)\).
+Integrating gives \(\mathbb E_Q g(y(t))\ge(1-o(1))a\theta t\) uniformly through
+\(T\).
+
+The test \(g\) can be close to one even on an unabsorbed path.
+A scalar Poisson equation bounds the time spent in that situation. Put \(f(0)=0\) and
+\[
+ f'(y)=e^{-ay}\left[C_a-a\int_0^y\frac{e^{as}-1}{s(1-s)}\,ds\right],
+ \quad
+ C_a=\frac{a}{1-e^{-a}}\int_0^1
+             \frac{(1-e^{-as})(1-e^{-a(1-s)})}{s(1-s)}\,ds .
+\]
+Integration in the other order gives \(f(1)=0\). The derivative changes from
+positive to negative once, so \(f\ge0\). By splitting the integral at one half,
+\(C_a=O(a\log a)\), and \((1-y)|f'|\le C a\log a\) by \((1-y)/(1-s)\le1\) for
+\(s\le y\).
+
+The scalar part \(y(1-y)(f'+f''/a)\) equals \(-g(y)\) in the interior. Stop below
+one and pass to the limit using nonnegativity of \(f\), whose derivative is regular
+at zero. This gives
+\[
+  \int_0^T \mathbb E_Q[\ind_{t<\tau}g(y(t))]dt
+     \le C a\log a\, [\,y(0)+\theta T+\int_0^T\mathbb E_Q D\,dt\,]
+     = O(a\theta T\log a).
+\]
+Average over the last \(\sqrt{T\log a}=o(T)\) time units. Since \(g\le1\), monotonicity
+of the absorption probability gives \(Q(\tau\le T)\ge(1-o(1))a\theta T\).
+
+At the stopped hit the inverse likelihood is
+\[
+ \exp\left[-a(1-y(0))+a\int_0^\tau (1-y)(\theta-D)\,dt\right].
+\]
+Therefore
+\[
+ \mathbb P(\tau\le T)\ge e^{-a}
+       \left[Q(\tau\le T)-a\int_0^T\mathbb E_Q D\,dt\right]
+           \ge (1-o(1))e^{-a}a\theta T .
+\]
+This estimate is uniform on~\eqref{eq:35}. Use \(\gamma T=\mathbb E_\mu K(T)\ge\mathbb P_\mu(\tau\le T)\)
+and the upper bound to prove~\eqref{eq:33} in physical time. In particular even
+extremely small mutation rates are allowed in~\eqref{eq:33}. No extrapolation
+to \(a\theta\) of order one is made.
+
+\appendix
+\section{Finite approximations and diagnostic checks}\label{sec:A}
+We ran \texttt{verify.py} with Python 3.12.14, NumPy 2.5.5 and SciPy 1.18.1.
+The computations check finite identities and illustrate the translation
+mode. The proofs of the limit theorems are analytic.
+
+\head{Two different second variations}
+On the normalized prefix \eqref{eq:B1} we solve the finite Hamilton
+equations on \([-18,18]\) by fourth-order Lobatto collocation. The
+dependent class is a Poisson mode. A phase condition at the midpoint
+replaces one scalar equation whose residual is evaluated separately.
+The midpoint discretization of the variational equation gives the
+Gram matrix for the two observations in Section~\ref{sec:5}. The
+computed eigenvalues refer to the finite representation of
+\(I-T^*JT\) on the simplex. The determinant in \eqref{eq:A} uses
+\(\mathcal D\) in the pair chart. Equation~\eqref{eq:19} identifies the
+null direction under the change of variables. There is no identification
+of the nonzero eigenvalues in these two representations.
+
+The base calculation uses 19 loads from \(0.01\) to \(20\) with mesh
+\(0.15\). The smallest sampled second eigenvalue is \(0.5687163\) at
+\(\theta=2\). The table shows the eight runs with mesh \(0.075\) and
+three additional classes. The last column is
+\(\|v-CJv\|_2/\|v\|_2\) for the discretized translation observations
+\(v\) and discrete covariance \(C\). The reciprocal scaling of the
+two observations preserves the swap form.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\(\theta\)& Cutoff \(d\)& First eigenvalue & Second eigenvalue & Relative residual\\
+\midrule
+0.01 & 11 & \(-0.00041804\)&0.9310166&0.000324\\
+0.1  & 13 & \(+0.00004003\)&0.7781296&0.000183\\
+1    & 19 & \(-0.00006935\)&0.5874057&0.000150\\
+2    & 24 & \(-0.00006774\)&0.5689243&0.000238\\
+3    & 27 & \(-0.00006672\)&0.5717546&0.000285\\
+6    & 36 & \(-0.00006477\)&0.5905544&0.000316\\
+10   & 46 & \(-0.00005759\)&0.6044475&0.000308\\
+20   & 66 & \(-0.00004389\)&0.6159403&0.000280\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first eigenvalue has a signed discretization error. The computation
+also records the action, the relative Hamiltonian defect, the third
+eigenvalue and the largest relative negative entry of the covariance.
+These tests concern a computed branch. They cannot count branches,
+prove strict kernel positivity, or certify the infinite-dimensional
+determinant or the change of measure.
+
+\head{Algebra and scalar checks}
+There are 120 rational instances for the scores, Hamiltonian, ratios,
+chart, covariance and drifts. A further 258 cases test the coefficient
+algebra at the first edge with \(b_0=\theta v^2\) and the exponential
+series truncated at degree 18. Separately, a two-class Nystr\"om
+calculation at four loads compares the scalar prefactor with
+\(\sqrt{\theta/\pi}/(1+\theta)\), with maximum relative error
+\(3.09\times10^{-5}\). For \eqref{eq:33} the scalar boundary integral
+and generator are checked at \(a=2,8,20,100\), with finite differences
+at five interior points per scale.
+
+\head{The scalar normalization}
+The constant used in the two-class diagnostic can be obtained from
+the backward equation. For the normalized prefix \(d=1\), in selection
+units, set
+\[
+ y_*=(1+\theta)^{-1},\qquad
+ U(y)=2\big[(1+\theta)y+\theta\log(1-y)\big].
+\]
+If \(t(y)\) denotes the mean time to hit zero, then
+\((e^{nU}t')'=-2n e^{nU}/[y(1-y)]\). Integrating from the regular
+solution at the upper end and using \(t(0)=0\) gives, for large \(n\),
+\[
+ t(y_*)=2n\int_0^{y_*}e^{-nU(z)}
+              \int_z^1\frac{e^{nU(x)}}{x(1-x)}\,dx\,dz .
+\]
+For \(0<\epsilon<y_*\), the part with \(z\le x\le\epsilon\) is
+\(O(n e^{nU(\epsilon)})\) by integrating in \(z\) first.
+At one, the factor \((1-x)^{2n\theta}\) controls the singularity.
+The outer integral concentrates at zero with \(U'(0)=2\). The
+inner maximum is at \(y_*\) with
+\(-U''(y_*)=2(1+\theta)^2/\theta\). Endpoint and interior Laplace
+estimates therefore give
+\[
+ t(y_*)^{-1}\sim \sqrt n\,\frac{\sqrt{\theta/\pi}}{1+\theta}
+                         e^{-n U(y_*)},\qquad U(y_*)=V_1
+ \quad(\alpha=1).
+\]
+This reciprocal first-passage time is a scalar benchmark. The
+stationary displacement in Theorem~A requires the crossing calculation
+in Section~\ref{sec:8.2}.
+
+\clearpage
+\setcounter{equation}{0}
+\renewcommand{\theequation}{B.\arabic{equation}}
+\renewcommand{\theHequation}{appB.\arabic{equation}}
+\section{Projection and logarithmic estimates}\label{sec:B}
+
+We return to physical rates throughout this appendix. The proofs use
+the invariant law constructed in Section~\ref{sec:1}. The main estimates concern
+the cost of losing the current minimum, a uniform return to the Poisson
+profile and the stationary moments needed in Section~\ref{sec:8}.
+
+\subsection{The action and the logarithmic rate}\label{sec:B.1}
+
+Write \(m(x)=\sum kx_k\), \(w(x)=\sum (k-m(x))^2x_k\), and \(A(x)=\operatorname{diag}x-xx^\top\).
+The drift and instantaneous covariance are
+\[
+ b_k(x)=\alpha(m(x)-k)x_k+\lambda(x_{k-1}-x_k),
+ \qquad N^{-1}A(x), \qquad x_{-1}=0 .
+\]
+Write \(K(t)=\min\{k:X_k(t)>0\}\). Use fixed \(\alpha,\lambda>0\), and set
+\(\theta=\lambda/\alpha\), \(Z_d=\sum_{i=0}^d\theta^i/i!\).
+For \(d\ge1\), use the probability simplex on \(0,\ldots,d\), with
+\begin{equation}
+ \pi_i^d=\frac{\theta^i}{i!Z_d},\qquad
+ B^d_i(p)=\alpha(m(p)-i)p_i+\lambda p_{i-1}-\lambda(1-p_d)p_i.
+ \label{eq:B1}
+\end{equation}
+The last term accounts for renormalization after loss through the top class.
+
+For an absolutely continuous path let
+\begin{equation}
+ I_d(p)=\frac12\int_0^T\sum_{i=0}^d
+       \frac{(\dot p_i-B_i^d(p))^2}{p_i}\,dt ,
+ \quad
+ V_d=\inf_{\substack{0<T<\infty,\ p(0)=\pi^d\\p_0(T)=0}} I_d(p).
+ \label{eq:B2}
+\end{equation}
+Use \(0/0=0\), positive numerator over zero equal to infinity, and infinite action
+on paths failing absolute continuity. All infima concern paths staying in the
+closed simplex. Time is free. Natural logarithms are used.
+
+\begin{theorem}[Logarithmic speed and cutoff error]\label{thm:log}
+For the speed from Section~\ref{sec:1} of the main text,
+\begin{equation}
+ \boxed{\displaystyle
+ \lim_{N\to\infty}-\frac1N\log\gamma_N=V=\inf_{d\ge1}V_d>0.}
+ \label{eq:B3}
+\end{equation}
+In particular \(\gamma_N=\exp[-NV+o(N)]\). We obtain the bounds
+\begin{equation}
+ \frac{2\alpha e^{-\theta-2}}{\theta+2}\le V\le
+ 2(1+\theta)e^{-\theta}\big[\alpha-\lambda\log(1+1/\theta)\big].
+ \label{eq:B4}
+\end{equation}
+Each \(V_{d+1}<V_d\). For an explicit integer \(l_0=l_0(\theta)\) given in Section~\ref{sec:B.3}
+and all \(d\ge l_0\),
+\begin{equation}
+ 0<V_d-V\le
+  V_d\,\frac{(8\theta)^{d+2-l_0}(l_0-1)!}{(d+1)!}.
+ \label{eq:B5}
+\end{equation}
+\end{theorem}
+The cutoff in~\eqref{eq:B5} is conservative. The estimate is on actions. No uniform
+relative error estimate for the finite-noise speeds is asserted.
+
+The main issue is that a first loss from equilibrium need not represent the long-run
+rate. We first compare deterministic escape costs. We then bound the duration
+of a protected interval and the probability of a loss in a fixed time. Finally
+the drift of the absolute mean pays for intervals on which the population is
+too dispersed to start either estimate.
+
+\subsection{Projection and control}\label{sec:B.2}
+
+At a restart, index the population from its current minimum \(j\), keeping that
+origin fixed throughout the experiment. The coordinates below it stay zero. Translation
+leaves the equations unchanged. Put \(r=\sum_{i=0}^d X_{j+i}\) and \(p_i=X_{j+i}/r\)
+while \(r>0\). Then
+\begin{equation}
+ \operatorname{drift}(p)=B^d(p),\qquad
+ d[p_i,p_k]_t=\frac{A_{ik}(p)}{Nr}\,dt,\qquad
+ \operatorname{drift}(r)=\alpha r(m(X)-j-m(p))-\lambda rp_d\ge-\lambda r.
+ \label{eq:B6}
+\end{equation}
+Indeed the two second derivative terms for the quotient cancel since
+\(N\,d[X_{j+i},r]/dt=X_{j+i}(1-r)\) and \(N\,d[r]/dt=r(1-r)\).
+The mean of the omitted classes is at least \(j+d+1\) whenever their mass is
+positive. In particular, the drift closes even though the noise depends on the
+rest of the population.
+
+For a finite-action path write
+\(\dot p_i=B_i^d(p)+p_i u_i\), with \(u_i=0\) at zero coordinates. Then
+\(\sum p_i u_i=0\) and the action density is \(e=\sum p_i u_i^2/2\).
+Project a controlled path \(y\) on \(0,\ldots,D\) to \(0,\ldots,d\), \(D>d\),
+by conditional normalization. The extra common scalar in~\eqref{eq:B1} for \(D\)
+cancels. The projected scores are \(u_i-\sum_{k\le d}p_k u_k\) on the support.
+Thus
+\begin{equation}
+  \frac12\sum_{i\le d}y_i u_i^2
+       \ \ge\ r\, e_{\rm projected}.
+ \label{eq:B7}
+\end{equation}
+Here \(r=\sum_{i\le d}y_i\). The same cancellation works for controls on the
+full diffusion. Adding \(A(X)u\) to its drift adds \(A(p)u_{\rm low}\) to the
+projected drift.
+
+Conversely, extend a path \(p\) in~\eqref{eq:B2} by setting \(q_d=p_d\) and solving, successively for \(i>d\),
+\begin{equation}
+ \dot q_i=\lambda q_{i-1}
+       +[\alpha(m(p)-i)-\lambda(1-p_d)]q_i,\qquad
+ q_i(0)=\frac{\theta^i}{i!Z_d}.
+ \label{eq:B8}
+\end{equation}
+Set \(r=(1+\sum_{i=d+1}^D q_i)^{-1}\), \(y_i=rp_i\) below and including \(d\),
+and \(y_i=rq_i\) above. Their solutions stay nonnegative and finite on finite
+intervals. Differentiation gives~\eqref{eq:B1} at dimension \(D\) with exactly
+the low scores of \(p\) and zero scores above. Indeed the unnormalized vector
+has incoming flux \(\lambda\) from each predecessor and common diagonal term
+\(\alpha m(p)-\lambda(1-p_d)\) in addition to \(-\alpha i+u_i\). Normalizing
+subtracts the mean growth rate. The initial point is \(\pi^D\) and the cost is
+\(\int r e\,dt\). Hence \(V_D\le V_d\).
+
+Two elementary facts about~\eqref{eq:B1} will be used repeatedly.
+
+\head{Unforced evolution}
+For zero control and \(p_0>0\), the ratios \(R_i=p_i/p_0\), \(1\le i\le d\), satisfy
+\(\dot R_i=\lambda R_{i-1}-\alpha iR_i\), \(R_0=1\).
+For the homogeneous system on positive indices the column from \(k\) at time \(t\) has entry
+\begin{equation}
+ S_{ik}(t)=e^{-\alpha kt}\frac{[\theta(1-e^{-\alpha t})]^{i-k}}{(i-k)!}
+ \quad(i\ge k)
+ \label{eq:B9}
+\end{equation}
+and zero otherwise. Substitution proves the formula. Thus \(\|S(t)\|_1\le e^\theta e^{-\alpha t}\),
+in the induced norm. The solution from zero ratios with input \(\lambda\) at
+index 1 is bounded coordinatewise by \(\theta^i/i!\). In particular the flow
+converges uniformly to \(\pi^d\) from \(p_0\ge a>0\), and its zeroth coordinate
+is at least \(a e^{-\theta}\) at all times, uniformly in \(d\).
+\head{Finishing a low-mass path}
+Write \(V_d(h)\) for the infimum with endpoint \(p_0\le h\). For \(0<h<1/2\),
+\begin{equation}
+      V_d-8\alpha d h \le V_d(h)\le V_d .
+ \label{eq:B10}
+\end{equation}
+To finish a path starting at \(p_0=y\le h\), take \(s=\alpha d,\ T=1/s\), and add \(A(p)v\) with
+\begin{equation}
+ v_0=-g(t),\qquad g(t)=\frac{4s}{1-e^{-s(T-t)}},\qquad v_i=0\ (i>0).
+ \label{eq:B11}
+\end{equation}
+The original zeroth drift is at most \(s p_0\). Since \(g\ge4s\), \(p_0\) is
+nonincreasing, and \(g'=g^2/4-sg\) gives
+\[
+ (g p_0)'\le g^2 p_0(1/4-(1-p_0))
+     \le -g^2p_0(1-p_0)/2.
+\]
+The last term is minus the action density. Its integral in absolute value is
+at most \(g(0)y\le 8s y\). The bound on \(g p_0\) forces \(p_0\to0\) and bounds
+the added drift in every coordinate. Thus the path extends absolutely continuously
+to \(T\), proving~\eqref{eq:B10}.
+
+\subsection{Uniform action bounds and factorial accuracy}\label{sec:B.3}
+
+First compute \(V_1\). For \(p=p_0\), the drift is \(b(p)=p[\alpha(1-p)-\lambda p]\),
+the mobility is \(p(1-p)\), and \(p_*=(1+\theta)^{-1}\). Completing the square
+gives
+\begin{equation}
+ V_1=2\int_0^{p_*}\frac{b(u)}{u(1-u)}\,du
+      =2[\alpha-\lambda\log(1+1/\theta)]<2\alpha .
+ \label{eq:B12}
+\end{equation}
+For the lower bound integrate on the final descent after the last visit to \(p_*\)
+up to the first hit of zero. For sharpness, leave \(p_*\) by a small linear displacement
+in unit time, follow \(\dot p=-b(p)\) to a small positive level, and use~\eqref{eq:B10}.
+Both end costs vanish. These paths have \(p_1\) at least its initial value. In~\eqref{eq:B8},
+\(m(p)=p_1\), so the constant initial \(q_i\)'s are subsolutions by induction.
+Thus \(r\le Z_1/Z_D\) on the lifted path. This proves the upper bound in~\eqref{eq:B4}
+by letting \(D\to\infty\).
+
+We need two uniform bounds even for arbitrarily long controlled paths. For \(0\le j<D\)
+put \(F=\sum_{k\le j}y_k\) and \(R_i=y_{j+i}/F\) for \(1\le i\le D-j\), with
+\(R_0=1\). Let \(\bar k\) and \(\bar u\) be conditional averages on \(k\le j\).
+Differentiation gives
+\begin{equation}
+ \dot R_i=\lambda R_{i-1}-\alpha iR_i
+   -[\alpha(j-\bar k)+\lambda(1-y_j/F)]R_i
+   +G_i,\qquad G_i=R_i(u_{j+i}-\bar u)
+ \label{eq:B13}
+\end{equation}
+with \(\lambda R_0\) replaced by \(\lambda y_j/F\) for \(i=1\). Cauchy--Schwarz gives
+\(\sum |G_i|\le\sqrt{2e}/F^2\) by bounding the two sums over the high and low
+indices separately by \(\sqrt{2e}\) before dividing by \(F\). At \(j=0\) there
+is no extra damping or input loss.
+
+A backward weight gives a stronger estimate for the cost of reducing \(F\). On
+an interval \([0,T]\) ending at a first hit of \(F=\beta\) from above, put
+\[
+ v(t)=e^{-\alpha(T-t)},\qquad
+ H(t)=1+\sum_{i=1}^{D-j}v(t)^i R_i(t),\qquad B(t)=F(t)H(t).
+\]
+In particular \(H(T)=1/\beta\). The quantity \(B\) is the mass weighted by \(a_k=v^{(k-j)_+}\).
+The derivative of \(v^i\) cancels \(-\alpha i R_i\) in~\eqref{eq:B13}. Incoming
+flux contributes at most \(\lambda vH\) to \(\dot H\), and the extra damping
+has a favorable sign. The score term in \((\log H)'\) is exactly
+\(\sum_k y_k u_k [a_k/B-\ind_{k\le j}/F]\).
+The squared norm of this last bracket under \(y\) satisfies
+\[
+ \frac{\sum y_k a_k^2}{B^2}-\frac2B+\frac1F
+ \le\frac1F-\frac1B
+ \le\frac{(1-\beta)v}{\beta[\beta+(1-\beta)v]} .
+\]
+Here \(B\le F+(1-F)v\) and \(F\ge\beta\). The upper bound integrates to at most
+\(\log(1/\beta)/(\alpha\beta)\) by using \(dt=dv/(\alpha v)\). With \(I\) the
+action over this interval, Cauchy--Schwarz now gives
+\begin{equation}
+ \log(1/\beta)\le\log H(0)+\theta(1-v(0))
+        +\sqrt{\frac{2I\log(1/\beta)}{\alpha\beta}} .
+ \label{eq:B14}
+\end{equation}
+For a path from \(\pi^D\) take \(j=0\), so \(H(0)=Z_D(\theta v(0))\) in the notation
+\(Z_D(s)=\sum_{i=0}^D s^i/i!\). Thus \(\log H(0)\le\theta v(0)\). Choosing \(\beta=e^{-\theta-2}\)
+proves the lower bound in~\eqref{eq:B4}. Also, whenever \(F(0)\ge1/2\), then
+\(H(0)\le2\). Write
+\[
+ B_0=\theta+3,\qquad \delta=e^{-B_0},\qquad I_0=\alpha\delta/B_0 .
+\]
+An interval of cost at most \(I_0\) starting with \(F\ge1/2\) keeps \(F\ge\delta\),
+since otherwise~\eqref{eq:B14} at the first hit gives \(B_0\le\log 2+\theta+\sqrt2<B_0\).
+
+For strict monotonicity, take any path defining \(V_d\) and stop at its first
+\(\ell^1\)-distance \(\rho=\min(\pi^d_0,\pi^d_d)/2\) from \(\pi^d\). Up to that
+time \(p_0\ge\delta\). Applying~\eqref{eq:B9} to the difference from equilibrium
+in~\eqref{eq:B13} at \(j=0\), then normalizing, gives
+\(\rho\le 2 e^\theta\delta^{-2}\sqrt{I_{\rm initial}/\alpha}\).
+The time convolution here uses \(\int_0^\infty e^{-2\alpha t}\,dt=1/(2\alpha)\).
+Normalization of vectors \((1,R)\) costs at most a factor two in this norm. During
+this interval the lift by one class satisfies
+\(\dot q_{d+1}\ge\lambda\pi^d_d/2-[\alpha(d+1)+\lambda]q_{d+1}\).
+Consequently \(q_{d+1}\ge c_d=\theta\pi^d_d/[2(d+1+\theta)]>0\). The lift saves at least
+\begin{equation}
+ V_d-V_{d+1}\ \ge\
+ \frac{c_d}{1+c_d}\,\frac{\alpha\rho^2\delta^4}{4e^{2\theta}}>0
+ \label{eq:B15}
+\end{equation}
+by taking an infimizing sequence. This quantifies the error in the exponent from
+any fixed projection~\eqref{eq:B1}.
+
+We next give a time-independent bound on the mean of a near-minimizing path. The mean satisfies
+\begin{equation}
+ \dot m=\lambda+\lambda y_D(m-D-1)-\alpha w+\sum (i-m)y_i u_i
+ \le \lambda-\frac{\alpha}{2} w+\frac e\alpha .
+ \label{eq:B16}
+\end{equation}
+On an interval of cost at most \(I_0\), wait until \(w\le2\theta\). The increase
+of the mean up to this time (or the end of the interval) is at most \(I_0/\alpha<1\).
+At this time, if reached, choose \(j=\lceil m+2\sqrt\theta\rceil\), so \(F\ge1/2\)
+by Chebyshev. If \(j\ge D\), use \(m\le j\) thereafter. Otherwise~\eqref{eq:B14}
+guarantees \(F\ge\delta\) to the end of the interval.
+
+While \(m\ge j+\theta+B_0\), the exact equation for \(F\) implies
+\[
+ (\log F)'=\alpha(m-\bar k)-\lambda y_j/F+\lambda y_D+\bar u
+        \ge\alpha B_0-\sqrt{2e/\delta}.
+\]
+No such stretch after choosing \(j\) can last \(2/\alpha\), since the increase
+of \(\log F\) would be at least \(2B_0-2/\sqrt{B_0}> B_0\). By~\eqref{eq:B16},
+after crossing that level the mean can rise by at most \(2\theta+I_0/\alpha\)
+before the stretch ends. Thus over one interval the mean never exceeds its initial
+value by more than \(4\theta+2\sqrt\theta+6\).
+
+For \(D\ge8\theta\), the lift from~\eqref{eq:B12} gives \(V_D\le (1+\theta)V_1/Z_D <3\alpha e^{-\theta}\),
+since \(\log(1+1/\theta)>1/(1+\theta)\) and \(Z_D e^{-\theta}\ge1-\theta/(D+1)>7/8\)
+by Markov's inequality for a Poisson variable. Define
+\begin{equation}
+ L=\lceil 3 e^3 B_0\rceil+1,\qquad
+ C=\theta+L(4\theta+2\sqrt\theta+6),\qquad
+ l_0=\left\lceil\max\{2(C+\theta),8,8\theta\}\right\rceil+1 .
+ \label{eq:B17}
+\end{equation}
+A path starting at \(\pi^D\) with \(I_D<3\alpha e^{-\theta}\) splits into at
+most \(L\) intervals of cost at most \(I_0\). Since \(m(\pi^D)\le\theta\), it
+satisfies \(m\le C\) independently of dimension and time. In particular \(l_0=O((1+\theta)^2)\).
+
+Fix \(D>d\ge l_0\). Take a path with \(I_D\le V_D+\eta<\min(2\alpha,3\alpha e^{-\theta})\), and write
+\[
+ z_l(t)=\sum_{i\ge l}y_i(t),\quad S_l=\sup_t z_l(t),\quad
+ e_l=\tfrac12\sum_{i\ge l}y_i u_i^2,\quad E_l=\int e_l.
+\]
+The key estimate uses near-minimality. Projecting the same path onto \(0,\ldots,l-1\) in~\eqref{eq:B7} gives
+\begin{equation}
+ I_D-E_l\ge(1-S_l)V_{l-1},\qquad
+ E_l\le\eta+2\alpha S_l \qquad (l_0\le l\le D).
+ \label{eq:B18}
+\end{equation}
+If \(S_l=1\) the first inequality is trivial. Otherwise the projection has the
+required endpoints and positive denominator. The second inequality uses \(V_D\le V_{l-1}\).
+Thus the energy spent in a high tail can be charged to the mass of that very
+tail.
+
+Let \(a_l=\alpha(l-C)-\lambda\ge\alpha l/2\). Summing the equations and using~\eqref{eq:B16}--\eqref{eq:B17},
+\[
+ \dot z_l\le\lambda S_{l-1}-a_l z_l+\sqrt{2z_l e_l}
+      \le\lambda S_{l-1}-a_l z_l/2+e_l/a_l .
+\]
+At time zero \(z_l(0)\le(\theta/l) z_{l-1}(0)\) by the Poisson ratios. Solving the scalar inequality yields
+\[
+ S_l\le \frac{4\theta}{l} S_{l-1}+\frac{2E_l}{\alpha l}
+ \le \frac{4\theta}{l}S_{l-1}+\frac{2\eta}{\alpha l}+\frac4l S_l .
+\]
+Absorb the last term, iterate from \(S_{l_0-1}\le1\) through \(l=d+1\), then
+let \(\eta\downarrow0\) with \(D\) fixed. Since \(V_D+\eta\ge(1-S_{d+1})V_d\),
+this proves~\eqref{eq:B5} on passing to \(D\to\infty\).
+
+\subsection{Two finite-time probability estimates}\label{sec:B.4}
+
+Let \(M=m(X)\), \(W=w(X)\), with absolute indices. Direct summation gives
+\begin{equation}
+ dM=(\lambda-\alpha W)\,dt+dL,\qquad d[L]=W\,dt/N .
+ \label{eq:B19}
+\end{equation}
+On bounded time intervals the equations for polynomial moments follow by truncation
+and localization using the exponential moments. Stopping~\eqref{eq:B19}, then
+applying Fatou to the nonnegative \(M\) and the integrated variance, yields
+\(\alpha\,\mathbb E\int_0^T W\le M(0)+\lambda T\).
+Consequently \(L\) is square integrable on finite intervals and expectation in~\eqref{eq:B19}
+is an equality. Also
+\begin{equation}
+ \Pr\big\{\sup_{t\ge0}(M(t)-M(0)-\lambda t)>z\big\}
+       \le e^{-2\alpha Nz}
+ \label{eq:B20}
+\end{equation}
+by the nonnegative exponential local martingale with exponent
+\(2\alpha N L-2\alpha^2N\int W\). This exponential estimate implies uniform integrability
+of \(K(t)/t\) for \(t\ge1\) at fixed \(N\).
+
+Let \(\mathcal M_i\) be the coordinate martingales of \(X\).
+For predictable scores \(v_i\) put
+\begin{equation}
+ J_t(v)=\tfrac12\int_0^t \operatorname{Var}_{X(s)}v(s)\,ds,\qquad
+ \frac{dQ}{dP}=\exp\{N\int v\,d\mathcal M-NJ_t(v)\}.
+ \label{eq:B21}
+\end{equation}
+We always bound \(J_t\) deterministically, by stopping if necessary. The bracket
+of the stochastic integral in the exponent including its factor \(N\) is \(2NJ_t\),
+so Novikov and Girsanov apply. Under \(Q\) the additional drift is \(A(X)v\),
+and the log density is \(NJ_t\) plus a \(Q\)-martingale with bracket \(2NJ_t\).
+Scores linear in the index are allowed by~\eqref{eq:B19} and localization. In
+particular if \(J_t\le B\), an event with \(Q\)-probability at least \(c>0\)
+and \(J_t\le b\) on that event has \(P\)-probability at least
+\begin{equation}
+             (c-2B/(N\xi^2))e^{-N(b+\xi)}
+ \label{eq:B22}
+\end{equation}
+for every \(\xi>0\). This estimate follows by Chebyshev's inequality under \(Q\).
+
+\subsubsection{An upper estimate up to a stopping time}\label{sec:B.4.1}
+
+Fix \(d,T<\infty\) and \(r_*>0\). Observe \(p\) in~\eqref{eq:B6} until any stopping
+time \(\sigma\le T\) with \(r\ge r_*\) through \(\sigma\), and continue \(p\)
+constantly thereafter. For every closed set \(F\) of such path and time pairs,
+with the uniform and ordinary topologies, we have
+\begin{equation}
+ \limsup_{N\to\infty}N^{-1}\log\Pr\{(p,\sigma)\in F\}
+    \le -r_*\inf_{(f,t)\in F} I_d(f|_{[0,t]}).
+ \label{eq:B23}
+\end{equation}
+The bound is uniform over all initial laws and stopping rules satisfying the
+stated conditions. Constraints on initial points are put in \(F\).
+
+Here is a direct proof. For a deterministic vector-valued \(C^1\) test \(h\), define
+\[
+ D_h(f,t)=\int_0^t h\cdot df-\int_0^t h\cdot B^d(f)\,ds
+            -\frac1{2r_*}\int_0^t h^\top A(f)h\,ds .
+\]
+Integration by parts makes this functional continuous in the pair. By~\eqref{eq:B6}
+and the exponential martingale inequality, \(\mathbb E\exp(ND_h(p,\sigma))\le1\).
+The supremum of \(D_h\) is \(r_* I_d\). In fact if the supremum is finite, scaling
+\(h\) bounds the linear part by a constant times the square root of \(\int h^\top A(f)h\),
+hence by a constant times the ordinary \(L^2\) norm. The Riesz representation
+theorem then gives an \(L^2\) derivative after adding back the drift, in the
+distributional sense and hence for the continuous path. The residual \(z=\dot f-B^d(f)\)
+has zero sum. Pointwise completion of squares gives the claimed value.
+
+To see equality also at degeneracy, one may test with \(h_i=r_* z_i/(f_i+\tau)\),
+approximate in \(L^2\) by smooth tests, drop the nonnegative contribution from
+the squared mean, and let \(\tau\downarrow0\). This gives at least \((r_*/2)\int\sum z_i^2/f_i\).
+The reverse inequality follows by subtracting the \(f\)-mean from each test.
+
+For completeness the stopped paths are exponentially tight. The drift is bounded,
+and each coordinate martingale has bracket increments at most \((t-s)/(Nr_*)\).
+On the \(2^k\) equal time intervals of length \(T2^{-k}\), the chance of any
+fluctuation of a martingale from its interval start exceeding \(H2^{-k/4}\) is
+at most
+\(2(d+1)2^k\exp[-Nr_*H^2 2^{k/2}/(2T)]\).
+Sum over \(k\ge0\) and increase \(H\) to obtain any prescribed exponential bound.
+The complementary bounds give a common modulus of continuity, hence compact closure.
+On a compact part of \(F\), any strict lower bound on the infimum of the supremum
+of \(D_h\) is witnessed on a finite open cover by finitely many tests. Taking
+a union bound proves~\eqref{eq:B23}. In particular this proof makes no assertion
+of a full path lower bound at an absorbing boundary.
+
+\subsubsection{A lower estimate for a single loss}\label{sec:B.4.2}
+
+Fix \(d\) and \(\xi>0\). There exist an open neighborhood \(U\) of \(\pi^d\)
+and a finite \(H\) such that for all large \(N\), uniformly from \(p(0)\in U\),
+\(r(0)\ge1/2\) with origin the current minimum,
+\begin{equation}
+          \Pr\{K(H)>K(0)\}\ge e^{-N(V_d+\xi)}.
+ \label{eq:B24}
+\end{equation}
+
+First, from a projected zeroth coordinate \(y\le h<1/2\), a loss by \(T=1/(\alpha d)\) has probability at least
+\begin{equation}
+              e^{-Ng(0)h}-e^{-Ng(0)/2},
+ \label{eq:B25}
+\end{equation}
+with \(g\) as in~\eqref{eq:B11}. Indeed \(\exp[-Ng(t)p_0(t)]\) is a submartingale
+up to \(p_0=1/2\), loss, or vanishing denominator. Its drift divided by \(N\)
+times the exponential is at least
+\[
+ p_0\left[-g'-s g+\frac{g^2(1-p_0)}{2r}\right]\ge0
+\]
+by~\eqref{eq:B6}. Stop first at \(r\le 1/n\) or \(T-1/n\) as well. On survival
+through \(T\), the zeroth mass has a strictly positive minimum on the compact
+interval. The terminal contribution then vanishes in the limit unless the upper
+level was reached, in which case it is at most \(e^{-Ng(0)/2}\). On loss the
+contribution is at most one, including if the whole prefix vanishes. Bounded
+reverse Fatou proves~\eqref{eq:B25}.
+
+Choose \(h\) with \(g(0)h<\xi/8\). An interior, finite-time path from \(\pi^d\)
+to \(p_0<h/2\) costs at most \(V_d+\xi/4\). To justify this, mix any sufficiently
+good path \(f\) in~\eqref{eq:B2} with \(\pi^d\), writing \(p=(1-\zeta)f+\zeta\pi^d\).
+Its residual is \((1-\zeta)(\dot f-B^d(f))\) plus a uniformly \(O_d(\zeta)\)
+term. In the weighted space-time norm with weights \(1/p_i\), the first term
+has norm at most \(\sqrt{1-\zeta}\sqrt{2I_d(f)}\), the second \(O_{d,T}(\sqrt\zeta)\).
+Thus its deterministic scores \(u_i\) are in \(L^2\) for a fixed small \(\zeta\).
+
+Use these scores on the first \(d+1\) coordinates and zero elsewhere in~\eqref{eq:B21}.
+Their deterministic squared maximum is integrable. Under \(Q\), \(r\) has drift
+at least \(-(\lambda+2\|u\|_\infty)r\), with bracket rate at most \(1/N\). An
+integrating factor and Doob's inequality show that \(r\) stays above a fixed
+positive constant with probability tending to one uniformly from \(r(0)\ge1/2\).
+On this event, by stopping at that lower bound, the projected martingale is uniformly
+small in probability.
+
+The drift \(B^d+A(p)u\) has an integrable Lipschitz bound, so Gronwall's inequality
+gives any fixed small tube around the prescribed path with probability tending
+to one if \(U\) is small enough. On that tube
+\[
+ J(v)\le\tfrac12\int \sum_{i=0}^d p_i^{\rm observed} u_i^2
+             \le V_d+3\xi/8 .
+\]
+The omitted factor \(r\) in the upper bound is at most one. The endpoint has
+\(p_0\le h\). Apply~\eqref{eq:B22} with slack \(\xi/8\), then restart under the
+original law and use~\eqref{eq:B25}. Fixed factors are absorbed by the remaining
+slack, proving~\eqref{eq:B24}. If a loss has already occurred the required event
+holds automatically.
+
+\subsection{A uniform return estimate at small exponential cost}\label{sec:B.5}
+
+A bound on the variance alone does not bound the distance of the mean from the
+minimum. A very small mass can sit arbitrarily far to the left. This is the reason
+for the clearing step below.
+
+\begin{lemma}[Return to a prescribed prefix neighborhood]\label{lem:return}
+Fix \(R_0<\infty\) and \(\xi>0\). There is a finite \(M_0\), independent of \(d\)
+and the neighborhood \(U\) of \(\pi^d\), with the following property. For every
+\(d\) with \(d+1\ge 2M_0\) and every open \(U\ni\pi^d\), some deterministic \(H_0>0\)
+works for all large \(N\) and every start with \(W(0)\le R_0\) in the estimate
+\begin{equation}
+ \Pr\{ M(H_0)-K(H_0)\le M_0,\quad r(H_0)\ge1/2,\quad
+               p(H_0)\in U\}\ge e^{-N\xi}.
+ \label{eq:B26}
+\end{equation}
+Here \(r,p\) are computed afresh from the minimum at \(H_0\).
+\end{lemma}
+\begin{proof}
+\head{Clearing the left tail}
+Write \(a=M(0)\). For any small \(z>0\) choose \(D_0\) with \(R_0/D_0^2\le z/2\).
+In \([a-D_0,a+D_0]\) at most \(n_0=\lceil2D_0\rceil+2\) nonnegative integer indices
+occur. The first one \(b\) in this interval with \(X_b(0)\ge c=z/(2n_0)\) exists,
+since the interval contains mass at least \(1-z/2\). It satisfies \(f(0)=\sum_{i<b}X_i(0)\le z\).
+Define \(U_2=\sum(i-a)^2X_i\), so \(U_2(0)\le R_0\).
+
+For a small \(T\in(0,1]\) and \(t<T\) use~\eqref{eq:B21} with
+\[
+       v_i(t)=\alpha(i-a)-g(t)\ind_{i<b},
+       \qquad g(t)=4/(T-t).
+\]
+Turn the scores off at \(\sigma\), the first time any of
+\(f\ge1/2,\ \int_0^t gf\ge1,\ J_t\ge\xi/4\)
+holds. For now work only up to a deterministic \(t_n\uparrow T\), with the tilted
+probability \(Q_n\) defined there. Before the stop, selection is exactly canceled.
+The drift of \(f\) is
+\(-\lambda X_{b-1}-g f(1-f)\le-g f/2\), with \(X_{-1}=0\). The drift of \(gf\)
+is at most \(-g^2 f/4\). Writing \(S=\sigma\wedge t_n\), we obtain
+\begin{equation}
+  \mathbb E_{Q_n} f(S)\le z,\quad
+  \mathbb E_{Q_n}\int_0^S gf\le2z,\quad
+  \mathbb E_{Q_n}\left[g(S)f(S)+\tfrac14\int_0^S g^2 f\right]\le4z/T.
+ \label{eq:B27}
+\end{equation}
+The drift of \(U_2\) is at most \(2\lambda(1+U_2)+gf U_2\), since mutation contributes
+\(\lambda\sum(2(i-a)+1)X_i\) and the negative part of the low-class tilt can
+be dropped. Multiplying \(1+U_2\) by \(\exp(-2\lambda t-\int_0^t gf)\) until
+\(S\) gives a nonnegative local supermartingale. Hence at any time stopped by
+\(S\),
+\begin{equation}
+  \mathbb E_{Q_n}(1+U_2)\le C_*=(1+R_0)e^{2\lambda+1},
+  \qquad
+  \mathbb E_{Q_n}J_S\le \alpha^2 C_* T+16z/T .
+ \label{eq:B28}
+\end{equation}
+For the second inequality use \(\operatorname{Var}_X v/2\le\alpha^2 U_2+g^2 f\)
+and integrate. These estimates are unaffected by additional moment localization
+and passage to the limit.
+
+Choose \(T\) small, then \(z\) small so that \(4z+4(\alpha^2C_*T+16z/T)/\xi<1/4\).
+Equations~\eqref{eq:B27}--\eqref{eq:B28} give \(Q_n(\sigma\le t_n)<1/4\). With
+probability at least \(7/8\), \(U_2(S)\le8C_*\).
+
+The drift of \(X_b\) before stopping is at least \(-\lambda X_b\), and the martingale
+part of the stopped integrating-factor equation for \(e^{\lambda t}X_b\) has
+bracket at most \(e^{2\lambda}/N\). Thus \(X_b(S)\ge c e^{-\lambda}/2=:c_1\)
+with probability tending to one, uniformly in \(n\) and the initial state. By~\eqref{eq:B27}
+on \(\{\sigma>t_n\}\), the probability of \(f(t_n)>g(t_n)^{-1/2}\) tends to zero
+as \(n\to\infty\), uniformly in \(N\).
+
+Consequently the three closed constraints
+\[
+     U_2(t_n)\le8C_*,\qquad X_b(t_n)\ge c_1,\qquad
+     f(t_n)\le g(t_n)^{-1/2}
+\]
+hold jointly under \(Q_n\) with probability at least \(1/3\) for all large \(N,n\).
+Apply~\eqref{eq:B22} with \(b\) there equal to \(\xi/4\), and slack \(\xi/4\).
+Under the original law take the limsup of the events for fixed \(N\). Continuity
+and bounded reverse Fatou give probability at least \(\tfrac14 e^{-N\xi/2}\)
+of
+\begin{equation}
+             K(T)=b,\qquad X_b(T)\ge c_1,\qquad
+             M(T)-b\le C_1:=D_0+\sqrt{8C_*}.
+ \label{eq:B29}
+\end{equation}
+This argument uses a bounded energy budget on each finite tilt. It does not require
+a change of measure at the singular endpoint.
+
+\head{Relaxation}
+Restart with the bounds in~\eqref{eq:B29}, using \(b\) as fixed origin. By~\eqref{eq:B9}
+choose a deterministic time \(H_1\) sending every projected start with \(p_0\ge c_1\)
+strictly inside \(U\), with a common positive margin. For any fixed cutoff \(D\),
+the estimate for \(r\) in~\eqref{eq:B6} and the stopped Gronwall argument of
+Section~\ref{sec:B.4.2} at zero scores give uniform convergence in probability
+on \([0,H_1]\) to the corresponding deterministic trajectory from the same initial
+projection, provided the initial mass through \(D\) is bounded below. For \(D=d\)
+it is at least \(c_1\).
+
+To keep the final mean bound independent of \(H_1\), also choose a fixed auxiliary \(D\ge d\) so large that
+\((C_1+\lambda H_1+1)/(D+1)<1/2\). By~\eqref{eq:B20} the mass through \(D\) stays
+at least \(1/2\) throughout with probability tending to one. By~\eqref{eq:B9}
+for this \(D\), the actual \(X_b\) stays at least \(c_2=c_1 e^{-\theta}/4\) with
+probability tending to one. On this event \(W\ge c_2(M-b)^2\). The martingale
+in~\eqref{eq:B19} has expected bracket at most \((C_1+\lambda H_1)/(\alpha N)\)
+by using relative indices. With probability tending to one its oscillation is
+less than 1. Above \(\sqrt{\theta/c_2}\) the relative mean has nonpositive drift,
+so the last crossing of that level, or the initial value, bounds it by
+\[
+           M_0=\max\{C_1,\sqrt{\theta/c_2}\}+1 .
+\]
+In particular \(K\) has stayed at \(b\). For the requirement \(r(H_0)\ge1/2\)
+at the original cutoff \(d\), it suffices that \(d+1\ge 2M_0\). Combining with~\eqref{eq:B29}
+proves the return estimate at \(H_0=T+H_1\) for the large cutoffs used below.
+\end{proof}
+
+\subsection{Protection on the exponential time scale}\label{sec:B.6}
+
+Fix \(0<\epsilon<V\), a finite \(M_0\), and a desired lower bound on the cutoff.
+We show that there are a sufficiently large \(d\), a neighborhood \(U\) of \(\pi^d\),
+a small \(a>0\), and \(R>2M_0\) such that, starting at minimum \(j\) with \(M(0)-j\le M_0,\ p(0)\in U\),
+the time
+\[
+ \tau=\inf\{t\ge0:X_j(t)\le a\ \text{or}\ M(t)-j\ge R\}
+\]
+satisfies, uniformly in the start,
+\begin{equation}
+       \Pr\{\tau\le L_N\}=o(1),\qquad
+       L_N=\exp[N(V-\epsilon)] .
+ \label{eq:B30}
+\end{equation}
+Throughout this section the origin is fixed at \(j\). Take \(a\downarrow0\) in the parameter choices
+\[
+ R=2M_0+2+4\sqrt{\theta/a},\qquad
+ d=\lceil a^{-3/4}\rceil,\qquad
+ r_*=1-R/(d+1),\qquad h=a/r_* .
+\]
+We have \(r_*\to1,\ d h\to0\). Choose \(a\) sufficiently small and then keep
+everything fixed as \(N\to\infty\). Through \(\tau\), \(r\ge r_*\) by the relative
+mean bound, and \(p_0\ge a\). The initial bounds hold strictly for a sufficiently
+small \(U\). A first exit through \(X_j=a\) has \(p_0\le h\).
+
+To control mean exits, write \(m=M-j\). On \(m\ge R/2\) up to stopping, \(W\ge a m^2\).
+The drift of \(e^{\alpha Nm}\) is \(\alpha N e^{\alpha Nm}(\lambda-\alpha W/2)\),
+nonpositive there and at most \(\alpha N\lambda e^{\alpha NR/2}\) elsewhere.
+Thus the probability of a mean exit by \(L_N\) before or at the lower exit is
+bounded by
+\begin{equation}
+         e^{-\alpha N(R-M_0)}
+           +\alpha N\lambda L_N e^{-\alpha NR/2}=o(1).
+ \label{eq:B31}
+\end{equation}
+This follows by optional stopping, increasing \(R\) via small \(a\) if needed.
+
+Choose \(U\) to be a small open ball whose closure is in the relative interior
+and avoids \(p_0\le h\). Every point of its closure can be reached from \(\pi^d\)
+in time one at cost below \(\epsilon/8\) by linear interpolation, since the drift
+vanishes at \(\pi^d\) and all its coordinates are positive. By~\eqref{eq:B10},
+for sufficiently small \(a\), every path from \(\overline U\) to \(p_0\le h\),
+of any duration, has
+\begin{equation}
+         r_* I_d\ge r_*(V_d-8\alpha d h-\epsilon/8)
+                   > V-\epsilon/2 .
+ \label{eq:B32}
+\end{equation}
+The order of choices here is important. The smallness of \(a\) uses only \(V_d\ge V\)
+and \(r_*\to1,\ dh\to0\). The radius of \(U\) can be chosen last.
+
+Use a fixed grid spacing \(H\) large enough that the unforced projected flow
+from \(p_0\ge a\) is in the concentric half-ball at \(H\), by~\eqref{eq:B9}.
+Uniformly from any unexited state the probability of surviving a full block unexited
+and ending outside \(U\) is at most \(e^{-N b}\) for some \(b>0\) and all large
+\(N\). Indeed the stopped martingale in~\eqref{eq:B6} has bracket per coordinate
+at most \(H/(Nr_*)\). Gronwall bounds the distance to the flow before exit by
+a fixed multiple of its supremum, and the exponential martingale bound gives
+the claim. Choose a fixed integer \(J\) with \(Jb>V+1\).
+
+At any grid start in \(U\) before exit, stop after \(JH\) or at exit, whichever
+comes first. By~\eqref{eq:B23} and~\eqref{eq:B32} the probability of an exit
+through the low coordinate within this window is at most \(e^{-N(V-3\epsilon/4)}\)
+for large \(N\). In~\eqref{eq:B23} the initial condition in \(\overline U\) and
+the terminal test \(f_0(t)\le h\) are closed. If a low exit occurs by \(L_N\),
+consider the last grid start in \(U\) strictly before it. Either the exit occurs
+within its window, or \(J\) consecutive full blocks end unexited outside \(U\).
+The latter has probability at most \(e^{-NJb}\) from any one such start by the
+Markov property.
+
+The union bound over at most \(1+L_N/H\) grid starts tends to zero. Together
+with~\eqref{eq:B31} this proves~\eqref{eq:B30}.
+
+\subsection{From exceptional excursions to the speed}\label{sec:B.7}
+
+Use \(R_0>\lambda/\alpha\) fixed. In what follows \(N\) is held fixed while the
+observation time tends to infinity. This order prevents any need for convergence
+to a stationary law uniformly in \(N\).
+
+\head{Lower bound on the speed}
+Given \(\xi>0\), take \(M_0\) from~\eqref{eq:B26}, then choose \(d\) with \(d+1\ge2M_0\)
+and \(V_d\le V+\xi\). Choose \(U,H\) from~\eqref{eq:B24} and \(H_0\) from~\eqref{eq:B26}.
+The Markov property gives, from every state with \(W\le R_0\), probability at
+least \(q_N=e^{-N(V+3\xi)}\) of increasing \(K\) by at least one in time \(h_0=H_0+H\).
+The loss after the return suffices even if there were earlier losses. Integrate
+the conditional expectation over deterministic start times. Monotonicity of \(K\)
+and~\eqref{eq:B19} yield
+\begin{equation}
+ \begin{aligned}
+ h_0\,\mathbb E K(t+h_0)
+ &\ge \int_0^t\mathbb E[K(s+h_0)-K(s)]\,ds\\
+ &\ge q_N\int_0^t\Pr\{W(s)\le R_0\}\,ds\\
+ &\ge q_N\left[t-\frac{M(0)+\lambda t}{\alpha R_0}\right].
+ \end{aligned}
+ \label{eq:B33}
+\end{equation}
+By~\eqref{eq:B20} we may take expectations in the law of large numbers in the main text. Therefore
+\(\gamma_N\ge (1-\theta/R_0)q_N/h_0\).
+
+\head{Upper bound on the speed}
+Fix \(0<\epsilon<V\), \(\xi>0\), and take \(M_0\) from~\eqref{eq:B26}. Use~\eqref{eq:B30}
+with \(d+1\ge2M_0\), and then~\eqref{eq:B26} for that \(d,U\). The following
+consecutive intervals define stopping times.
+
+\begin{enumerate}
+\item Wait until \(W\le R_0\), doing nothing if already there. Call that instant an attempt start.
+\item Run for \(H_0\). If the event on the left of~\eqref{eq:B26} fails, go back to step 1.
+\item On success fix the current minimum as origin and run for \(\tau\wedge L_N\)
+with the exit rule in~\eqref{eq:B30}. Then go back to step 1.
+\end{enumerate}
+
+Every attempt start has conditional probability at least \(p_N=\tfrac12e^{-N\xi}\)
+of producing an entire interval of length \(L_N\) in step 3, for large \(N\).
+The intervals so produced are disjoint. If \(A_t\) counts starts up to \(t\),
+those successes fit in \([0,t+H_0+L_N]\). Conditioning at each start and summing
+gives
+\[
+          p_N L_N\,\mathbb E A_t\le t+H_0+L_N .
+\]
+There are at most \(1+t/H_0\) starts by \(t\). The drift of \(M\) during waits
+is nonpositive, and in step 2 is at most \(\lambda\). During each interval of
+step 3 the actual increase of \(M\) is at most \(R\), even if interrupted by
+\(t\), by continuity and its fixed origin. Applying~\eqref{eq:B19} to the waits
+and step 2 intervals cut at \(t\), whose martingale increments have zero expectation,
+gives
+\[
+ \mathbb E K(t)\le\mathbb E M(t)
+       \le M(0)+(\lambda H_0+R)\mathbb E A_t.
+\]
+This also covers an infinite wait by cutting it at \(t\). Thus
+\[
+           \gamma_N\le \frac{\lambda H_0+R}{p_N L_N}.
+\]
+First let \(N\to\infty\) in the two speed bounds, then send \(\epsilon,\xi\downarrow0\).
+This proves~\eqref{eq:B3}. The argument charges all skipped classes through the
+absolute mean and never identifies the rate with an inverse single-click expectation.
+
+\subsection{Stationary concentration and moments}\label{sec:B.8}
+
+Write \(Y_i=X_{K+i}\), \(m=M-K\), \(w=W\) and take the stationary law \(\mu_N\)
+constructed in the main text. We use \(\mu_N m<\infty\), \(\mu_N w\le\theta\)
+and \(\mathbb E_{\mu_N}K(t)=t\gamma_N\) with initial minimum zero.
+
+\subsubsection{Subexponential moment bounds}\label{sec:B.8.1}
+
+For each integer \(k\ge1\),
+\begin{equation}
+             \lim_{N\to\infty}N^{-1}\log\mu_N(1+m)^k=0 .
+ \label{eq:B34}
+\end{equation}
+To see this let \(R_0>\theta\) be fixed. For any \(\xi>0\),~\eqref{eq:B26} gives
+constants \(h,M_0\) such that from \(w\le R_0\) the mean \(m(h)\le M_0\) with
+probability at least \(p_N=e^{-N\xi}\). For \(D>1+M_0\) write \(v=1+m,\ v_D=v\wedge D\).
+By~\eqref{eq:B20}, \(v(h)\le v(0)+Z\) with all fixed moments of \(Z\ge0\) conditionally
+bounded by constants independent of the initial state and \(N\ge1\), for fixed
+\(h\). Apply stationarity to \(v_D^k\). The positive increment has conditional
+expectation at most \(C_{k,h}v_D^{k-1}\) by the binomial formula. The negative
+increment on the return event gives
+\begin{equation}
+ p_N\,\mathbb E[\ind_{w\le R_0}(v_D^k-(1+M_0)^k)_+]
+      \le C_{k,h}\mathbb E v_D^{k-1}.
+ \label{eq:B35}
+\end{equation}
+To estimate the contribution of high-variance states, apply stationarity to a primitive in \(m\) of \(v_D^k\).
+This function has linear growth for fixed \(D\) and locally Lipschitz derivative.
+Its jumps at clicks are nonpositive. It\^o's formula and~\eqref{eq:B19} give
+\begin{equation}
+     \mathbb E[w v_D^k]\le\theta\mathbb E v_D^k+
+                \frac{k}{2\alpha N}\mathbb E[w v^{k-1}].
+ \label{eq:B36}
+\end{equation}
+One may smooth the derivative at \(D\) or use the absolutely continuous derivative
+form of It\^o's formula. The martingale has finite second moment since \(\mu_N w<\infty\)
+and the derivative is bounded. The jumps are integrable since their absolute
+sum is bounded by \(D^k K(t)\). Combine~\eqref{eq:B35} and~\eqref{eq:B36}, bounding
+\(\mathbb E[\ind_{w>R_0}v_D^k]\) by \(\mathbb E[w v_D^k]/R_0\). Absorb \(\theta/R_0<1\),
+let \(D\to\infty\) and use~\eqref{eq:B36} again. Induction gives both moments
+\(\mathbb E v^k,\ \mathbb E[w v^k]\) bounded by \(C_{k,\xi}e^{k\xi N}\) for large
+\(N\). This proves~\eqref{eq:B34}.
+
+\subsubsection{Exponential concentration in a fixed region}\label{sec:B.8.2}
+
+There are fixed \(a>0,\ R<\infty,\ c>0\) such that
+\begin{equation}
+         G=\{Y_0\ge a,\ m(Y)\le R\},\qquad
+              \mu_N(G^c)\le e^{-cN}
+ \label{eq:B37}
+\end{equation}
+for all large \(N\). Use the upper speed construction with \(\epsilon+\xi<V\),
+starting at \(\mu_N\). During step 3 the state is in \(G\) with the very same
+\(a,R\) used for protection. If \(D_t\) denotes total waiting time in step 1
+up to \(t\), retain the negative drift in the mean estimate of Section~\ref{sec:B.7}
+to get
+\[
+     (\alpha R_0-\lambda)\mathbb E D_t
+       \le \mathbb E M(0)+(\lambda H_0+R)\mathbb E A_t.
+\]
+The other unprotected time is bounded by \(H_0 A_t\). Divide by \(t\), let \(t\to\infty\)
+using stationarity and the bound on \(\mathbb E A_t\). This proves~\eqref{eq:B37}.
+
+For every fixed \(k\) and \(\eta>0\), putting \(\pi_i=e^{-\theta}\theta^i/i!\), we also have
+\begin{equation}
+ \mu_N\left\{\max_{0\le i\le k}|Y_i-\pi_i|>\eta\right\}
+          \le e^{-c(k,\eta) N}
+ \label{eq:B38}
+\end{equation}
+for some \(c(k,\eta)>0\) and all large \(N\). From \(G\), the deterministic projected
+ratios converge in \(\ell^1\) uniformly in the cutoff by~\eqref{eq:B9} and \(p_0(0)\ge a\).
+Choose a fixed time \(T\) making the resulting distance to \(\pi^d\) less than
+\(\eta/4\) for all \(d\). Then choose a fixed \(d\ge k\) so large that \(\pi^d\)
+differs from \(\pi\) in these coordinates by less than \(\eta/4\) and
+\((R+\lambda T+1)/(d+1)<\min(1/2,\eta/4)\). By~\eqref{eq:B20} this controls the
+omitted mass over \([0,T]\) except with exponentially small probability. The
+stopped projected martingale and Gronwall estimate in Section~\ref{sec:B.6} give
+exponentially small probability of departure from a tube of radius less than
+\(\min(ae^{-\theta}/2,\eta/4)\). Thus there is no click there, and the conclusion
+follows by stationarity. The same argument gives for each fixed \(T\) a larger
+region \(G'=\{Y_0\ge a',\ m\le R'\}\) such that from \(G\) departure from \(G'\)
+or a click before \(T\) has exponentially small probability. One can take \(a'=ae^{-\theta}/4\)
+and \(R'=R+\lambda T+2\).
+
+\clearpage
+\section*{Scope of the Lean 4 formalization}
+\addcontentsline{toc}{section}{Scope of the Lean 4 formalization}
+The companion gives a partial formalization. The proofs for the full
+Fleming--Viot diffusion, the infinite-class minimizer and its uniqueness,
+the logarithmic rate~\eqref{eq:B3} and the physical speed asymptotics in
+Theorems~A and~B remain analytic.
+
+\head{Dual action and the two-class minimum}
+For \(p\) in the simplex of~\eqref{eq:B1}, put \(r=v-B^d(p)\). Lean proves that
+the supremum of \(r\cdot u-u^\top A(p)u/2\) over \(u\) is finite exactly
+when \(\sum_i v_i=0\) and \(r_i=0\) wherever \(p_i=0\). In that case the
+maximum equals the action density in~\eqref{eq:B2}.
+
+In selection units, take \(\theta>0\) and interior \(C^1\) paths of finite
+action on \(\mathbb R\) with limits \((1+\theta)^{-1}\) and \(0\) at the
+two ends. Lean proves that the two-class minimum is
+\(2[1-\theta\log(1+1/\theta)]\) and that the minimizing path
+\(y(t)=[(1+\theta)(1+e^t)]^{-1}\) is unique up to time translation.
+The passage to the finite-time problem in~\eqref{eq:B2} uses the analytic
+endpoint argument of Section~\ref{sec:B.3}.
+
+\head{Finite Jacobi system}
+In the matrix analogue of Section~\ref{sec:5}, let \(G\) be the Green
+matrix, \(D\) the observation map and \(J\) the swap. Write
+\(R=G\operatorname{diag}(\sqrt{x})\), \(T=DR\), \(K=T^\top JT\) and
+\(H=I-K\). Assume that \(x\) is an interior probability vector, each row
+of \(DG\) is centered under \(x\) and satisfies the single-crossing condition, and
+\(H\) is positive semidefinite. Given a solution \((z_0,v_0)\) of
+\(z=RR^\top v,\ v=D^\top JDz\) with \(z_0\ne0\), Lean proves that every
+solution is its scalar multiple and that \(H\) has a positive gap on
+\(f_0^\perp\), where \(f_0=R^\top v_0\). For positive semidefinite
+rank-one updates the proof gives a single coefficient \(\delta>0\) such that
+\[
+ \det(H+ww^\top)=\delta\,\frac{(w\cdot f_0)^2}{f_0\cdot f_0}
+ \qquad\text{for every }w.
+\]
+This finite identity does not evaluate the Fredholm determinant in~\eqref{eq:A}.
+
+\head{Pair coordinates}
+For \(F=x_0+x_1\ne0\) the explicit quotient rows give the It\^o and
+covariance identities in the finite version of~\eqref{eq:16} and recover
+centered covectors \(u\) with \(x\cdot u=0\). The noise square-root
+factorization \(BB^\top=a\) is proved when every input coordinate is
+strictly positive, \(x_k>0\) for all \(k\).
+
+\head{Absorbing boundary and auxiliary chain}
+For \(a=2\alpha N\ge2\), Lean verifies the scalar Poisson equation in
+Section~\ref{sec:10.3} on \((0,1)\), both zero boundary values and
+nonnegativity of the test function. Its application to the stopped
+diffusion remains analytic. For an auxiliary reflecting birth--death
+chain with upward rate \(\theta>0\) and downward rate \(i\) at class
+\(i\), Lean proves detailed balance for \(\pi^d\) and solves the
+centered Poisson equation.
+
+\head{Exact finite checks}
+Lean proves the three coefficient relations for all 258 grid pairs and
+selected algebraic identities for the 120 recorded inputs in
+Appendix~\ref{sec:A}. Python checks the input sequence and carries out
+the floating-point calculations, including the spectral diagnostics.
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+\begingroup
+\hyphenpenalty=10000
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+\par\endgroup
+
+\clearpage
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\raggedright\setlength{\itemsep}{6pt}\setlength{\parskip}{0pt}
+\bibitem{AP}
+J.~Audiffren and E.~Pardoux.
+Muller's ratchet clicks in finite time.
+\emph{Stochastic Processes and their Applications} \textbf{123} (2013),
+no.~6, 2370--2397. \doi{10.1016/j.spa.2013.02.008}.
+
+\bibitem{EPW}
+A.~M.~Etheridge, P.~Pfaffelhuber and A.~Wakolbinger.
+How often does the ratchet click? Facts, heuristics, asymptotics.
+In \emph{Trends in Stochastic Analysis}, London Mathematical Society Lecture
+Note Series \textbf{353}, Cambridge University Press, 2009, 365--390.
+\doi{10.1017/CBO9781139107020.016}.
+
+\bibitem{GLB}
+W.~Gabriel, M.~Lynch and R.~B\"urger.
+Muller's ratchet and mutational meltdowns.
+\emph{Evolution} \textbf{47} (1993).
+\doi{10.1111/j.1558-5646.1993.tb01266.x}.
+
+\bibitem{GSW}
+A.~Gonz\'alez Casanova, C.~Smadi and A.~Wakolbinger.
+Quasi-equilibria and click times for a variant of Muller's ratchet.
+\emph{Electronic Journal of Probability} \textbf{28} (2023),
+paper no.~159, 1--37. \doi{10.1214/23-EJP1055}.
+
+\bibitem{He}
+Z.~He.
+The second class at the first extinction of the tournament ratchet.
+Preprint, 2026. \doi{10.5281/zenodo.24793774}.
+
+\bibitem{H}
+C.~S.~Heinzel.
+Existence of the rate of the ratchet.
+Preprint, 2026. \arxiv{2612.20457}.
+
+\bibitem{HPW}
+C.~S.~Heinzel, P.~Pfaffelhuber and A.~Wakolbinger.
+A small noise approximation for Muller's ratchet.
+Preprint, 2026. \arxiv{2606.15842}.
+
+\bibitem{IGSW}
+J.~L.~Igelbrink, A.~Gonz\'alez Casanova, C.~Smadi and A.~Wakolbinger.
+Muller's ratchet in a near-critical regime: tournament versus fitness
+proportional selection.
+\emph{Theoretical Population Biology} \textbf{158} (2024), 121--138.
+\doi{10.1016/j.tpb.2024.06.001}. Corrected text at \arxiv{2306.00471}.
+
+\bibitem{ISW}
+J.~L.~Igelbrink, C.~Smadi and A.~Wakolbinger.
+The tournament ratchet's clicktime process, and metastability in a Moran
+model. Preprint, 2025. \arxiv{2512.24779}.
+
+\bibitem{MPV}
+M.~Mariani, E.~Pardoux and A.~Velleret.
+Metastability between the clicks of Muller's ratchet.
+\emph{Probability Theory and Related Fields} \textbf{192} (2025),
+721--802. \doi{10.1007/s00440-025-01377-6}.
+
+\bibitem{ME}
+J.~J.~Metzger and S.~Eule.
+Distribution of the fittest individuals and the rate of Muller's ratchet
+in a model with overlapping generations.
+\emph{PLoS Computational Biology} \textbf{9} (2013), no.~11, e1003303.
+\doi{10.1371/journal.pcbi.1003303}.
+
+\bibitem{NS}
+R.~A.~Neher and B.~I.~Shraiman.
+Fluctuations of fitness distributions and the rate of Muller's ratchet.
+\emph{Genetics} \textbf{191} (2012), no.~4, 1283--1293.
+\doi{10.1534/genetics.112.141325}.
+
+\bibitem{SB}
+R.~J.~S\"oderberg and O.~G.~Berg.
+Mutational interference and the progression of Muller's ratchet when
+mutations have a broad range of deleterious effects.
+\emph{Genetics} \textbf{177} (2007).
+\doi{10.1534/genetics.107.073791}.
+\end{thebibliography}
+\end{document}
