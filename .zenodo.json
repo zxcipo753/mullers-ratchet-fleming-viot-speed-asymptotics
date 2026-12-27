@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "version": "v1.1.0",
-  "publication_date": "2026-12-26",
+  "publication_date": "2026-12-27",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -14,7 +14,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>We determine the long-time speed of the minimum occupied class in the infinite Fleming–Viot diffusion with proportional selection and irreversible mutation. Each jump contributes the number of classes lost. At every fixed positive ratio \\(\\theta=\\lambda/\\alpha\\), as \\(n=\\alpha N\\to\\infty\\), the physical speed is asymptotic to \\(\\alpha\\sqrt{n}\\,C_\\theta e^{-nV_*}\\).</p><p>The minimum action \\(V_*\\) connects the Poisson equilibrium to its one-class shift. The minimizing trajectory is unique up to translation, and translation spans its decaying Jacobi space. A stationary crossing integral through absorption gives the absolute prefactor in terms of the trajectory, the Itô correction and a reduced Fredholm determinant.</p><p>In a separate low-input limit, for fixed \\(\\alpha>0\\) and \\(N\\lambda_N\\log^2(2\\alpha N)\\to0\\), the speed is asymptotic to \\(2\\alpha N\\lambda_N/(e^{2\\alpha N}-1)\\).</p>",
+  "description": "<p>We determine the long-time speed of the minimum occupied class in the infinite Fleming–Viot diffusion with proportional selection and irreversible mutation. Each jump contributes the number of classes lost. At every fixed positive ratio \\(\\theta=\\lambda/\\alpha\\), as \\(n=\\alpha N\\to\\infty\\), the physical speed is asymptotic to \\(\\alpha\\sqrt{n}\\,C_\\theta e^{-nV_*}\\).</p><p>The minimum action \\(V_*\\) connects the Poisson equilibrium to its one-class shift. The minimizing trajectory is unique up to translation, and translation spans its decaying Jacobi space. A stationary crossing integral through absorption gives the absolute prefactor in terms of the trajectory, the Itô correction and a reduced Fredholm determinant.</p><p>At fixed \\(\\alpha>0\\), let \\(a=2\\alpha N\\) and \\(b=2N\\lambda_N\\). As \\(N\\to\\infty\\) with \\(0<b\\to0\\), the speed is asymptotic to \\(\\lambda_N a^{1+b}e^{-a}\\). A comparison of stationary tests on all thresholds and on the first two classes gives the correction factor \\(a^b\\) to the fixation estimate.</p>",
   "keywords": [
     "Muller's ratchet",
     "Fleming–Viot diffusion",

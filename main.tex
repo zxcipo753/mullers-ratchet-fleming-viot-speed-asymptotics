@@ -41,22 +41,24 @@
 \title{\vspace{-1.1cm}\bfseries\LARGE Sharp speed asymptotics for Muller's ratchet\\[3pt]
 in the classical Fleming--Viot diffusion}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 26, 2026}
+\date{December 26, 2026; expanded December 27, 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the long-time speed of the least-loaded class in the
-infinite Fleming--Viot diffusion with proportional selection and irreversible
-mutation. At every fixed positive mutation-to-selection ratio, the speed in
-selection time is asymptotic to \(C_\theta\sqrt n\,e^{-nV_*}\), where
-\(n=\alpha N\). We characterize the action \(V_*\) by a trajectory from
-the Poisson equilibrium to its one-class shift. We prove that the minimizing
-trajectory is unique up to translation and that translation is its only
-decaying Jacobi field. An ordinary Fredholm determinant with this direction
-removed gives the absolute constant. We evaluate a stationary crossing
-integral through absorption, counting all classes lost. A separate argument
-gives the speed when the mutation input tends to zero sufficiently fast.
+For every fixed mutation-to-selection ratio \(\theta=\lambda/\alpha>0\),
+the long-time speed of Muller's ratchet in the classical Fleming--Viot
+diffusion satisfies \(\gamma_N\sim\alpha C_\theta\sqrt n\,e^{-nV_*}\)
+as \(n=\alpha N\to\infty\).
+The speed counts all classes lost in each jump.
+The action \(V_*\) is attained on a unique orbit, up to time translation,
+from the Poisson equilibrium to its one-class shift. Translation spans the
+decaying Jacobi space. A stationary crossing integral through absorption
+gives \(C_\theta\) in terms of the orbit and a reduced Fredholm determinant.
+For fixed \(\alpha>0\) and vanishing input \(b=2N\lambda_N\to0\), we obtain
+\(\gamma_N\sim\lambda_N(2n)^{1+b}e^{-2n}\).
+Thus the classical fixation estimate is asymptotically exact in this regime
+precisely when \(b\log(2n)\to0\).
 \end{abstract}
 
 \section*{The speed and the order of limits}
@@ -179,14 +181,18 @@ open the existence of other, unstable critical points.
 
 \begin{lowtheorem}[Vanishing mutation input]
 Fix \(\alpha>0\) and let \(N\to\infty\), with \(\lambda_N>0\).
-If \(N\lambda_N\log^2(2\alpha N)\to0\), then
+Put \(a=2\alpha N\) and \(b=2N\lambda_N\). If \(b\to0\), then
 \[
-             \gamma_N\sim\frac{2\alpha N\lambda_N}{e^{2\alpha N}-1}.
+             \gamma_N\sim\frac{a\lambda_N}{e^a-1}\,a^b .
 \]
+In particular the ratio to the fixation estimate \(a\lambda_N/(e^a-1)\)
+tends to \(e^\ell\) if \(b\log a\to\ell\in[0,\infty]\).
 \end{lowtheorem}
 Section~\ref{sec:10} proves this independently of the fixed-load
-determinant. For example, \(\theta_N=1/(2n)\) lies between the two
-regimes. At \(\theta_N=\log n+O(1)\) even \(n\pi_0\) is of order one.
+determinant. The correction can remain visible even when the input
+vanishes. For instance \(b=1/\log a\) multiplies the fixation estimate
+by a factor tending to \(e\). For \(\theta_N=1/(2n)\), Section~\ref{sec:10.2}
+bounds the speed up to a factor \(e+o(1)\). At \(\theta_N=\log n+O(1)\) even \(n\pi_0\) is of order one.
 The fixed-load localization margins and spectral gap have no asserted
 uniformity along either sequence. The results concern the diffusion
 above. They give neither a Poisson process limit for its clicks nor a
@@ -207,7 +213,9 @@ covariance, and we derive the absolute multiplier with relative error
 \(o(1)\).
 
 Metzger and Eule \cite{ME} used a two-type Moran approximation and a
-WKB calculation for rare loss. There is a concrete obstruction to
+WKB calculation for rare loss. Br\"autigam and Smerlak \cite{BS}
+studied mean fixation times using a diffusion approximation to a
+two-type Wright--Fisher model. There is a concrete obstruction to
 retaining only finitely many classes in our diffusion. Normalize the
 first \(d+1\) frequencies by their sum. Their drift closes, but the
 covariance still depends on the retained mass, as in \eqref{eq:B6}.
@@ -244,17 +252,18 @@ In the tournament model, selection depends on the sign of the load
 difference. The size of the best class then evolves as a birth--death
 chain. This is the setting of the click limits of Gonz\'alez Casanova,
 Smadi and Wakolbinger \cite[Theorem~2.2]{GSW} and Igelbrink, Smadi and
-Wakolbinger \cite[Theorem~2.3]{ISW}, the extinction-time estimates of
-Igelbrink et al.\ \cite[Theorem~3.4]{IGSW}, and the analysis of the
-second class at extinction by He \cite{He}. In the present model the
+Wakolbinger \cite[Theorem~2.3]{ISW}, and of the extinction-time estimates
+of Igelbrink et al.\ \cite[Theorem~3.4]{IGSW}. In the present model the
 magnitude of each load difference enters the selection term.
 
 At very low input the classical fixation calculation gives a useful
 comparison \cite{GLB,SB}. With \(a=2\alpha N\), the two-type fixation
 probability of a disadvantaged type solves \(f''=a f'\) with
 \(f(0)=0,\ f(1)=1\). Consequently \(f'(0)=a/(e^a-1)\). Theorem~B
-justifies multiplication of this slope by \(\lambda_N\) in the full
-stationary system, including the contribution of possible skipped classes.
+identifies the range in which multiplying this slope by \(\lambda_N\)
+gives the full speed. A convex test on every threshold gives an upper
+bound. Applied with a different parameter to the first pair, it gives
+a lower bound because the omitted classes increase the noise variance.
 
 \subsection*{Structure of the argument}
 \head{The path to a loss}
@@ -294,6 +303,9 @@ same symbol \(V\) denotes \(\alpha V_*\).
 \renewcommand{\contentsname}{Contents}
 \small
 \setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section{\vskip.52em\@dottedtocline{1}{0em}{1.65em}}
+\makeatother
 \tableofcontents
 \endgroup
 \clearpage
@@ -985,7 +997,7 @@ inputs extends by monotone approximation and boundedness.
 \begin{proposition}[Simplicity and monotonicity]\label{prop:simple}
 On a stable orbit the eigenspace of \(\mathcal C J\) at eigenvalue one
 is one-dimensional. Translation spans the decaying Jacobi space, and
-\(m'(t)\ge e(t)/2>0\).
+\(m'(t)>e(t)/2>0\).
 \end{proposition}
 \begin{proof}
 For \(0\le s<1\), stability gives invertibility of \(I-s\mathcal K\)
@@ -1010,13 +1022,16 @@ nonzero linear combination annihilated by the positive left eigenvector, impossi
 The correspondence via \(T\) is injective on the one-eigenspace of \(\mathcal K\).
 This proves simplicity. On the translation field the first observation
 is \(d_1(\dot x)=e>0\), so the second one, \(d_2(\dot x)=m'-e/2\),
-has the same sign almost everywhere. Hence
+has the same sign almost everywhere. The representing rows of \(T\)
+are continuous in the noise Hilbert space by dominated convergence
+in the pullback formula (truncate the lag and then the class index
+using \eqref{eq:11} and the factorial tails). Thus the translation
+observations agree pointwise with \(\mathcal C J\) applied to them.
+Strict positivity of the kernels gives, at every finite time,
 \begin{equation}
-                         m'\ge e/2>0 .
+                         m'>e/2>0 .
  \label{eq:13}
 \end{equation}
-Continuity upgrades the weak inequality from almost everywhere. In particular
-no exceptional higher-order local phase can occur at a minimum.
 \end{proof}
 
 \section{Global uniqueness}\label{sec:6}
@@ -1461,7 +1476,11 @@ These estimates give exponential decay for the eigenfields.
 
 Differentiating the invertible cotangent change \(p=(D_x R)^*P\) modulo constants
 now transports them to~\eqref{eq:12} and back (with the derivative of \(D_x R\)
-included). Thus
+included). For the reverse direction, a simplex field initially has
+only an \(E^*\) bound on its covector. Its exponential decay puts
+\(\mathcal M z\) in \(\Ceta(\mathsf F)\) for small \(\eta\), so
+Lemma~\ref{lem:domain} gives a bounded representative decaying in
+supremum norm before the coordinate change. Thus
 \begin{equation}
                  \ker\mathcal D=\mathbb R f_0,\qquad
  f_0=B^*\dot P,\qquad \mathcal T f_0=\dot R,\qquad f_0\ne0 .
@@ -1746,9 +1765,12 @@ Consequently at a stationary instant, except with negligible probability, every
 \(F_j\le h\) has \(j=0\) and \(|m-1-\theta|\) within the chosen accuracy. This
 conclusion uses the same successful restart, now looking at an instant instead
 of a loss. The bad contribution in \(\nu\)-integrated absolute drift ratio and
-count is negligible by the polynomial mean bound and H\"older.
+count is negligible by \eqref{eq:B34} and H\"older.
 
-On the good part the ratio is \(2(m-\theta)/(1-s)\). By~\eqref{eq:20}, \(\nu\)
+On the good part the ratio is \(2(m-\theta)/(1-s)\). For a target
+error \(\epsilon\), run the preceding argument with mean accuracy
+\(\epsilon/8\) and take \(h\le\min(1/2,\epsilon/8)\). The error from
+two is then at most \(2(\epsilon/8+h)/(1-h)\le\epsilon\). By~\eqref{eq:20}, \(\nu\)
 has density at least \(2N\gamma_N e^{-2N\theta h/(1-h)}\) there. Shrink the final
 observation threshold again, preserving the fixed exception gap.~\eqref{eq:B3}
 then gives
@@ -1898,6 +1920,13 @@ For the fluctuations use a stopped extension. Up to the tube exit the mild equat
  \label{eq:25}
 \end{equation}
 Here \(M_N\) is the scaled martingale with covariance rate \(a(Z)\) before exit.
+For fixed \(N,T\) these convolutions can be constructed coordinatewise.
+Localize also at a bound on \(\sum_{i\ge2}\rho^i Z_i\), \(\rho>1\).
+Then \(\sum_i(\mathbb E_Q[M_{N,i}]_T)^{1/2}<\infty\) by \eqref{eq:16}.
+Doob's inequality and integration by parts for each diagonal convolution
+give summability of their suprema. Duhamel's formula adds the bounded
+part of \(L_c\). The extra localization can be removed by Section~\ref{sec:1},
+the pair mass bound and absolute continuity on this finite interval.
 Continue with zero noise and zero \(E_N\) after exit. Take zero initial increment
 for starts outside. Let \(P_i=\omega(t)\widehat P_i\) for \(i\ge2\), with \(\omega=e^{-\eta |t|}\)
 for small \(\eta>0\) and bounded \(\widehat P\) norm-continuous in time, by Section~\ref{sec:3}.
@@ -2124,8 +2153,8 @@ common proxy \(\Sigma\).
 
 Shrink \(\delta\) so the largest eigenvalue of \(\Sigma^{1/2}D_m\Sigma^{1/2}\)
 times \(p p_1\) is strictly below one by~\eqref{eq:32}, finite-dimensional continuity
-and the equality of the nonzero spectra at \(\delta=0\). Enlarge \(C_m\) to make
-\(\Sigma\) invertible. Drop only the negative part of this \emph{whitened} matrix.
+and the equality of the nonzero spectra at \(\delta=0\). Here \(C_m\) was taken strictly positive, so
+\(\Sigma\) is invertible for \(\delta>0\). Drop only the negative part of this \emph{whitened} matrix.
 More explicitly let \(H_+\) be the positive part of
 \(\Sigma^{1/2}D_m\Sigma^{1/2}\), let \(\widetilde X=\Sigma^{-1/2}X\),
 and let \(g\) be an independent standard normal vector. With \(b=pp_1\),
@@ -2172,22 +2201,35 @@ are strictly positive and finite.
 
 \section{The low-input limit}\label{sec:10}
 
-To prove Theorem~B we bound the total displacement from above and the probability
-of a single loss over a suitable interval from below. Let \(\alpha>0\) be fixed,
-\(a=2\alpha N\to\infty\), \(\theta=\lambda_N/\alpha>0\). Then
+In selection time put \(a=2\alpha N,\ \theta=\lambda_N/\alpha\),
+\(b=a\theta\) and \(\gamma=\gamma_N/\alpha\). We prove
 \begin{equation}
- \boxed{\quad a\theta\log^2 a\ \longrightarrow 0
+ \boxed{\quad a\to\infty,\quad 0<b\to0
  \quad\Longrightarrow\quad
- \gamma_N\sim \frac{a\lambda_N}{e^a-1} .\quad}
+ \gamma\sim \theta a^{1+b}e^{-a} .\quad}
  \label{eq:33}
 \end{equation}
-No uniformity in the determinant calculation is used here. We work in selection
-time, with second-order generator coefficient \(1/a\). Write \(\gamma\) for the
-speed in these units. All stationarity identities in this section hold separately
-at each finite pair of parameters.
+The comparison uses two different ways of looking at the classes
+above the minimum. The mass above an absolute threshold feels extra
+selection from distant pairs. Normalizing the first two classes
+removes this extra selection but increases the variance. Convexity
+makes the two errors act in opposite directions.
 
-\subsection{Upper bound by summing over thresholds}\label{sec:10.1}
+\subsection{Two stationary bounds}\label{sec:10.1}
+For \(c>0\) define \(f_c(0)=0\) and
+\[
+ f_c'(z)= b\int_0^1 t^{b-1}e^{cz(1-t)}\,dt,\qquad 0\le z\le1 .
+\]
+This smooth convex function has \(f_c'\ge1\). Integrating the derivative
+of \(t^b e^{cz(1-t)}\) in \(t\) gives
+\(z f_c''+(b-cz)f_c'=b\). We claim that at every finite parameter pair
+\[
+ \frac{\theta}{f_{a+b}(1)}
+       \mathbb E_\mu\frac{Y_0}{Y_0+Y_1}
+ \ \le\ \gamma\ \le\ \frac{\theta}{f_a(1)} .
+\]
 
+\head{All absolute thresholds}
 Put \(y_j=1-F_j\) in the stationary relative population. In the corresponding absolute frame its drift is
 \[
  \theta Y_j-y_j(1-y_j)-R_j,\qquad
@@ -2203,26 +2245,56 @@ For any smooth \(f\) on \([0,1]\) with \(f(0)=0\), summing the generator over ab
 This follows by the calculation of Section~\ref{sec:8.1}, allowing a test that
 vanishes at the fully occupied prefix without having to vanish on a neighborhood.
 Bounded derivatives for the given \(a\), \(\sum y_j=m\) and \(\sum_j (R_j+y_j(1-y_j))=W\)
-justify it using only Section~\ref{sec:1}. Take \(f=e^{ay}-1\) and set \(Z=\mathbb E_\mu\sum_jY_j e^{a y_j}\).
-Then
-\(\gamma(e^a-1)\le a\theta Z\).
-For a second test use
+justify it using only Section~\ref{sec:1}. Take \(f=f_a\).
+The summand in \eqref{eq:34} becomes
 \[
- f'(y)=e^{ay}\int_y^1 (1-e^{-as})\,ds/s .
+ \theta Y_j-\{\theta(F_j-Y_j)(f_a'(y_j)-1)+R_j f_a'(y_j)\}
+ \le\theta Y_j .
 \]
-The derivative is nonnegative, and the scalar selection and diffusion terms together equal
-\(-a^{-1}(1-y)(e^{ay}-1)\). Since \(Y_j\le1-y_j\),~\eqref{eq:34} yields
+Summing gives the upper bound even when several thresholds are lost at once.
+
+\head{The first pair}
+Start in stationarity with minimum zero, hold the origin fixed and let
+\(\tau\) be the first loss. Before \(\tau\), set \(F=X_0+X_1\) and
+\(z=X_1/F\). By \eqref{eq:16} the drift of \(f=f_{a+b}\) evaluated at \(z\) is
 \[
- Z-1\le a\theta Z\int_0^1(1-e^{-as})\,ds/s
-                  \le a\theta(1+\log a)Z .
+ (1-z)\left[(\theta-(1+\theta)z)f'(z)+\frac{z}{aF}f''(z)\right]
+ \ \ge\ \theta(1-z).
 \]
-Thus \(Z=1+o(1)\). This bound respects skipped classes.
+Stop at time \(h>0\) or the first \(X_0\le\epsilon\), whichever comes
+first. The stopped martingale has bounded bracket for fixed \(\epsilon\).
+As \(\epsilon\downarrow0\), these times increase to \(h\wedge\tau\).
+On \(\{\tau>h\}\) the endpoint test is eventually the test of the
+recentered pair at \(h\). On \(\{\tau\le h\}\) it is at most \(f(1)\),
+even if the whole pair vanishes. Subtract the initial expectation and
+use stationarity and nonnegativity of the recentered test to obtain
+\[
+ \theta\,\mathbb E_\mu\int_0^{h\wedge\tau}(1-z(s))\,ds
+ \le f(1)\Pr_\mu\{\tau\le h\}\le f(1)\gamma h .
+\]
+Divide by \(h\) and let \(h\downarrow0\) by bounded convergence.
+This proves the lower bound without assigning a ratio to an empty pair.
+
+\head{Consequence for the action}
+The upper speed bound also applies at fixed \(0<\theta<1\). It gives
+\[
+ 2(1-\theta+\theta\log\theta)\le V_*
+   \le 2[1-\theta\log(1+1/\theta)] .
+\]
+Indeed in the integral for \(f_a(1)\) restrict \(z\) to a left
+neighborhood of one and \(t\) to a neighborhood of \(\theta\).
+On shrinking both neighborhoods the lower bound for
+\(a^{-1}\log f_a(1)\) in the limit is
+\(1-\theta+\theta\log\theta\), since \(b=a\theta\).
+Use \eqref{eq:B3} with selection rate one and \eqref{eq:B12} for
+the other inequality. In particular
+\(V_*=2+2\theta\log\theta+O(\theta)\) as \(\theta\downarrow0\).
 
 \subsection{Typical starting states}\label{sec:10.2}
 
-Choose a time \(T\) with \(T/\log a\to\infty\) and \(a\theta T^2\to0\), for instance
-\(T=\sqrt{\log a}\,(a\theta)^{-1/4}\). With \(y=1-X_0,\ D=\sum_{i\ge2}(i-1)X_i\)
-at a relative start, we claim
+Let \(b\to0\). For any \(T\to\infty\) with \(\theta\sqrt T\to0\),
+write \(y=1-X_0,\ D=\sum_{i\ge2}(i-1)X_i\)
+at a relative start. We claim
 \begin{equation}
        \mu_N\{y\le\theta\sqrt T,\ D\le\theta^{3/2}\}=1-o(1).
  \label{eq:35}
@@ -2251,7 +2323,62 @@ conditional i.i.d.\ convergence, or by closedness of these constraints including
 the lower semicontinuous moment upper bound. Selection changes the probability
 by \(o(1)\). Recenter and use stationarity to obtain~\eqref{eq:35}.
 
-\subsection{Tilting only the mass above the minimum}\label{sec:10.3}
+In particular \(\mathbb E_\mu[Y_0/(Y_0+Y_1)]\to1\), since the
+fraction is at least \(Y_0\).
+
+\head{Evaluation at the endpoint}
+For \(c=a\) or \(a+b\), integration in \(z\) gives
+\[
+ c e^{-c} f_c(1)=b\int_0^1 t^{b-1}
+                  \frac{e^{-ct}-e^{-c}}{1-t}\,dt
+             \sim \Gamma(1+b)c^{-b}.
+\]
+Indeed on \(t\le c^{-1/2}\) the denominator is \(1+O(c^{-1/2})\),
+and deleting \(e^{-c}\) costs at most \(2e^{-c}\). On the rest
+the quotient is at most \(c e^{-\sqrt c}\) by the mean value theorem.
+Extending the remaining gamma integral to infinity costs at most
+\(2^b e^{-\sqrt c/2}\Gamma(1+b)c^{-b}\).
+The errors are relatively negligible uniformly for \(0<b\le B\)
+with any fixed \(B\), since \(\Gamma(1+b)c^{-b}\ge c_B c^{-B}\).
+As \(b\to0\), \(e^{a+b}/e^a\to1\) and \(\Gamma(1+b)\to1\).
+The two stationary bounds now give \eqref{eq:33}. Multiplication by
+\(\alpha\) proves Theorem~B.
+
+\head{Bounded input}
+The same comparison yields, uniformly for \(0<b\le B\),
+\[
+ e^{-b}-o(1)\le
+ \frac{\gamma\,\Gamma(1+b)e^a}{\theta a^{1+b}}\le 1+o(1).
+\]
+Indeed the two endpoint estimates differ by the factor
+\(e^{-b}(1+b/a)^{1+b}\) for the reciprocal integrals.
+It remains to show \(\mathbb E_\mu Y_0\to1\), since the change of
+measure used for \eqref{eq:35} need no longer be close to the identity.
+
+Fix \(L>0\). Outside a set of probability at most \(B/L\) we have
+\(W\le L/a\), so some class \(k\) has mass at least \(1-2L/a\).
+If \(k>0\), under neutrality the probability of a loss within a unit
+of time is bounded below uniformly in large \(a\). Indeed, by Jensen's
+inequality the probability that every ancestor of a finite sample
+has label \(k\) is at least \((1-2L/a)^{1+a}\ge p_L>0\).
+Letting sample size \(l\) tend to infinity in
+\(\mathbb E[(1-X_0(1))^l]\) gives the claim.
+
+Under neutrality \(\mathbb E|\log Z_1|\le C_{L,B}\) for the density
+of Section~\ref{sec:1}, by the same variance estimate with
+\(\epsilon=L/a\). Restricting to \(\log Z_1\ge-2C_{L,B}/p_L\)
+retains probability at least \(p_L/2\) of the loss, hence a positive
+lower bound under selection. But in stationarity the probability
+of any loss is at most \(\gamma\le B/a\) over this unit interval.
+Thus the case \(k>0,\ W\le L/a\) has vanishing stationary probability.
+Let \(a\to\infty\) and then \(L\to\infty\) to conclude.
+
+\subsection{Absorption under a constant tilt}\label{sec:10.3}
+For comparison, a constant tilt gives a finite-time interpretation
+of the fixation estimate in the narrower range \(b\log^2 a\to0\).
+Choose \(T/\log a\to\infty\) with \(bT^2\to0\), for instance
+\(T=\sqrt{\log a}\,b^{-1/4}\). We show that under this tilt the
+probability of a loss by \(T\) is asymptotic to \(bT\).
 
 Fix a start in~\eqref{eq:35} and keep its origin. Tilt through \(T\) by score
 two on all positive indices. Write \(Q\) for this law and \(\tau=\inf\{y=1\}\).
@@ -2312,10 +2439,13 @@ Therefore
        \left[Q(\tau\le T)-a\int_0^T\mathbb E_Q D\,dt\right]
            \ge (1-o(1))e^{-a}a\theta T .
 \]
-This estimate is uniform on~\eqref{eq:35}. Use \(\gamma T=\mathbb E_\mu K(T)\ge\mathbb P_\mu(\tau\le T)\)
-and the upper bound to prove~\eqref{eq:33} in physical time. In particular even
-extremely small mutation rates are allowed in~\eqref{eq:33}. No extrapolation
-to \(a\theta\) of order one is made.
+The matching tilted upper bound follows from
+\(g(1)Q(\tau\le T)\le\mathbb E_Q g(y(T))\le b(\sqrt T+T)\).
+The estimates are uniform on \eqref{eq:35}. In the original law,
+averaging the lower bound and using
+\(\gamma T=\mathbb E_\mu K(T)\) recovers the fixation lower bound
+in this narrower range. The stationary comparison retains the factor
+\(a^b\) even when the two time requirements on \(T\) are incompatible.
 
 \appendix
 \section{Finite approximations and diagnostic checks}\label{sec:A}
@@ -2374,7 +2504,7 @@ algebra at the first edge with \(b_0=\theta v^2\) and the exponential
 series truncated at degree 18. Separately, a two-class Nystr\"om
 calculation at four loads compares the scalar prefactor with
 \(\sqrt{\theta/\pi}/(1+\theta)\), with maximum relative error
-\(3.09\times10^{-5}\). For \eqref{eq:33} the scalar boundary integral
+\(3.09\times10^{-5}\). For the constant tilt in Section~\ref{sec:10.3} the scalar boundary integral
 and generator are checked at \(a=2,8,20,100\), with finite differences
 at five interior points per scale.
 
@@ -3205,9 +3335,11 @@ and \(R'=R+\lambda T+2\).
 \clearpage
 \section*{Scope of the Lean 4 formalization}
 \addcontentsline{toc}{section}{Scope of the Lean 4 formalization}
-The companion gives a partial formalization. The proofs for the full
-Fleming--Viot diffusion, the infinite-class minimizer and its uniqueness,
-the logarithmic rate~\eqref{eq:B3} and the physical speed asymptotics in
+The partial formalization contains 179 named theorems and lemmas.
+The archived checker log records \(52{,}900\) declarations, including
+dependencies. The proofs for the infinite-dimensional Fleming--Viot
+diffusion, the minimizing orbit and its uniqueness in the full system,
+the logarithmic rate~\eqref{eq:B3} and the sharp speed asymptotics in
 Theorems~A and~B remain analytic.
 
 \head{Dual action and the two-class minimum}
@@ -3229,8 +3361,10 @@ In the matrix analogue of Section~\ref{sec:5}, let \(G\) be the Green
 matrix, \(D\) the observation map and \(J\) the swap. Write
 \(R=G\operatorname{diag}(\sqrt{x})\), \(T=DR\), \(K=T^\top JT\) and
 \(H=I-K\). Assume that \(x\) is an interior probability vector, each row
-of \(DG\) is centered under \(x\) and satisfies the single-crossing condition, and
-\(H\) is positive semidefinite. Given a solution \((z_0,v_0)\) of
+of \(DG\) is centered under \(x\) and satisfies the following crossing condition, and
+\(H\) is positive semidefinite. Each row starts strictly negative,
+is nondecreasing and nonpositive through some index \(j<d\), and
+is strictly positive thereafter on \(0,\ldots,d\). Given a solution \((z_0,v_0)\) of
 \(z=RR^\top v,\ v=D^\top JDz\) with \(z_0\ne0\), Lean proves that every
 solution is its scalar multiple and that \(H\) has a positive gap on
 \(f_0^\perp\), where \(f_0=R^\top v_0\). For positive semidefinite
@@ -3252,7 +3386,9 @@ strictly positive, \(x_k>0\) for all \(k\).
 For \(a=2\alpha N\ge2\), Lean verifies the scalar Poisson equation in
 Section~\ref{sec:10.3} on \((0,1)\), both zero boundary values and
 nonnegativity of the test function. Its application to the stopped
-diffusion remains analytic. For an auxiliary reflecting birth--death
+diffusion remains analytic. The convex tests \(f_c\), the two
+stationary bounds and their limiting consequences in
+Sections~\ref{sec:10.1}--\ref{sec:10.2} are also analytic. For an auxiliary reflecting birth--death
 chain with upward rate \(\theta>0\) and downward rate \(i\) at class
 \(i\), Lean proves detailed balance for \(\pi^d\) and solves the
 centered Poisson equation.
@@ -3263,11 +3399,11 @@ selected algebraic identities for the 120 recorded inputs in
 Appendix~\ref{sec:A}. Python checks the input sequence and carries out
 the floating-point calculations, including the spectral diagnostics.
 
-\section*{Acknowledgments}
-\addcontentsline{toc}{section}{Acknowledgments}
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
 \begingroup
 \hyphenpenalty=10000
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 \par\endgroup
 
 \clearpage
@@ -3280,6 +3416,12 @@ Muller's ratchet clicks in finite time.
 \emph{Stochastic Processes and their Applications} \textbf{123} (2013),
 no.~6, 2370--2397. \doi{10.1016/j.spa.2013.02.008}.
 
+\bibitem{BS}
+C.~Br\"autigam and M.~Smerlak.
+Diffusion approximations in population genetics and the rate of Muller's ratchet.
+\emph{Journal of Theoretical Biology} \textbf{550} (2022), 111236.
+\doi{10.1016/j.jtbi.2022.111236}.
+
 \bibitem{EPW}
 A.~M.~Etheridge, P.~Pfaffelhuber and A.~Wakolbinger.
 How often does the ratchet click? Facts, heuristics, asymptotics.
@@ -3290,7 +3432,7 @@ Note Series \textbf{353}, Cambridge University Press, 2009, 365--390.
 \bibitem{GLB}
 W.~Gabriel, M.~Lynch and R.~B\"urger.
 Muller's ratchet and mutational meltdowns.
-\emph{Evolution} \textbf{47} (1993).
+\emph{Evolution} \textbf{47} (1993), no.~6, 1744--1757.
 \doi{10.1111/j.1558-5646.1993.tb01266.x}.
 
 \bibitem{GSW}
@@ -3298,11 +3440,6 @@ A.~Gonz\'alez Casanova, C.~Smadi and A.~Wakolbinger.
 Quasi-equilibria and click times for a variant of Muller's ratchet.
 \emph{Electronic Journal of Probability} \textbf{28} (2023),
 paper no.~159, 1--37. \doi{10.1214/23-EJP1055}.
-
-\bibitem{He}
-Z.~He.
-The second class at the first extinction of the tournament ratchet.
-Preprint, 2026. \doi{10.5281/zenodo.24793774}.
 
 \bibitem{H}
 C.~S.~Heinzel.
@@ -3330,7 +3467,7 @@ model. Preprint, 2025. \arxiv{2512.24779}.
 M.~Mariani, E.~Pardoux and A.~Velleret.
 Metastability between the clicks of Muller's ratchet.
 \emph{Probability Theory and Related Fields} \textbf{192} (2025),
-721--802. \doi{10.1007/s00440-025-01377-6}.
+nos.~3--4, 721--802. \doi{10.1007/s00440-025-01377-6}.
 
 \bibitem{ME}
 J.~J.~Metzger and S.~Eule.
@@ -3349,7 +3486,7 @@ Fluctuations of fitness distributions and the rate of Muller's ratchet.
 R.~J.~S\"oderberg and O.~G.~Berg.
 Mutational interference and the progression of Muller's ratchet when
 mutations have a broad range of deleterious effects.
-\emph{Genetics} \textbf{177} (2007).
+\emph{Genetics} \textbf{177} (2007), no.~2, 971--986.
 \doi{10.1534/genetics.107.073791}.
 \end{thebibliography}
 \end{document}

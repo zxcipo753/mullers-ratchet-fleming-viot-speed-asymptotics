@@ -1,11 +1,11 @@
 # Sharp speed asymptotics for Muller's ratchet in the classical Fleming–Viot diffusion
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au) · December 26, 2026
+Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au) · December 26, 2026; expanded December 27, 2026
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Lean 4 companion](mullers-ratchet-lean4-l121.tar.xz) · [Numerical checks](verify.py) · [Citation](CITATION.cff)
 
-This update adds Lean 4 proofs for selected results in the [original paper on Zenodo](https://doi.org/10.5281/zenodo.25659111). The manuscript’s theorems and proofs are unchanged.
+The [first release](https://doi.org/10.5281/zenodo.25659111) and the [manuscript archived with the Lean 4 companion](https://doi.org/10.5281/zenodo.25671708) give the fixation estimate under $b\log^2 a\to0$. The release metadata refers to the latter deposit. The present manuscript extends Theorem B to every $0<b\to0$ and gives uniform bounds for bounded positive $b$. The stationary comparison in Section 10 and the speed asymptotics are proved analytically.
 
 ## Results
 
@@ -21,7 +21,7 @@ $$
 
 The minimizing history connects the Poisson equilibrium to its shift by one class. Sections 2–6 prove uniqueness up to translation and identify the decaying Jacobi fields. Section 7 defines the determinant in pair coordinates. Sections 8–9 evaluate a stationary crossing integral through absorption. Appendix B gives the action bounds and estimates on the exponential scale. For the earlier fixed-population existence result see [Heinzel, Theorem 1.1](https://arxiv.org/abs/2612.20457).
 
-**Theorem B.** At fixed $\alpha>0$, if $N\lambda_N\log^2(2\alpha N)\to0$ with $\lambda_N>0$, the physical speed satisfies $\gamma_N\sim 2\alpha N\lambda_N/(e^{2\alpha N}-1)$. Section 10 gives an independent proof. Neither result asserts a uniform transition between regimes, a growing-load law, a Poisson limit for click times or an equivalent for a discrete-generation population model.
+**Theorem B.** Fix $\alpha>0$, put $a=2\alpha N$ and $b=2N\lambda_N$, and let $N\to\infty$ with $0<b\to0$. Then $\gamma_N\sim a\lambda_N a^b/(e^a-1)$. The fixation estimate without the factor $a^b$ is equivalent precisely when $b\log a\to0$. Section 10 compares a convex test on all thresholds with a test on the first pair. The same bounds imply $V_*=2+2\theta\log\theta+O(\theta)$ as $\theta\downarrow0$. For bounded positive $b$, the normalized speed $\gamma_N\Gamma(1+b)e^a/(\lambda_N a^{1+b})$ lies between $e^{-b}-o(1)$ and $1+o(1)$. Neither theorem gives a relative equivalent for fixed $b>0$ or a Poisson process limit.
 
 ## Scope of the Lean 4 companion
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using these results or the verification code."
 title: "Sharp speed asymptotics for Muller's ratchet in the classical Fleming–Viot diffusion"
 version: "v1.1.0"
-date-released: "2026-12-26"
+date-released: "2026-12-27"
 type: software
 license: MIT
 authors:
